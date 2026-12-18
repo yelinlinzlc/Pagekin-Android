@@ -2,6 +2,23 @@
 
 > **This repository is the Android port (fork) of Pagekin.** Android sources and build docs live in [`安卓移植/`](安卓移植/README.md); the upstream desktop project is <https://github.com/EthanYoQ/Pagekin>. Licensed under GPL-3.0-only with upstream attribution preserved.
 
+## Android 移植版界面预览（设计原型图）
+
+> 以下为设计原型预览图（非实机截图），实际界面以安装版本为准。下载安装包见 [Releases](https://github.com/yelinlinzlc/Pagekin-Android/releases/latest)，使用与构建说明见 [`安卓移植/README.md`](安卓移植/README.md)。
+
+<table>
+  <tr>
+    <td align="center"><img src="docs/android/screenshots/01-library.png" width="220" alt="书房首页"><br>书房首页</td>
+    <td align="center"><img src="docs/android/screenshots/02-blueprint.png" width="220" alt="章节蓝图"><br>章节蓝图</td>
+    <td align="center"><img src="docs/android/screenshots/03-writing.png" width="220" alt="正文写作与审稿"><br>正文写作与审稿</td>
+  </tr>
+  <tr>
+    <td align="center"><img src="docs/android/screenshots/04-review.png" width="220" alt="审稿报告"><br>审稿报告</td>
+    <td align="center"><img src="docs/android/screenshots/05-models.png" width="220" alt="AI 模型设置"><br>AI 模型设置</td>
+    <td align="center"><img src="docs/android/screenshots/06-settings.png" width="220" alt="设置"><br>设置</td>
+  </tr>
+</table>
+
 <div align="center">
 
 [English](README_en.md) | **中文** | [日本語](README_ja.md)

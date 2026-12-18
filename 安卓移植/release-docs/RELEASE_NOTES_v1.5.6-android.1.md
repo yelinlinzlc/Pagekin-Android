@@ -26,6 +26,23 @@
 2. **如果你之前装过测试自签版**（`pagekin-selftest.jks` 签名的 debug / selftest release 包），由于签名不同无法覆盖安装：请先在旧版「设置 → 项目备份 / 导出与备份」中导出备份，再卸载旧版，安装本正式版后恢复。
 3. 作品、模型配置与 API Key 均保存在应用私有目录，卸载会清除本地数据；「清除数据」不可恢复。
 
+## 界面预览（设计原型图，非实机截图）
+
+> 实际界面以安装版本为准。
+
+<table>
+  <tr>
+    <td align="center"><img src="https://raw.githubusercontent.com/yelinlinzlc/Pagekin-Android/main/docs/android/screenshots/01-library.png" width="220" alt="书房首页"><br>书房首页</td>
+    <td align="center"><img src="https://raw.githubusercontent.com/yelinlinzlc/Pagekin-Android/main/docs/android/screenshots/02-blueprint.png" width="220" alt="章节蓝图"><br>章节蓝图</td>
+    <td align="center"><img src="https://raw.githubusercontent.com/yelinlinzlc/Pagekin-Android/main/docs/android/screenshots/03-writing.png" width="220" alt="正文写作与审稿"><br>正文写作与审稿</td>
+  </tr>
+  <tr>
+    <td align="center"><img src="https://raw.githubusercontent.com/yelinlinzlc/Pagekin-Android/main/docs/android/screenshots/04-review.png" width="220" alt="审稿报告"><br>审稿报告</td>
+    <td align="center"><img src="https://raw.githubusercontent.com/yelinlinzlc/Pagekin-Android/main/docs/android/screenshots/05-models.png" width="220" alt="AI 模型设置"><br>AI 模型设置</td>
+    <td align="center"><img src="https://raw.githubusercontent.com/yelinlinzlc/Pagekin-Android/main/docs/android/screenshots/06-settings.png" width="220" alt="设置"><br>设置</td>
+  </tr>
+</table>
+
 ## 更新内容（初代正式版）
 
 - **完整移植**：基于上游 Pagekin 1.5.6 渲染层，Capacitor 9.2.0 + `@capawesome/capacitor-nodejs`（Node.js 24.5.0 arm64）+ 自研 `PagekinPlatformPlugin` 原生插件承载系统能力；305 个生产通道 + 23 个 `host:*` 调试通道（release 默认关闭测试通道）。
