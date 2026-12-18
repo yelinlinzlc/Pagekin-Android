@@ -3,17 +3,17 @@ name: Android CI
 # 书童 Pagekin 安卓 CI / 发布流水线（P4-7 模板；P4-12 收尾修订）
 # 启用方式：已安装到仓库根 .github/workflows/android-ci.yml（本模板与安装副本保持一致；修改后需同步复制）。
 # 仓库根 = Pagekin/，以下所有路径均相对仓库根（中文目录 安卓移植/... 在 ubuntu-latest 上可直接使用）。
-# 默认（push/PR/workflow_dispatch）只运行检查、构建并上传 artifacts；仅 push tag v* 时 release job 创建 GitHub Release。
+# 触发方式：当前仅保留手动 workflow_dispatch。
+# 2026-12-19 首次在 GitHub 托管 runner 实跑发现三处未适配（详见验收 P1-11 §十二）：
+#   1) android-actions/setup-android@v3 在当前 runner 上安装旧包 `tools` 失败（Failed to find package 'tools'）；
+#   2) ubuntu-latest 已升级 Ubuntu 26.04，仓库内 Playwright 版本不支持（ubuntu26.04-x64）；
+#   3) 干净仓库未提交 dist/，host-tests 的 entry 需要先构建 knowledge/archive/webdav 等依赖；Node 24.5 下 `node --test test/` 目录参数与 3 条 node:sqlite 行为差异待修。
+# 为避免每次 push/tag 自动触发失败邮件，修通 CI 并配置正式签名 secrets 前不再自动触发；修复后再恢复 push/PR/tag v* 触发。
 # 供应链：全部第三方 actions 均 pin 到 commit SHA（2026-12-18 经 GitHub API 核对，见 RELEASE_CHECKLIST §9）。
 # 发布门槛：tag 触发时 release job 要求 android-build 全部通过、manifest.publishable=true、签名非 debug、
 # tag==v<versionName>、APK 独立 aapt2/apksigner/包内容（LICENSE/NOTICES.md/PRIVACY.md）复核通过。
 
 on:
-  push:
-    branches: [master, main, 'android/**']
-    tags: ['v*']
-  pull_request:
-    branches: [master, main]
   workflow_dispatch:
     inputs:
       upstream_mode:
