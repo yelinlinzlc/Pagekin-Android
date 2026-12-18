@@ -1,0 +1,46 @@
+/* 书童 Pagekin · P1-10 部署层 WebView 104 兼容样式（不改上游 src/，仅由 app/tools/deploy-upstream-www.mjs 注入 app/www）
+ *
+ * 背景：MEmu Android 9 的 WebView 为 Chrome 104（不支持 color-mix() 与 :has()，二者分别自 Chrome 111 / 105 起支持）。
+ * 1) color-mix()：上游 paper-ink 书封令牌（--cover / --cover-ink）用 color-mix() 计算，Chrome 104 上整条声明
+ *    在计算值阶段失效 → 书封背景透明、封面标题裸露。这里用同权重 sRGB 近似色仅在「不支持 color-mix」时兜底。
+ * 2) :has()：移动书房根页隐藏重复的移动顶栏（书童/书房由页内品牌行承担）；compat-webview104.js 侦测到
+ *    .stage-panel[data-page='library'] 存在时给 .stage-shell 加 data-pk-lib-home='true'，本文件据此隐藏顶栏。
+ * 3) 移动迷你封面（62px）在长中文书名下竖向标题（writing-mode: vertical-rl）块宽超出封面；裁剪在封面内。
+ */
+
+@supports not (color: color-mix(in srgb, red 10%, transparent)) {
+  /* 与 src/components/stage/styles/stage-library.css 相同的混合权重（paper-ink 亮色令牌） */
+  .paper-ink[data-mobile='true'] .stage-book[data-tone='navy'] { --cover: #202E4D; --cover-ink: #EEEDE8; }
+  .paper-ink[data-mobile='true'] .stage-book[data-tone='sand'] { --cover: #ECE2DA; --cover-ink: #332017; }
+  .paper-ink[data-mobile='true'] .stage-book[data-tone='sage'] { --cover: #D5DCD4; --cover-ink: #1E302A; }
+  .paper-ink[data-mobile='true'] .stage-book[data-tone='umber'] { --cover: #281C18; --cover-ink: #EEEDE8; }
+  .paper-ink[data-mobile='true'] .stage-book[data-tone='paper'] { --cover: #FFFEFB; --cover-ink: #17171A; }
+  /* 深色主题（.paper-ink[data-theme='dark']，权重更高） */
+  .paper-ink[data-mobile='true'][data-theme='dark'] .stage-book[data-tone='navy'] { --cover: #393D4B; --cover-ink: #E6E4DF; }
+  .paper-ink[data-mobile='true'][data-theme='dark'] .stage-book[data-tone='sand'] { --cover: #372F2B; --cover-ink: #E6E4DF; }
+  .paper-ink[data-mobile='true'][data-theme='dark'] .stage-book[data-tone='sage'] { --cover: #2D3434; --cover-ink: #E6E4DF; }
+  .paper-ink[data-mobile='true'][data-theme='dark'] .stage-book[data-tone='umber'] { --cover: #221D1A; --cover-ink: #E6E4DF; }
+  .paper-ink[data-mobile='true'][data-theme='dark'] .stage-book[data-tone='paper'] { --cover: #222228; --cover-ink: #E6E4DF; }
+  /* 桌面封面的 inset 书脊阴影含 color-mix()，不支持时整条 box-shadow 失效；移动端补回细边与阴影 */
+  .paper-ink[data-mobile='true'] .pk-ml .stage-book-cover {
+    box-shadow: 0 0 0 1px var(--rule), var(--shadow-panel);
+  }
+  .paper-ink[data-mobile='true'] .pk-ml-mini-cover .stage-book-cover {
+    box-shadow: 0 0 0 1px var(--rule);
+  }
+}
+
+@supports not selector(:has(*)) {
+  .paper-ink.stage-shell[data-mobile='true'][data-pk-lib-home='true'] > .pk-m-topbar {
+    display: none;
+  }
+}
+
+/* 移动迷你封面：长中文书名（vertical-rl 多列）不溢出 62px 封面 */
+.pk-ml-mini-cover .stage-book-cover {
+  overflow: hidden;
+}
+
+.pk-ml-mini-cover .stage-book-title {
+  max-width: 100%;
+}

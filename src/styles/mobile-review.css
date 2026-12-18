@@ -1,0 +1,1016 @@
+/* ============================================================
+   书童 Pagekin · 移动审稿 / 修稿差异 / 批注统一修改样式（D3-4d）
+   - 仅 .paper-ink[data-mobile='true']（StageShell 移动壳 ≤820px 写 data-mobile）生效，桌面零影响
+   - 审稿报告：全屏页（三格统计 / 总评 / 意见卡 / 添加我的意见 / 总体指导 / 底部主按钮）
+   - 修稿差异：逐段 MobileDiffCard + 保留原文/接受修稿 + 吸底「完成修稿（采用 N / M 段）」
+   - 批注：批注列表底部抽屉细化 + 统一修改逐处差异卡 + 吸底接受全部/取消
+   - 颜色全部引用 tokens.css 变量，不写颜色字面量；触控目标 ≥44px；长文本/英文换行
+   ============================================================ */
+
+/* ---------- 审稿报告：移动全屏页 ---------- */
+
+.paper-ink[data-mobile='true'] .stage-ch-sheet-slot:has(> .pi-sheet.pk-mr-sheet) {
+  top: 0;
+  max-height: none;
+  z-index: 34;
+}
+
+.paper-ink[data-mobile='true'] .pi-sheet.pk-mr-sheet {
+  width: 100%;
+  max-width: 100%;
+  border-radius: 0;
+  background: var(--surface);
+  box-shadow: none;
+  animation: none;
+}
+
+.paper-ink[data-mobile='true'] .stage-ch-sheet-slot > .pi-sheet.pk-mr-sheet {
+  height: 100%;
+  max-height: none;
+  min-height: 0;
+  pointer-events: auto;
+  border-radius: 0;
+}
+
+.paper-ink[data-mobile='true'] .pk-mr-sheet > .pi-sheet-head {
+  flex: none;
+  align-items: center;
+  gap: 10px;
+  padding: calc(12px + var(--inset-top, 0px)) max(16px, var(--inset-right, 0px)) 12px max(16px, var(--inset-left, 0px));
+  border-bottom: 1px solid var(--rule);
+  background: var(--paper);
+}
+
+.paper-ink[data-mobile='true'] .pk-mr-sheet .pi-sheet-title {
+  font: 600 calc(18px * var(--font-scale, 1)) / 1.35 var(--pk-m-font-display, var(--font-display));
+  color: var(--ink);
+  overflow-wrap: anywhere;
+}
+
+.paper-ink[data-mobile='true'] .pk-mr-sheet .pi-sheet-sub {
+  margin-top: 3px;
+  font-size: var(--m-fs-caption, calc(12px * var(--font-scale, 1)));
+  line-height: 1.45;
+  color: var(--ink-3);
+  overflow-wrap: anywhere;
+}
+
+.paper-ink[data-mobile='true'] .pk-mr-sheet > .pi-sheet-head > .pi-btn--icon {
+  flex: none;
+  width: 44px;
+  height: 44px;
+  min-width: 44px;
+  min-height: 44px;
+  margin: -6px -8px -6px 0;
+  border-radius: 10px;
+}
+
+.paper-ink[data-mobile='true'] .pk-mr-sheet > .pi-sheet-head > .pi-btn--icon > svg {
+  width: 19px;
+  height: 19px;
+}
+
+.paper-ink[data-mobile='true'] .pk-mr-sheet > .pi-sheet-body {
+  flex: 1 1 auto;
+  min-height: 0;
+  min-width: 0;
+  gap: 12px;
+  padding: 14px max(16px, var(--inset-right, 0px)) 18px max(16px, var(--inset-left, 0px));
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+  background: var(--surface);
+}
+
+.paper-ink[data-mobile='true'] .pk-mr-sheet > .pi-sheet-body > * {
+  min-width: 0;
+  max-width: 100%;
+}
+
+.paper-ink[data-mobile='true'] .pk-mr-sheet > .pi-sheet-foot {
+  flex: none;
+  display: block;
+  padding: 10px max(16px, var(--inset-right, 0px)) calc(10px + var(--inset-bottom, 0px)) max(16px, var(--inset-left, 0px));
+  border-top: 1px solid var(--rule);
+  background: var(--paper);
+}
+
+.paper-ink[data-mobile='true'] .pk-mr-foot {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: 100%;
+  min-width: 0;
+}
+
+.paper-ink[data-mobile='true'] .pk-mr-foot .stage-ch-sheet-foot {
+  align-items: center;
+  gap: 12px;
+  font-size: calc(12.5px * var(--font-scale, 1));
+  line-height: 1.5;
+}
+
+.paper-ink[data-mobile='true'] .pk-mr-foot .stage-ch-sheet-count {
+  flex: none;
+  font-weight: 600;
+  color: var(--ink-2);
+  white-space: nowrap;
+}
+
+.paper-ink[data-mobile='true'] .pk-mr-cta {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: 100%;
+  min-width: 0;
+}
+
+.paper-ink[data-mobile='true'] .pk-mr-cta > .pi-btn--primary {
+  width: 100%;
+  min-height: 52px;
+  height: auto;
+  padding: 12px 16px;
+  border-radius: 13px;
+  font-size: calc(15px * var(--font-scale, 1));
+  font-weight: 600;
+  line-height: 1.35;
+  white-space: normal;
+}
+
+.paper-ink[data-mobile='true'] .pk-mr-foot-hint {
+  margin: 0;
+  text-align: center;
+  font-size: calc(12px * var(--font-scale, 1));
+  line-height: 1.5;
+  color: var(--ink-3);
+  overflow-wrap: anywhere;
+}
+
+.paper-ink[data-mobile='true'] .pk-mr-opts {
+  padding: 0 12px;
+  border: 1px solid var(--rule);
+  border-radius: var(--radius-control, 9px);
+  background: var(--surface);
+  font-size: calc(13px * var(--font-scale, 1));
+  color: var(--ink-2);
+}
+
+.paper-ink[data-mobile='true'] .pk-mr-opts > summary {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 6px 0;
+  font-size: calc(13px * var(--font-scale, 1));
+  line-height: 1.5;
+  color: var(--ink-2);
+  cursor: pointer;
+}
+
+.paper-ink[data-mobile='true'] .pk-mr-opts[open] {
+  padding-bottom: 10px;
+}
+
+.paper-ink[data-mobile='true'] .pk-mr-opts .pi-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin: 0;
+}
+
+.paper-ink[data-mobile='true'] .pk-mr-opts .pi-field > span {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 4px 8px;
+  font-size: calc(12.5px * var(--font-scale, 1));
+  line-height: 1.5;
+}
+
+.paper-ink[data-mobile='true'] .pk-mr-opts .pi-field em {
+  font-style: normal;
+  color: var(--ink-3);
+}
+
+.paper-ink[data-mobile='true'] .pk-mr-opts select {
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 44px;
+  font-size: calc(16px * var(--font-scale, 1));
+}
+
+.paper-ink[data-mobile='true'] .pk-mr-opts .stage-ch-options-foot {
+  margin: 8px 0 0;
+  font-size: calc(12px * var(--font-scale, 1));
+  line-height: 1.55;
+  color: var(--ink-3);
+  overflow-wrap: anywhere;
+}
+
+/* ---------- 审稿报告：三格统计 / 总评 ---------- */
+
+.paper-ink[data-mobile='true'] .pk-mr-sheet .pi-stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0;
+  overflow: hidden;
+  border-radius: var(--radius-panel, 14px);
+  background: var(--paper);
+  box-shadow: var(--shadow-panel);
+}
+
+.paper-ink[data-mobile='true'] .pk-mr-sheet .pi-stat {
+  position: relative;
+  align-items: center;
+  gap: 4px;
+  min-width: 0;
+  padding: 12px 4px;
+  background: transparent;
+  text-align: center;
+}
+
+.paper-ink[data-mobile='true'] .pk-mr-sheet .pi-stat + .pi-stat::before {
+  content: "";
+  position: absolute;
+  top: 12px;
+  bottom: 12px;
+  left: 0;
+  width: 1px;
+  background: var(--rule);
+}
+
+.paper-ink[data-mobile='true'] .pk-mr-sheet .pi-stat-value {
+  margin: 0;
+  font: italic 400 calc(26px * var(--font-scale, 1)) / 1.05 var(--pk-m-font-num, var(--font-num));
+  color: var(--ink);
+}
+
+.paper-ink[data-mobile='true'] .pk-mr-sheet .pi-stat[data-stat='error'] .pi-stat-value {
+  color: var(--danger);
+}
+
+.paper-ink[data-mobile='true'] .pk-mr-sheet .pi-stat[data-stat='warning'] .pi-stat-value {
+  color: var(--warn);
+}
+
+.paper-ink[data-mobile='true'] .pk-mr-sheet .pi-stat-label {
+  order: 1;
+  font-size: var(--m-fs-caption, calc(12px * var(--font-scale, 1)));
+  line-height: 1.4;
+  color: var(--ink-3);
+}
+
+.paper-ink[data-mobile='true'] .pk-mr-sheet .stage-ch-sheet-summary {
+  margin: 0;
+  font-size: calc(14.5px * var(--font-scale, 1));
+  line-height: 1.75;
+  color: var(--ink-2);
+  overflow-wrap: anywhere;
+}
+
+.paper-ink[data-mobile='true'] .pk-mr-sheet .stage-ch-sheet-note {
+  margin: 0;
+  font-size: calc(13px * var(--font-scale, 1));
+  line-height: 1.65;
+  color: var(--ink-2);
+  overflow-wrap: anywhere;
+}
+
+.paper-ink[data-mobile='true'] .pk-mr-sheet .stage-ch-sheet-message {
+  margin: 0;
+  font-size: calc(13px * var(--font-scale, 1));
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+
+/* ---------- 审稿报告：意见卡（整卡可点勾选） ---------- */
+
+.paper-ink[data-mobile='true'] .pk-mr-sheet .stage-ch-issues {
+  gap: 10px;
+}
+
+.paper-ink[data-mobile='true'] .pk-mr-sheet .stage-ch-issue {
+  position: relative;
+  padding: 14px;
+  border-radius: var(--radius-panel, 14px);
+  background: var(--paper);
+  box-shadow: var(--shadow-panel);
+  overflow-wrap: anywhere;
+}
+
+.paper-ink[data-mobile='true'] .pk-mr-sheet .stage-ch-issue[data-on='true'] {
+  box-shadow: inset 3px 0 0 var(--accent), var(--shadow-panel);
+}
+
+.paper-ink[data-mobile='true'] .pk-mr-sheet .stage-ch-issue[data-on='false'] {
+  background: var(--surface);
+  box-shadow: 0 0 0 1px var(--rule);
+  opacity: .72;
+}
+
+.paper-ink[data-mobile='true'] .pk-mr-sheet .stage-ch-issue .pi-check {
+  position: static;
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  width: 100%;
+  min-height: 44px;
+  padding: 0;
+}
+
+/* 整卡命中层：点击卡面任意空白/正文都切换勾选；引用跳转/输入区/操作按钮 z-index 在其上 */
+.paper-ink[data-mobile='true'] .pk-mr-sheet .stage-ch-issue .pi-check::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  border-radius: inherit;
+}
+
+.paper-ink[data-mobile='true'] .pk-mr-sheet .stage-ch-issue .pi-check-box {
+  width: 24px;
+  height: 24px;
+  margin-top: 0;
+  border-width: 1.5px;
+  border-radius: 7px;
+}
+
+.paper-ink[data-mobile='true'] .pk-mr-sheet .stage-ch-issue .pi-check-box > svg {
+  width: 15px;
+  height: 15px;
+}
+
+.paper-ink[data-mobile='true'] .pk-mr-sheet .stage-ch-issue .pi-check-label {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.paper-ink[data-mobile='true'] .pk-mr-sheet .stage-ch-issue-body {
+  gap: 6px;
+}
+
+.paper-ink[data-mobile='true'] .pk-mr-sheet .stage-ch-issue-tag {
+  font-size: calc(12px * var(--font-scale, 1));
+  font-weight: 600;
+  line-height: 1.45;
+  letter-spacing: .02em;
+}
+
+.paper-ink[data-mobile='true'] .pk-mr-sheet .stage-ch-issue-text {
+  font-size: calc(15px * var(--font-scale, 1));
+  line-height: 1.7;
+  color: var(--ink);
+  overflow-wrap: anywhere;
+}
+
+.paper-ink[data-mobile='true'] .pk-mr-sheet .stage-ch-issue-meta {
+  font-size: calc(11.5px * var(--font-scale, 1));
+  line-height: 1.45;
+}
+
+.paper-ink[data-mobile='true'] .pk-mr-sheet .stage-ch-issue-status {
+  padding: 2px 7px;
+  font-size: calc(11.5px * var(--font-scale, 1));
+  line-height: 1.45;
+}
+
+.paper-ink[data-mobile='true'] .pk-mr-sheet .stage-ch-issue-quote {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 2px;
+  margin: 8px 0 0;
+  padding: 4px 0 4px 12px;
+  border-left: 2px solid var(--accent-line);
+  font-family: var(--pk-m-font-prose, var(--font-prose));
+  font-size: calc(14.5px * var(--font-scale, 1));
+  line-height: 1.75;
+  color: var(--ink-2);
+  overflow-wrap: anywhere;
+}
+
+.paper-ink[data-mobile='true'] .pk-mr-sheet .stage-ch-issue-jump {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  width: 100%;
+  min-height: 44px;
+  margin: 0;
+  padding: 6px 8px;
+  border-radius: 8px;
+  color: var(--ink-2);
+  font: inherit;
+  text-align: left;
+}
+
+.paper-ink[data-mobile='true'] .pk-mr-sheet .stage-ch-issue-jump > svg {
+  flex: none;
+  display: block;
+  margin-left: 0;
+}
+
+.paper-ink[data-mobile='true'] .pk-mr-sheet .stage-ch-issue-fields {
+  position: relative;
+  z-index: 1;
+  gap: 8px;
+  margin-top: 10px;
+  padding-left: 0;
+}
+
+.paper-ink[data-mobile='true'] .pk-mr-sheet .stage-ch-issue-row {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 132px);
+  gap: 8px;
+}
+
+.paper-ink[data-mobile='true'] .pk-mr-sheet .stage-ch-issue-fields :where(input, select, textarea) {
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  min-height: 44px;
+  font-size: calc(16px * var(--font-scale, 1));
+}
+
+.paper-ink[data-mobile='true'] .pk-mr-sheet .stage-ch-issue-fields textarea {
+  min-height: 96px;
+  padding: 10px 12px;
+  line-height: 1.6;
+}
+
+.paper-ink[data-mobile='true'] .pk-mr-sheet .stage-ch-issue-actions {
+  position: relative;
+  z-index: 1;
+  flex-wrap: wrap;
+  gap: 4px 6px;
+  margin-top: 8px;
+  padding-left: 0;
+}
+
+.paper-ink[data-mobile='true'] .pk-mr-sheet .stage-ch-issue-hint {
+  flex: 1 1 100%;
+  margin: 0 0 2px;
+  font-size: calc(12.5px * var(--font-scale, 1));
+  line-height: 1.55;
+  color: var(--ink-3);
+  overflow-wrap: anywhere;
+}
+
+.paper-ink[data-mobile='true'] .pk-mr-sheet .stage-ch-issue-actions .pi-btn {
+  min-height: 44px;
+  height: auto;
+  padding: 8px 10px;
+  font-size: calc(13px * var(--font-scale, 1));
+  line-height: 1.35;
+}
+
+.paper-ink[data-mobile='true'] .pk-mr-sheet .stage-ch-issue-pass {
+  padding-left: 0;
+}
+
+.paper-ink[data-mobile='true'] .pk-mr-sheet .stage-ch-add {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 8px;
+  width: 100%;
+  min-height: 48px;
+  height: auto;
+  padding: 10px 12px;
+  border: 1px dashed var(--accent-line);
+  border-radius: var(--radius-panel, 14px);
+  background: var(--paper);
+  color: var(--accent);
+  font-size: calc(14px * var(--font-scale, 1));
+  font-weight: 500;
+  line-height: 1.4;
+}
+
+.paper-ink[data-mobile='true'] .pk-mr-sheet .stage-ch-add > svg {
+  flex: none;
+  width: 16px;
+  height: 16px;
+}
+
+.paper-ink[data-mobile='true'] .pk-mr-sheet .stage-ch-guidance {
+  padding: 0 12px;
+  border-radius: var(--radius-panel, 14px);
+  background: var(--paper);
+  box-shadow: 0 0 0 1px var(--rule);
+}
+
+.paper-ink[data-mobile='true'] .pk-mr-sheet .stage-ch-guidance > summary,
+.paper-ink[data-mobile='true'] .pk-mr-sheet .stage-ch-passed > summary {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 8px 0;
+  font-size: calc(13.5px * var(--font-scale, 1));
+  line-height: 1.5;
+  color: var(--ink-2);
+  cursor: pointer;
+  overflow-wrap: anywhere;
+}
+
+.paper-ink[data-mobile='true'] .pk-mr-sheet .stage-ch-guidance > summary {
+  font-weight: 500;
+  color: var(--ink);
+}
+
+.paper-ink[data-mobile='true'] .pk-mr-sheet .stage-ch-guidance > summary small {
+  font-size: var(--m-fs-caption, calc(12px * var(--font-scale, 1)));
+  font-weight: 400;
+  color: var(--ink-3);
+}
+
+.paper-ink[data-mobile='true'] .pk-mr-sheet .stage-ch-guidance .stage-ch-textarea {
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 96px;
+  margin: 0 0 12px;
+  padding: 10px 12px;
+  font-size: calc(16px * var(--font-scale, 1));
+  line-height: 1.6;
+}
+
+.paper-ink[data-mobile='true'] .pk-mr-sheet .stage-ch-passed {
+  padding: 0 2px;
+}
+
+.paper-ink[data-mobile='true'] .pk-mr-sheet .stage-ch-passed[open] > summary {
+  margin-bottom: 4px;
+  color: var(--ink);
+}
+
+.paper-ink[data-mobile='true'] .pk-mr-sheet .stage-ch-passed .stage-ch-issue {
+  margin-bottom: 10px;
+}
+
+.paper-ink[data-mobile='true'] .pk-mr-sheet .stage-ch-raw {
+  box-sizing: border-box;
+  max-width: 100%;
+  max-height: 260px;
+  margin: 0 0 10px;
+  padding: 10px 12px;
+  overflow-x: hidden;
+  overflow-y: auto;
+  border-radius: var(--radius-control, 9px);
+  background: var(--sunken);
+  font-size: calc(12px * var(--font-scale, 1));
+  line-height: 1.65;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.paper-ink[data-mobile='true'] .pk-mr-sheet .stage-ch-legend {
+  gap: 6px;
+  padding-bottom: 8px;
+  font-size: calc(12.5px * var(--font-scale, 1));
+  line-height: 1.55;
+}
+
+/* ---------- 修稿差异确认：逐段 MobileDiffCard ---------- */
+
+.paper-ink[data-mobile='true'] .pk-mr-merge {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
+}
+
+.paper-ink[data-mobile='true'] .pk-mr-merge .pi-notice {
+  margin: 0;
+}
+
+.paper-ink[data-mobile='true'] .pk-mr-merge-summary {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 12px 14px;
+  border-radius: var(--radius-panel, 14px);
+  background: var(--paper);
+  box-shadow: var(--shadow-panel);
+}
+
+.paper-ink[data-mobile='true'] .pk-mr-merge-legend {
+  flex-wrap: wrap;
+  gap: 6px 12px;
+  margin: 0;
+  font-size: calc(12px * var(--font-scale, 1));
+  line-height: 1.5;
+  color: var(--ink-2);
+}
+
+.paper-ink[data-mobile='true'] .pk-mr-legend-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.paper-ink[data-mobile='true'] .pk-mr-merge-count {
+  margin: 0;
+  font-size: calc(13px * var(--font-scale, 1));
+  line-height: 1.6;
+  color: var(--ink-2);
+  overflow-wrap: anywhere;
+}
+
+.paper-ink[data-mobile='true'] .pk-mr-merge-batch {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.paper-ink[data-mobile='true'] .pk-mr-merge-batch .pi-btn {
+  flex: 1 1 130px;
+  min-height: 44px;
+  height: auto;
+  padding: 10px 12px;
+  font-size: calc(13px * var(--font-scale, 1));
+  line-height: 1.35;
+}
+
+.paper-ink[data-mobile='true'] .pk-mr-merge-list {
+  gap: 12px;
+}
+
+.paper-ink[data-mobile='true'] .pk-mr-merge-same {
+  padding: 4px 0 4px 10px;
+  font-size: calc(12px * var(--font-scale, 1));
+  line-height: 1.5;
+}
+
+.paper-ink[data-mobile='true'] .pk-mr-merge-item {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+}
+
+.paper-ink[data-mobile='true'] .pk-mr-merge-card {
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  background: var(--paper);
+}
+
+.paper-ink[data-mobile='true'] .pk-mr-merge .pk-me-diff[data-status='kept'] {
+  opacity: 1;
+  border-color: var(--rule-strong);
+}
+
+.paper-ink[data-mobile='true'] .pk-mr-merge .pk-me-diff[data-status='edit'] {
+  border-color: var(--accent-line);
+}
+
+.paper-ink[data-mobile='true'] .pk-mr-merge .pk-me-diff-title,
+.paper-ink[data-mobile='true'] .pk-mr-anno .pk-me-diff-title {
+  overflow: visible;
+  white-space: normal;
+  text-overflow: clip;
+  font-size: calc(12.5px * var(--font-scale, 1));
+  font-weight: 600;
+  line-height: 1.45;
+  color: var(--ink-2);
+}
+
+.paper-ink[data-mobile='true'] .pk-mr-merge .pk-me-diff-toggle button {
+  min-height: 36px;
+  padding: 0 12px;
+  font-size: calc(12.5px * var(--font-scale, 1));
+}
+
+.paper-ink[data-mobile='true'] .pk-mr-merge .pk-me-diff-btn {
+  flex: 1 1 120px;
+  min-width: 0;
+}
+
+.paper-ink[data-mobile='true'] .pk-mr-merge .pk-me-diff-placeholder,
+.paper-ink[data-mobile='true'] .pk-mr-anno .pk-me-diff-placeholder {
+  color: var(--ink-3);
+}
+
+.paper-ink[data-mobile='true'] .pk-mr-merge .pk-me-diff-quote {
+  font-family: var(--pk-m-font-ui, var(--font-ui));
+  font-size: calc(12.5px * var(--font-scale, 1));
+  line-height: 1.6;
+  color: var(--ink-3);
+}
+
+.paper-ink[data-mobile='true'] .pk-mr-merge-item-foot {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.paper-ink[data-mobile='true'] .pk-mr-merge-item-foot .pi-btn {
+  min-height: 44px;
+  height: auto;
+  padding: 8px 10px;
+  font-size: calc(13px * var(--font-scale, 1));
+  line-height: 1.35;
+  color: var(--accent);
+}
+
+.paper-ink[data-mobile='true'] .pk-mr-merge-item-foot .pi-btn[aria-pressed='true'] {
+  background: var(--accent-soft);
+}
+
+.paper-ink[data-mobile='true'] .pk-mr-merge-edit {
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 104px;
+  padding: 10px 12px;
+  font: 400 calc(16px * var(--font-scale, 1)) / 1.75 var(--pk-m-font-prose, var(--font-prose));
+  color: var(--ink);
+}
+
+.paper-ink[data-mobile='true'] .pk-mr-merge .stage-ch-merge-note {
+  margin: 0;
+  padding: 10px 12px;
+  border-radius: var(--radius-control, 9px);
+  background: var(--paper);
+  font-size: calc(12.5px * var(--font-scale, 1));
+  line-height: 1.65;
+  color: var(--ink-2);
+  overflow-wrap: anywhere;
+}
+
+.paper-ink[data-mobile='true'] .pk-mr-merge-bar {
+  position: sticky;
+  bottom: calc(var(--pk-me-ime-inset, var(--ime-inset, 0px)) + var(--inset-bottom, 0px));
+  z-index: 6;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 4px;
+  padding: 10px 0;
+  border-top: 1px solid var(--rule);
+  background: var(--paper);
+}
+
+.paper-ink[data-mobile='true'] .pk-mr-merge-bar .pk-mr-merge-later {
+  flex: none;
+  min-height: 48px;
+  height: auto;
+  padding: 8px 8px;
+  font-size: calc(13px * var(--font-scale, 1));
+  line-height: 1.35;
+  color: var(--ink-2);
+}
+
+.paper-ink[data-mobile='true'] .pk-mr-merge-bar > .pi-btn--primary {
+  flex: 1 1 auto;
+  min-width: 0;
+  min-height: 50px;
+  height: auto;
+  padding: 10px 12px;
+  border-radius: 13px;
+  font-size: calc(14px * var(--font-scale, 1));
+  font-weight: 600;
+  line-height: 1.35;
+  white-space: normal;
+}
+
+/* ---------- 批注：列表底部抽屉细化 ---------- */
+
+.paper-ink[data-mobile='true'] .stage-ch-sheet-slot .cm-annotations-head,
+.paper-ink[data-mobile='true'] .stage-ch-sheet-slot .cm-annotations-foot {
+  padding: 10px max(14px, var(--inset-right, 0px)) 10px max(14px, var(--inset-left, 0px));
+}
+
+.paper-ink[data-mobile='true'] .stage-ch-sheet-slot .cm-annotations-head .cm-selbar-title {
+  font-size: calc(14px * var(--font-scale, 1));
+  font-weight: 600;
+  line-height: 1.4;
+  color: var(--ink);
+}
+
+.paper-ink[data-mobile='true'] .stage-ch-sheet-slot .cm-annotations-list {
+  padding: 0 max(14px, var(--inset-right, 0px)) 0 max(14px, var(--inset-left, 0px));
+  overflow-x: hidden;
+}
+
+.paper-ink[data-mobile='true'] .stage-ch-sheet-slot .cm-annotations-foot {
+  flex-direction: column;
+  align-items: stretch;
+  gap: 8px;
+}
+
+.paper-ink[data-mobile='true'] .stage-ch-sheet-slot .cm-annotations-foot > span {
+  font-size: calc(12px * var(--font-scale, 1));
+  line-height: 1.5;
+}
+
+.paper-ink[data-mobile='true'] .stage-ch-sheet-slot .cm-annotations-foot .pi-btn {
+  width: 100%;
+  min-height: 48px;
+  height: auto;
+  padding: 10px 12px;
+  font-size: calc(14px * var(--font-scale, 1));
+  font-weight: 600;
+  line-height: 1.35;
+  white-space: normal;
+}
+
+.paper-ink[data-mobile='true'] .stage-ch-sheet-slot .cm-annotation {
+  padding: 12px 48px 12px 0;
+}
+
+.paper-ink[data-mobile='true'] .stage-ch-sheet-slot .cm-annotation-quote {
+  min-height: 30px;
+  font-size: calc(13.5px * var(--font-scale, 1));
+  line-height: 1.6;
+  -webkit-line-clamp: 3;
+}
+
+.paper-ink[data-mobile='true'] .stage-ch-sheet-slot .cm-annotation p {
+  font-size: calc(15px * var(--font-scale, 1));
+  line-height: 1.65;
+  overflow-wrap: anywhere;
+}
+
+/* 移动批注输入泡（复用 CodeMirrorEditor 既有 .cm-selbar-note）：不超出 390px，按钮 ≥44px */
+.paper-ink[data-mobile='true'] .cm-selbar-note {
+  width: min(360px, calc(100vw - 24px));
+}
+
+.paper-ink[data-mobile='true'] .cm-selbar-note .pi-btn {
+  min-height: 44px;
+  height: auto;
+  padding: 8px 12px;
+}
+
+.paper-ink[data-mobile='true'] .cm-selbar-note-input {
+  font-size: calc(16px * var(--font-scale, 1));
+}
+
+/* ---------- 批注统一修改：逐处差异卡 + 吸底接受全部/取消 ---------- */
+
+.paper-ink[data-mobile='true'] .pk-mr-anno {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  margin: 0;
+}
+
+.paper-ink[data-mobile='true'] .pk-mr-anno-note {
+  margin: 0;
+  font-size: calc(13px * var(--font-scale, 1));
+  line-height: 1.7;
+  color: var(--ink-2);
+  overflow-wrap: anywhere;
+}
+
+.paper-ink[data-mobile='true'] .pk-mr-legend {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 12px;
+  font-size: calc(12px * var(--font-scale, 1));
+  line-height: 1.4;
+  color: var(--ink-3);
+}
+
+.paper-ink[data-mobile='true'] .pk-mr-anno-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 0;
+}
+
+.paper-ink[data-mobile='true'] .pk-mr-anno-item {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+}
+
+.paper-ink[data-mobile='true'] .pk-mr-anno-item .pk-me-diff {
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  background: var(--paper);
+}
+
+.paper-ink[data-mobile='true'] .pk-mr-anno-item .pk-me-diff-btn {
+  flex: 1 1 100px;
+  min-width: 0;
+}
+
+.paper-ink[data-mobile='true'] .pk-mr-anno-edit textarea {
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 96px;
+  padding: 10px 12px;
+  font: 400 calc(16px * var(--font-scale, 1)) / 1.7 var(--pk-m-font-prose, var(--font-prose));
+  color: var(--ink);
+}
+
+.paper-ink[data-mobile='true'] .pk-mr-anno-foot {
+  position: sticky;
+  bottom: calc(var(--pk-me-ime-inset, var(--ime-inset, 0px)) + var(--inset-bottom, 0px));
+  z-index: 6;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 4px;
+  padding: 10px 0;
+  border-top: 1px solid var(--rule);
+  background: var(--paper);
+}
+
+.paper-ink[data-mobile='true'] .pk-mr-anno-foot [role='alert'] {
+  margin: 0;
+  font-size: calc(13px * var(--font-scale, 1));
+  line-height: 1.55;
+  color: var(--danger);
+  overflow-wrap: anywhere;
+}
+
+.paper-ink[data-mobile='true'] .pk-mr-anno-foot-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.paper-ink[data-mobile='true'] .pk-mr-anno-foot-actions .pi-btn {
+  flex: 1 1 0;
+  min-width: 0;
+  min-height: 50px;
+  height: auto;
+  padding: 10px 12px;
+  border-radius: 13px;
+  font-size: calc(14px * var(--font-scale, 1));
+  font-weight: 600;
+  line-height: 1.35;
+  white-space: normal;
+}
+
+/* ---------- 批注历史版本（文末折叠区） ---------- */
+
+.paper-ink[data-mobile='true'] .annotation-revision-history {
+  margin-top: 24px;
+}
+
+.paper-ink[data-mobile='true'] .annotation-revision-history > summary,
+.paper-ink[data-mobile='true'] .annotation-revision-history details > summary {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 8px 0;
+  font-size: calc(13px * var(--font-scale, 1));
+  line-height: 1.55;
+  overflow-wrap: anywhere;
+}
+
+.paper-ink[data-mobile='true'] .annotation-revision-history .cm-annotation {
+  padding-right: 0;
+}
+
+.paper-ink[data-mobile='true'] .annotation-revision-history .cm-annotation p {
+  overflow-wrap: anywhere;
+}
+
+.paper-ink[data-mobile='true'] .annotation-revision-history .inline-annotation-prose {
+  max-width: 100%;
+  font-size: calc(16px * var(--font-scale, 1));
+  line-height: 1.85;
+  overflow-wrap: anywhere;
+}
+
+.paper-ink[data-mobile='true'] .annotation-revision-history .inline-annotation-prose p {
+  overflow-wrap: anywhere;
+}
+
+/* ---------- 通用：长文本 / 按钮换行 ---------- */
+
+.paper-ink[data-mobile='true'] .pk-mr-sheet,
+.paper-ink[data-mobile='true'] .pk-mr-merge,
+.paper-ink[data-mobile='true'] .pk-mr-anno {
+  overflow-wrap: anywhere;
+}
+
+.paper-ink[data-mobile='true'] .pk-mr-sheet :where(.pi-btn, button),
+.paper-ink[data-mobile='true'] .pk-mr-merge :where(.pi-btn, button),
+.paper-ink[data-mobile='true'] .pk-mr-anno :where(.pi-btn, button) {
+  white-space: normal;
+}
+
+/* ---------- 减少动态效果 ---------- */
+
+@media (prefers-reduced-motion: reduce) {
+  .paper-ink[data-mobile='true'] .pk-mr-sheet,
+  .paper-ink[data-mobile='true'] .pk-mr-sheet *,
+  .paper-ink[data-mobile='true'] .pk-mr-merge *,
+  .paper-ink[data-mobile='true'] .pk-mr-anno * {
+    animation-duration: 1ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 1ms !important;
+    scroll-behavior: auto !important;
+  }
+}

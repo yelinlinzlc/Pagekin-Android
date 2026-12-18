@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 书童 Pagekin · paper-ink 尺寸令牌（间距 / 圆角 / 布局 / 控件与触控尺寸）
+     来源：src/styles/paper-ink/tokens.css、primitives.css、DESIGN.md
+     生成：安卓移植/设计交付/scripts/build_tokens.py（请勿手改）
+     单位：dp（桌面 px:dp = 1:1）；触控最小目标 48dp。 -->
+<resources>
+
+    <!-- 间距：4dp 倍数阶梯（s-1 至 s-16） -->
+    <dimen name="pagekin_space_1">4dp</dimen>
+    <dimen name="pagekin_space_2">8dp</dimen>
+    <dimen name="pagekin_space_3">12dp</dimen>
+    <dimen name="pagekin_space_4">16dp</dimen>
+    <dimen name="pagekin_space_5">20dp</dimen>
+    <dimen name="pagekin_space_6">24dp</dimen>
+    <dimen name="pagekin_space_8">32dp</dimen>
+    <dimen name="pagekin_space_10">40dp</dimen>
+    <dimen name="pagekin_space_12">48dp</dimen>
+    <dimen name="pagekin_space_16">64dp</dimen>
+
+    <!-- 圆角 -->
+    <dimen name="pagekin_radius_sm">4dp</dimen>
+    <dimen name="pagekin_radius">6dp</dimen>
+    <dimen name="pagekin_radius_control">9dp</dimen>
+    <dimen name="pagekin_radius_lg">10dp</dimen>
+    <dimen name="pagekin_radius_panel">14dp</dimen>
+    <dimen name="pagekin_radius_pill">999dp</dimen>
+
+    <!-- 布局宽度（DESIGN.md：侧页默认 380dp，诊断加宽 620dp，内容区最小 600dp） -->
+    <dimen name="pagekin_sheet_w">380dp</dimen>
+    <dimen name="pagekin_sheet_w_wide">620dp</dimen>
+    <dimen name="pagekin_content_min_w">600dp</dimen>
+
+    <!-- 控件高度、图标、描边、焦点环与触控尺寸（primitives.css + DESIGN.md） -->
+    <!-- primitives.css 按钮中号 .pi-btn / 输入框 .pi-input 高度；DESIGN.md 按钮默认中号 -->
+    <dimen name="pagekin_control_height">36dp</dimen>
+    <!-- primitives.css 按钮小号（.pi-btn 小号）/ 分段侧页标签高度 -->
+    <dimen name="pagekin_control_height_sm">28dp</dimen>
+    <!-- primitives.css 按钮大号高度 -->
+    <dimen name="pagekin_control_height_lg">40dp</dimen>
+    <!-- primitives.css .pi-input 高度 -->
+    <dimen name="pagekin_input_height">36dp</dimen>
+    <!-- primitives.css 菜单项 .pi-menu-item 高度 -->
+    <dimen name="pagekin_menu_item_height">34dp</dimen>
+    <!-- primitives.css 分段切换项 .pi-seg-item 高度 -->
+    <dimen name="pagekin_seg_item_height">26dp</dimen>
+    <!-- primitives.css 分段侧页标签高度 -->
+    <dimen name="pagekin_sheet_tab_height">28dp</dimen>
+    <!-- primitives.css .pi-check-box 边长 -->
+    <dimen name="pagekin_checkbox_size">16dp</dimen>
+    <!-- primitives.css .pi-switch 高度 -->
+    <dimen name="pagekin_switch_height">18dp</dimen>
+    <!-- primitives.css .pi-switch 滑块（::after） -->
+    <dimen name="pagekin_switch_thumb">14dp</dimen>
+    <!-- primitives.css .pi-toast-mark 高度 -->
+    <dimen name="pagekin_toast_mark">24dp</dimen>
+    <!-- primitives.css 小按钮 / 小图标按钮内 svg -->
+    <dimen name="pagekin_icon_sm">14dp</dimen>
+    <!-- primitives.css 默认按钮、输入框、通知内 svg -->
+    <dimen name="pagekin_icon">16dp</dimen>
+    <!-- primitives.css 大按钮、对话框标记内 svg -->
+    <dimen name="pagekin_icon_lg">18dp</dimen>
+    <!-- DESIGN.md 按钮、通知与对话框标记图标线宽 -->
+    <dimen name="pagekin_icon_stroke">1.75dp</dimen>
+    <!-- DESIGN.md 按钮按下时下沉 1px -->
+    <dimen name="pagekin_press_offset">1dp</dimen>
+    <!-- tokens.css focus-ring 第一层扩散 2px -->
+    <dimen name="pagekin_focus_ring_width">2dp</dimen>
+    <!-- tokens.css focus-ring 两层间距 2px（内层 2px，外层 4px） -->
+    <dimen name="pagekin_focus_ring_offset">2dp</dimen>
+    <!-- Android 最小触控目标 48dp（Material / 无障碍基线，非桌面令牌） -->
+    <dimen name="pagekin_touch_min">48dp</dimen>
+</resources>

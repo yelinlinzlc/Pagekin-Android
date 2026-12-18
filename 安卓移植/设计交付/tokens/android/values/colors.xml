@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 书童 Pagekin · paper-ink 颜色令牌（浅色）
+     来源：src/styles/paper-ink/tokens.css + DESIGN.md
+     生成：安卓移植/设计交付/scripts/build_tokens.py（请勿手改）
+     值格式：#RRGGBB 不透明；#AARRGGBB 带 alpha；color-mix 已按 sRGB / Oklab 求值成近似色，见上方注释。 -->
+<resources>
+    <!-- 纸与墨（frame / sunken / surface / surface-2 / paper / ink / rule / track） -->
+    <color name="pagekin_frame">#EEEDE8</color>
+    <color name="pagekin_sunken">#0D17171A</color>
+    <color name="pagekin_surface">#F7F6F2</color>
+    <color name="pagekin_surface_2">#F1F0EC</color>
+    <color name="pagekin_paper">#FFFEFB</color>
+    <color name="pagekin_ink">#17171A</color>
+    <color name="pagekin_ink_2">#55555E</color>
+    <color name="pagekin_ink_3">#696972</color>
+    <color name="pagekin_ink_4">#A1A1A8</color>
+    <color name="pagekin_rule">#1217171A</color>
+    <color name="pagekin_rule_strong">#2417171A</color>
+    <color name="pagekin_track">#1A17171A</color>
+
+    <!-- 黛蓝强调色（accent） -->
+    <color name="pagekin_accent">#2C4A8C</color>
+    <color name="pagekin_accent_hover">#1F3870</color>
+    <color name="pagekin_accent_ink">#FFFFFF</color>
+    <color name="pagekin_accent_soft">#172C4A8C</color>
+    <color name="pagekin_accent_line">#592C4A8C</color>
+    <color name="pagekin_accent_track">#2E2C4A8C</color>
+
+    <!-- 语义色（ok / warn / danger） -->
+    <color name="pagekin_ok">#2F6B4F</color>
+    <color name="pagekin_ok_soft">#1A2F6B4F</color>
+    <color name="pagekin_warn">#B54708</color>
+    <color name="pagekin_warn_soft">#1AB54708</color>
+    <color name="pagekin_danger">#B42318</color>
+    <color name="pagekin_danger_ink">#FFFFFF</color>
+    <color name="pagekin_danger_soft">#14B42318</color>
+    <color name="pagekin_danger_line">#80B42318</color>
+
+    <!-- 遮罩与浮层底（scrim / layer） -->
+    <color name="pagekin_scrim">#5917171A</color>
+    <!-- layer: alias of paper = #FFFEFB -->
+    <color name="pagekin_layer">#FFFEFB</color>
+
+    <!-- 派生色：强调色（tokens.css 由 color-mix 求得，已求值成近似 hex） -->
+    <!-- accent-edge: color-mix(in srgb, #2C4A8C 70%, #17171A) = #263B6A -->
+    <color name="pagekin_accent_edge">#263B6A</color>
+    <!-- accent-press: color-mix(in srgb, #1F3870 82%, #17171A) = #1E3261 -->
+    <color name="pagekin_accent_press">#1E3261</color>
+    <!-- accent-base: color-mix(in srgb, #2C4A8C 56%, #17171A) = #23345A -->
+    <color name="pagekin_accent_base">#23345A</color>
+    <!-- accent-top: color-mix(in oklab, #2C4A8C 97%, white) = #324F90 -->
+    <color name="pagekin_accent_top">#324F90</color>
+    <!-- accent-hover-top: color-mix(in oklab, #1F3870 97%, white) = #253E74 -->
+    <color name="pagekin_accent_hover_top">#253E74</color>
+
+    <!-- 派生色：纸面与受光（tokens.css 由 color-mix / var 求得） -->
+    <color name="pagekin_hi">#47FFFFFF</color>
+    <color name="pagekin_paper_hi">#E6FFFFFF</color>
+    <!-- paper-top: alias of paper = #FFFEFB -->
+    <color name="pagekin_paper_top">#FFFEFB</color>
+    <!-- paper-foot: color-mix(in oklab, #FFFEFB 98.5%, #17171A) = #FBFAF7 -->
+    <color name="pagekin_paper_foot">#FBFAF7</color>
+    <!-- paper-edge: color-mix(in srgb, #17171A 16%, transparent) = #2917171A -->
+    <color name="pagekin_paper_edge">#2917171A</color>
+    <!-- paper-press: alias of surface-2 = #F1F0EC -->
+    <color name="pagekin_paper_press">#F1F0EC</color>
+
+    <!-- 派生色：边线、投影与淡墨底（tokens.css 由 color-mix / rgba 求得） -->
+    <!-- edge: color-mix(in srgb, #17171A 49%, transparent) = #7D17171A -->
+    <color name="pagekin_edge">#7D17171A</color>
+    <!-- edge-strong: color-mix(in srgb, #17171A 66%, transparent) = #A817171A -->
+    <color name="pagekin_edge_strong">#A817171A</color>
+    <color name="pagekin_lift">#2917171A</color>
+    <color name="pagekin_lift_soft">#1A17171A</color>
+    <!-- lift-accent: color-mix(in srgb, #263B6A 72%, transparent) = #B8263B6A -->
+    <color name="pagekin_lift_accent">#B8263B6A</color>
+    <color name="pagekin_sink">#3317171A</color>
+    <!-- wash: color-mix(in srgb, #17171A 6%, transparent) = #0F17171A -->
+    <color name="pagekin_wash">#0F17171A</color>
+    <!-- wash-strong: color-mix(in srgb, #17171A 11%, transparent) = #1C17171A -->
+    <color name="pagekin_wash_strong">#1C17171A</color>
+
+    <!-- 派生色：危险态（tokens.css 由 color-mix 求得） -->
+    <!-- danger-edge: color-mix(in srgb, #B42318 70%, transparent) = #B3B42318 -->
+    <color name="pagekin_danger_edge">#B3B42318</color>
+    <!-- danger-hover: color-mix(in srgb, #B42318 86%, #17171A) = #9E2118 -->
+    <color name="pagekin_danger_hover">#9E2118</color>
+    <!-- danger-press: color-mix(in srgb, #B42318 74%, #17171A) = #8B2019 -->
+    <color name="pagekin_danger_press">#8B2019</color>
+</resources>

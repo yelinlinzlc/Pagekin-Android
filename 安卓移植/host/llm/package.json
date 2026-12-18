@@ -1,0 +1,36 @@
+{
+  "name": "@pagekin/host-llm",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Pagekin Android host LLM protocol layer (P2-6a): upstream electron/llm 4 protocols + model discovery bundled as a single Node ESM file for the Node 24.5 host, verified against local loopback mock servers",
+  "license": "GPL-3.0-only",
+  "type": "module",
+  "main": "./dist/llm.mjs",
+  "exports": {
+    ".": "./dist/llm.mjs",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist",
+    "src",
+    "scripts",
+    "support",
+    "test",
+    "artifacts",
+    "README.md"
+  ],
+  "engines": {
+    "node": ">=24.5.0"
+  },
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "smoke": "node scripts/smoke.mjs",
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "test": "node scripts/build.mjs && node --test test/ && node scripts/smoke.mjs"
+  },
+  "devDependencies": {
+    "@types/node": "^24.19.5",
+    "esbuild": "^0.28.2",
+    "typescript": "^6.0.2"
+  }
+}

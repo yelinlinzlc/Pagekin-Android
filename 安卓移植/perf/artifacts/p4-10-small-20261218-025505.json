@@ -1,0 +1,1871 @@
+{
+  "meta": {
+    "task": "P4-10 host-layer large-book performance benchmark",
+    "scale": "small",
+    "label": null,
+    "startedAt": "2026-12-18T02:55:05.330Z",
+    "finishedAt": "2026-12-18T02:55:07.221Z",
+    "durationMs": 1545,
+    "runDir": "D:\\Temp\\opencode\\perf\\small-20261218-025505",
+    "config": {
+      "chapters": 50,
+      "charsPerChapter": 2000,
+      "characters": 10,
+      "blueprints": 20,
+      "kbDocs": 50,
+      "kbDocChars": 2000,
+      "embedDim": 64,
+      "seed": 20261218,
+      "prepareChapter": 20,
+      "cancelChapter": 10,
+      "genFirstChapter": 11,
+      "seedBase": 20261218,
+      "readReps": 15,
+      "writeReps": 10,
+      "genReps": 10,
+      "prepareReps": 10,
+      "archiveReps": 10,
+      "restoreReps": 10,
+      "coldRestarts": 5,
+      "generation": {
+        "chapters": 10,
+        "targetUnits": 2000,
+        "draftChars": 2000,
+        "streamChunks": 40,
+        "streamDelayMs": 4,
+        "cancelDelayMs": 80
+      },
+      "transport": "JSON envelope via runtime.handleMessage (same P1-2 protocol as WebView bridge); createRendererClient-compatible inbound JSON.stringify/parse"
+    },
+    "machine": {
+      "platform": "win32",
+      "osRelease": "10.0.26300",
+      "arch": "x64",
+      "cpuModel": "AMD Ryzen 7 9700X 8-Core Processor             ",
+      "cpuCount": 16,
+      "totalMemBytes": 33341927424,
+      "totalMemGB": 31.05,
+      "freeMemGB": 6.19,
+      "node": "v26.13.0",
+      "v8": "14.6.202.34-node.40",
+      "sqlite": "3.54.0",
+      "hostname": "DESKTOP-MPT53VV",
+      "timezone": "Asia/Shanghai"
+    },
+    "snapshots": {
+      "hostEntry": {
+        "copiedAt": "2026-12-18T10:37:14.5490942+08:00",
+        "source": "D:\\工程\\AI产物\\娱乐\\01_项目\\Pagekin\\安卓移植\\host\\entry\\dist\\pagekin-host.mjs",
+        "bundleSha256": "3b4e673754b7f9373be144f20142496f5ac116385350526f101f6b692ad3c9a1",
+        "bundleBytes": 3339306,
+        "sourceLastWrite": "2026-12-18T09:41:18.7970427+08:00",
+        "nodeVersion": "v26.13.0",
+        "snapshotPath": "D:\\工程\\AI产物\\娱乐\\01_项目\\Pagekin\\安卓移植\\perf\\snapshot\\host-entry\\dist\\pagekin-host.mjs",
+        "verifiedSha256": "3b4e673754b7f9373be144f20142496f5ac116385350526f101f6b692ad3c9a1",
+        "verifiedBytes": 3339306
+      },
+      "hostArchive": {
+        "copiedAt": "2026-12-18T10:37:23.1469047+08:00",
+        "bundleSha256": "0658b669ce758bb5bc4d45ef439623d6e227ac13dc6ffa0a119aebcf750bb02f",
+        "bundleBytes": 1209127,
+        "sourceLastWrite": "2026-12-18T10:26:27.3024226+08:00",
+        "importedPath": "D:\\工程\\AI产物\\娱乐\\01_项目\\Pagekin\\安卓移植\\host\\archive\\dist\\pagekin-archive.mjs",
+        "verifiedSha256": "0658b669ce758bb5bc4d45ef439623d6e227ac13dc6ffa0a119aebcf750bb02f",
+        "verifiedBytes": 1209127
+      }
+    },
+    "nodeTargetNote": "Target device runtime is Node 24.5.0 / SQLite 3.50.3; this benchmark runs on local Node v26.13.0 / SQLite 3.54.0 (no device/emulator used).",
+    "status": "failed"
+  },
+  "phases": {
+    "afterFixtureBuild": {
+      "rssBytes": 104914944,
+      "rssMB": 100.05,
+      "heapTotalMB": 33.39,
+      "heapUsedMB": 23.86,
+      "externalMB": 8.64,
+      "arrayBuffersMB": 1.03
+    },
+    "afterChapterOps": {
+      "rssBytes": 107909120,
+      "rssMB": 102.91,
+      "heapTotalMB": 35.64,
+      "heapUsedMB": 20.93,
+      "externalMB": 8.57,
+      "arrayBuffersMB": 0.95
+    },
+    "afterKbSearch": {
+      "rssBytes": 112386048,
+      "rssMB": 107.18,
+      "heapTotalMB": 40.39,
+      "heapUsedMB": 28.47,
+      "externalMB": 8.03,
+      "arrayBuffersMB": 0.41
+    },
+    "afterPrepare": {
+      "rssBytes": 129675264,
+      "rssMB": 123.67,
+      "heapTotalMB": 55.64,
+      "heapUsedMB": 27.64,
+      "externalMB": 8.01,
+      "arrayBuffersMB": 0.4
+    }
+  },
+  "ops": {
+    "db:draft-list-all": {
+      "n": 15,
+      "p50": 0.846,
+      "p95": 1.146,
+      "max": 1.429,
+      "min": 0.779,
+      "mean": 0.892,
+      "total": 13.383,
+      "samples": [
+        0.846,
+        0.797,
+        0.833,
+        0.817,
+        0.84,
+        0.8,
+        0.895,
+        1.429,
+        0.91,
+        0.855,
+        0.833,
+        1.025,
+        0.877,
+        0.848,
+        0.779
+      ],
+      "metas": [
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        50
+      ],
+      "count": 50,
+      "payloadBytes": 12324,
+      "jsonRoundTripMs": 0.031
+    },
+    "db:blueprint-get-all": {
+      "n": 15,
+      "p50": 0.674,
+      "p95": 0.753,
+      "max": 0.782,
+      "min": 0.652,
+      "mean": 0.693,
+      "total": 10.402,
+      "samples": [
+        0.782,
+        0.736,
+        0.741,
+        0.717,
+        0.696,
+        0.69,
+        0.668,
+        0.698,
+        0.669,
+        0.674,
+        0.662,
+        0.674,
+        0.672,
+        0.672,
+        0.652
+      ],
+      "metas": [
+        20,
+        20,
+        20,
+        20,
+        20,
+        20,
+        20,
+        20,
+        20,
+        20,
+        20,
+        20,
+        20,
+        20,
+        20
+      ],
+      "count": 20,
+      "payloadBytes": 9185,
+      "jsonRoundTripMs": 0.02
+    },
+    "db:draft-authority-sequence": {
+      "n": 10,
+      "p50": 0.685,
+      "p95": 0.728,
+      "max": 0.73,
+      "min": 0.651,
+      "mean": 0.69,
+      "total": 6.9,
+      "samples": [
+        0.73,
+        0.722,
+        0.673,
+        0.717,
+        0.725,
+        0.696,
+        0.651,
+        0.651,
+        0.671,
+        0.662
+      ],
+      "metas": [
+        "empty",
+        "empty",
+        "empty",
+        "empty",
+        "empty",
+        "empty",
+        "empty",
+        "empty",
+        "empty",
+        "empty"
+      ],
+      "sampleStatus": "empty"
+    },
+    "db:draft-get-full[first]": {
+      "n": 15,
+      "p50": 0.697,
+      "p95": 0.756,
+      "max": 0.78,
+      "min": 0.682,
+      "mean": 0.709,
+      "total": 10.633,
+      "samples": [
+        0.78,
+        0.705,
+        0.69,
+        0.724,
+        0.682,
+        0.69,
+        0.697,
+        0.687,
+        0.743,
+        0.716,
+        0.683,
+        0.746,
+        0.709,
+        0.689,
+        0.692
+      ],
+      "metas": [
+        1993,
+        1993,
+        1993,
+        1993,
+        1993,
+        1993,
+        1993,
+        1993,
+        1993,
+        1993,
+        1993,
+        1993,
+        1993,
+        1993,
+        1993
+      ],
+      "draftId": 1,
+      "contentChars": 1993,
+      "payloadBytes": 6135,
+      "jsonRoundTripMs": 0.008
+    },
+    "db:draft-full-json-roundtrip": {
+      "n": 1,
+      "p50": 0.008,
+      "p95": 0.008,
+      "payloadBytes": 6135,
+      "note": "JSON.stringify+parse of the draft-get-full response payload only (outbound wire copy estimate)"
+    },
+    "db:draft-get-full[middle]": {
+      "n": 15,
+      "p50": 0.704,
+      "p95": 0.74,
+      "max": 0.759,
+      "min": 0.681,
+      "mean": 0.707,
+      "total": 10.598,
+      "samples": [
+        0.759,
+        0.732,
+        0.711,
+        0.691,
+        0.729,
+        0.689,
+        0.691,
+        0.707,
+        0.688,
+        0.704,
+        0.699,
+        0.681,
+        0.711,
+        0.7,
+        0.707
+      ],
+      "metas": [
+        1996,
+        1996,
+        1996,
+        1996,
+        1996,
+        1996,
+        1996,
+        1996,
+        1996,
+        1996,
+        1996,
+        1996,
+        1996,
+        1996,
+        1996
+      ],
+      "draftId": 26,
+      "contentChars": 1996,
+      "payloadBytes": 6149,
+      "jsonRoundTripMs": 0.008
+    },
+    "db:draft-get-full[last]": {
+      "n": 15,
+      "p50": 0.703,
+      "p95": 0.761,
+      "max": 0.812,
+      "min": 0.683,
+      "mean": 0.709,
+      "total": 10.642,
+      "samples": [
+        0.711,
+        0.703,
+        0.74,
+        0.698,
+        0.693,
+        0.693,
+        0.683,
+        0.812,
+        0.717,
+        0.683,
+        0.709,
+        0.687,
+        0.686,
+        0.706,
+        0.722
+      ],
+      "metas": [
+        1996,
+        1996,
+        1996,
+        1996,
+        1996,
+        1996,
+        1996,
+        1996,
+        1996,
+        1996,
+        1996,
+        1996,
+        1996,
+        1996,
+        1996
+      ],
+      "draftId": 50,
+      "contentChars": 1996,
+      "payloadBytes": 6145,
+      "jsonRoundTripMs": 0.007
+    },
+    "chapter:trash-list": {
+      "n": 10,
+      "p50": 0.643,
+      "p95": 0.844,
+      "max": 0.889,
+      "min": 0.601,
+      "mean": 0.677,
+      "total": 6.767,
+      "samples": [
+        0.889,
+        0.789,
+        0.647,
+        0.626,
+        0.64,
+        0.653,
+        0.601,
+        0.656,
+        0.626,
+        0.64
+      ],
+      "metas": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "note": "trash not seeded; empty list (query + channel path exercised)"
+    },
+    "writing-stats:read": {
+      "n": 10,
+      "p50": 0.056,
+      "p95": 0.339,
+      "max": 0.511,
+      "min": 0.049,
+      "mean": 0.11,
+      "total": 1.104,
+      "samples": [
+        0.511,
+        0.13,
+        0.084,
+        0.062,
+        0.055,
+        0.052,
+        0.05,
+        0.049,
+        0.054,
+        0.058
+      ],
+      "metas": [
+        "2026-12-18",
+        "2026-12-18",
+        "2026-12-18",
+        "2026-12-18",
+        "2026-12-18",
+        "2026-12-18",
+        "2026-12-18",
+        "2026-12-18",
+        "2026-12-18",
+        "2026-12-18"
+      ]
+    },
+    "project:overview-current": {
+      "n": 10,
+      "p50": 1.663,
+      "p95": 2.399,
+      "max": 2.819,
+      "min": 1.576,
+      "mean": 1.798,
+      "total": 17.983,
+      "samples": [
+        1.884,
+        2.819,
+        1.795,
+        1.668,
+        1.727,
+        1.658,
+        1.614,
+        1.648,
+        1.576,
+        1.594
+      ],
+      "metas": [
+        78325,
+        78325,
+        78325,
+        78325,
+        78325,
+        78325,
+        78325,
+        78325,
+        78325,
+        78325
+      ],
+      "totalWords": 78325,
+      "stages": [
+        {
+          "id": "configuration",
+          "status": "in-progress",
+          "count": 6
+        },
+        {
+          "id": "architecture",
+          "status": "in-progress",
+          "count": 2
+        },
+        {
+          "id": "blueprint",
+          "status": "in-progress",
+          "count": 20
+        },
+        {
+          "id": "drafting",
+          "status": "completed",
+          "count": 50
+        },
+        {
+          "id": "review",
+          "status": "not-started",
+          "count": 0
+        },
+        {
+          "id": "finalization",
+          "status": "not-started",
+          "count": 0
+        }
+      ]
+    },
+    "project:recent-list": {
+      "n": 15,
+      "p50": 0.699,
+      "p95": 0.797,
+      "max": 0.861,
+      "min": 0.673,
+      "mean": 0.718,
+      "total": 10.763,
+      "samples": [
+        0.861,
+        0.769,
+        0.699,
+        0.741,
+        0.713,
+        0.691,
+        0.711,
+        0.698,
+        0.694,
+        0.763,
+        0.688,
+        0.679,
+        0.707,
+        0.676,
+        0.673
+      ],
+      "metas": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "count": 1,
+      "payloadBytes": 267,
+      "note": "bundle has no project:list channel; project:recent-list is the project list channel"
+    },
+    "project:get-runtime-context": {
+      "n": 15,
+      "p50": 0.002,
+      "p95": 0.022,
+      "max": 0.047,
+      "min": 0.002,
+      "mean": 0.006,
+      "total": 0.091,
+      "samples": [
+        0.047,
+        0.012,
+        0.003,
+        0.002,
+        0.002,
+        0.002,
+        0.002,
+        0.002,
+        0.002,
+        0.003,
+        0.004,
+        0.003,
+        0.002,
+        0.002,
+        0.002
+      ],
+      "metas": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    "project:peek-overview": {
+      "n": 10,
+      "p50": 0.002,
+      "p95": 0.007,
+      "max": 0.011,
+      "min": 0.002,
+      "mean": 0.003,
+      "total": 0.033,
+      "samples": [
+        0.011,
+        0.003,
+        0.003,
+        0.002,
+        0.002,
+        0.002,
+        0.002,
+        0.003,
+        0.002,
+        0.002
+      ],
+      "metas": [
+        "unavailable",
+        "unavailable",
+        "unavailable",
+        "unavailable",
+        "unavailable",
+        "unavailable",
+        "unavailable",
+        "unavailable",
+        "unavailable",
+        "unavailable"
+      ],
+      "state": "unavailable",
+      "payloadBytes": 23
+    },
+    "db:draft-update-content": {
+      "n": 10,
+      "p50": 1.611,
+      "p95": 3.095,
+      "max": 3.279,
+      "min": 1.443,
+      "mean": 2.076,
+      "total": 20.76,
+      "samples": [
+        3.279,
+        2.614,
+        2.869,
+        1.649,
+        1.574,
+        2.847,
+        1.513,
+        1.47,
+        1.443,
+        1.501
+      ],
+      "wordCountComputeMs": {
+        "n": 10,
+        "p50": 0.079,
+        "p95": 0.087,
+        "max": 0.089,
+        "min": 0.074,
+        "mean": 0.08,
+        "total": 0.795
+      },
+      "inboundPayloadBytesApprox": 6001,
+      "note": "channel payload includes content + wordCount; host also runs recordWriting (draft-get-full before image + countDraftUnits before/after + writing-stats.json write)"
+    }
+  },
+  "fixture": {
+    "insertionMethod": "real upstream channels via bridge ipc:invoke (dialog:select-folder grant -> project:create -> project:open -> db:* -> kb:*)",
+    "phases": {
+      "createProject": {
+        "grantMs": 2.483,
+        "createInvokeMs": 139.288,
+        "projectId": "942c88a3-21ba-497f-a609-df842858235b",
+        "projectPath": "D:\\Temp\\opencode\\perf\\small-20261218-025505\\projects\\P4-10大书-small"
+      },
+      "openProject": {
+        "openInvokeMs": 24.83
+      },
+      "projectCoreUpdateMs": 1.856,
+      "blueprints": {
+        "count": 20,
+        "ms": 1.665
+      },
+      "characterRoster": {
+        "count": 10,
+        "ms": 5.284,
+        "revision": 1
+      },
+      "chapters": {
+        "count": 50,
+        "charsPerChapter": 2000,
+        "totalChars": 99790,
+        "totalDraftUnits": 78325,
+        "totalMs": 134.023,
+        "perChapterMs": {
+          "n": 50,
+          "p50": 2.355,
+          "p95": 2.78,
+          "max": 4.352,
+          "min": 2.167,
+          "mean": 2.449,
+          "total": 122.439
+        },
+        "wordCountComputeMs": {
+          "n": 50,
+          "p50": 0.078,
+          "p95": 0.135,
+          "max": 3.056,
+          "min": 0.075,
+          "mean": 0.144,
+          "total": 7.223
+        },
+        "firstDraftId": 1,
+        "midDraftId": 26,
+        "lastDraftId": 50
+      },
+      "kbImport": {
+        "docs": 50,
+        "docChars": 2000,
+        "perDocMs": {
+          "n": 50,
+          "p50": 3.699,
+          "p95": 5.459,
+          "max": 22.636,
+          "min": 3.088,
+          "mean": 4.22,
+          "total": 211.005
+        },
+        "totalMs": 211.005,
+        "stats": {
+          "documentCount": 50,
+          "totalChunks": 259,
+          "vectorDimension": 64
+        },
+        "embeddingRequests": 50,
+        "embeddedInputs": 259,
+        "planningDocs": 10,
+        "finalizedDocs": 40
+      }
+    },
+    "totalMs": 526.813,
+    "dbSizesAfterBuild": {
+      "files": {
+        "project.db": 675840,
+        "project.db-wal": 1631552,
+        "project.db-shm": 32768,
+        "knowledge.db": 4096,
+        "knowledge.db-wal": 3613272,
+        "knowledge.db-shm": 32768
+      },
+      "projectDbBytes": 675840,
+      "projectDbWalBytes": 1631552,
+      "projectDbShmBytes": 32768,
+      "knowledgeDbBytes": 4096,
+      "knowledgeDbWalBytes": 3613272,
+      "knowledgeDbShmBytes": 32768,
+      "walBytes": 5244824,
+      "totalBytes": 5990296
+    },
+    "payloadBytes": {
+      "draftListAll": 12324,
+      "blueprintGetAll": 9185
+    },
+    "dbSizesAfterClose": {
+      "files": {
+        "project.db": 1093632,
+        "knowledge.db": 1015808
+      },
+      "projectDbBytes": 1093632,
+      "projectDbWalBytes": 0,
+      "projectDbShmBytes": 0,
+      "knowledgeDbBytes": 1015808,
+      "knowledgeDbWalBytes": 0,
+      "knowledgeDbShmBytes": 0,
+      "walBytes": 0,
+      "totalBytes": 2109440
+    }
+  },
+  "boot": {
+    "moduleProbe": {
+      "runs": [
+        {
+          "bundlePath": "D:\\工程\\AI产物\\娱乐\\01_项目\\Pagekin\\安卓移植\\perf\\snapshot\\host-entry\\dist\\pagekin-host.mjs",
+          "bundleBytes": 3339306,
+          "bundleSha256": "3b4e673754b7f9373be144f20142496f5ac116385350526f101f6b692ad3c9a1",
+          "node": "v26.13.0",
+          "sqlite": "3.54.0",
+          "importMs": 47.434,
+          "rssBeforeMB": 43.34,
+          "rssAfterMB": 62.46,
+          "heapUsedAfterMB": 12.14,
+          "externalAfterMB": 7.75,
+          "exportCount": 11,
+          "exports": [
+            "CURRENT_DESKTOP_SCHEMA_VERSION",
+            "HOST_BRIDGE_PROTOCOL",
+            "HOST_BRIDGE_VERSION",
+            "TEST_KEYSTORE_BACKEND",
+            "createAesGcmKeystore",
+            "createDeterministicTestKeystore",
+            "createHostRuntime",
+            "createRendererClient",
+            "ensureHttpProxyFromEnvSupport",
+            "runSmoke",
+            "sha256Hex"
+          ]
+        },
+        {
+          "bundlePath": "D:\\工程\\AI产物\\娱乐\\01_项目\\Pagekin\\安卓移植\\perf\\snapshot\\host-entry\\dist\\pagekin-host.mjs",
+          "bundleBytes": 3339306,
+          "bundleSha256": "3b4e673754b7f9373be144f20142496f5ac116385350526f101f6b692ad3c9a1",
+          "node": "v26.13.0",
+          "sqlite": "3.54.0",
+          "importMs": 48.601,
+          "rssBeforeMB": 43.4,
+          "rssAfterMB": 62.48,
+          "heapUsedAfterMB": 12.16,
+          "externalAfterMB": 7.75,
+          "exportCount": 11,
+          "exports": [
+            "CURRENT_DESKTOP_SCHEMA_VERSION",
+            "HOST_BRIDGE_PROTOCOL",
+            "HOST_BRIDGE_VERSION",
+            "TEST_KEYSTORE_BACKEND",
+            "createAesGcmKeystore",
+            "createDeterministicTestKeystore",
+            "createHostRuntime",
+            "createRendererClient",
+            "ensureHttpProxyFromEnvSupport",
+            "runSmoke",
+            "sha256Hex"
+          ]
+        },
+        {
+          "bundlePath": "D:\\工程\\AI产物\\娱乐\\01_项目\\Pagekin\\安卓移植\\perf\\snapshot\\host-entry\\dist\\pagekin-host.mjs",
+          "bundleBytes": 3339306,
+          "bundleSha256": "3b4e673754b7f9373be144f20142496f5ac116385350526f101f6b692ad3c9a1",
+          "node": "v26.13.0",
+          "sqlite": "3.54.0",
+          "importMs": 47.259,
+          "rssBeforeMB": 43.41,
+          "rssAfterMB": 62.43,
+          "heapUsedAfterMB": 12.16,
+          "externalAfterMB": 7.75,
+          "exportCount": 11,
+          "exports": [
+            "CURRENT_DESKTOP_SCHEMA_VERSION",
+            "HOST_BRIDGE_PROTOCOL",
+            "HOST_BRIDGE_VERSION",
+            "TEST_KEYSTORE_BACKEND",
+            "createAesGcmKeystore",
+            "createDeterministicTestKeystore",
+            "createHostRuntime",
+            "createRendererClient",
+            "ensureHttpProxyFromEnvSupport",
+            "runSmoke",
+            "sha256Hex"
+          ]
+        }
+      ],
+      "importMs": {
+        "n": 3,
+        "p50": 47.434,
+        "p95": 48.484,
+        "max": 48.601,
+        "min": 47.259,
+        "mean": 47.765,
+        "total": 143.294
+      },
+      "rssAfterMB": {
+        "n": 3,
+        "p50": 62.46,
+        "p95": 62.478,
+        "max": 62.48,
+        "min": 62.43,
+        "mean": 62.457,
+        "total": 187.37
+      },
+      "heapUsedAfterMB": {
+        "n": 3,
+        "p50": 12.16,
+        "p95": 12.16,
+        "max": 12.16,
+        "min": 12.14,
+        "mean": 12.153,
+        "total": 36.46
+      },
+      "exportCount": 11,
+      "exports": [
+        "CURRENT_DESKTOP_SCHEMA_VERSION",
+        "HOST_BRIDGE_PROTOCOL",
+        "HOST_BRIDGE_VERSION",
+        "TEST_KEYSTORE_BACKEND",
+        "createAesGcmKeystore",
+        "createDeterministicTestKeystore",
+        "createHostRuntime",
+        "createRendererClient",
+        "ensureHttpProxyFromEnvSupport",
+        "runSmoke",
+        "sha256Hex"
+      ]
+    },
+    "inProcessImportMs": 36.399,
+    "rssBeforeImportMB": 57.66,
+    "rssAfterImportMB": 66.41,
+    "heapUsedAfterImportMB": 12.7,
+    "node": "v26.13.0",
+    "sqlite": "3.54.0",
+    "runtimeStart": {
+      "startMsInProcess": 15.576,
+      "hostTimings": {
+        "startMs": 15.576,
+        "globalMigrationMs": 11.639,
+        "controllerRegisterMs": 1.806,
+        "windowSetupMs": 0.183,
+        "lastProjectCreateMs": null,
+        "lastProjectMigrationMs": null,
+        "lastProjectInitMs": null,
+        "lastProjectOpenMs": null,
+        "closeMs": null
+      },
+      "channels": {
+        "total": 294,
+        "upstream": 273,
+        "test": 21
+      },
+      "hasProjectListChannel": false,
+      "projectChannels": [
+        "project:create",
+        "project:delete",
+        "project:get-runtime-context",
+        "project:import-legacy-copy",
+        "project:open",
+        "project:overview-current",
+        "project:peek-overview",
+        "project:recent-list",
+        "project:recent-remove",
+        "project:save",
+        "project:smoke-open-confirm",
+        "project:smoke-open-request",
+        "project:update-config"
+      ],
+      "kbChannels": [
+        "kb:backfill-vectors",
+        "kb:cancel-planning-import",
+        "kb:clear-all",
+        "kb:fill-document-vectors",
+        "kb:get-vector-rebuild-status",
+        "kb:get-vectorless-count",
+        "kb:import-planning-text",
+        "kb:import-reference-text",
+        "kb:import-text",
+        "kb:list-documents",
+        "kb:list-stale-documents",
+        "kb:planning-import-conflicts",
+        "kb:read-document-copy",
+        "kb:rebuild-stop",
+        "kb:save-document-copy",
+        "kb:search",
+        "kb:search-writing-context",
+        "kb:stats",
+        "kb:tidy-stop"
+      ],
+      "generationChannels": [
+        "generation:begin",
+        "generation:begin-batch",
+        "generation:bind-material-decision",
+        "generation:cancel",
+        "generation:commit-draft",
+        "generation:compose-visible",
+        "generation:confirm-batch-finalization",
+        "generation:discard-candidate",
+        "generation:execute",
+        "generation:find-blueprint-recovery",
+        "generation:list",
+        "generation:list-batches",
+        "generation:list-directory-progress",
+        "generation:list-recovery",
+        "generation:pause",
+        "generation:prepare-draft-context",
+        "generation:read",
+        "generation:read-batch",
+        "generation:read-context",
+        "generation:read-visible-composition",
+        "generation:restart",
+        "generation:resume",
+        "generation:retry-draft-short-outline",
+        "generation:set-recovery-abandoned"
+      ],
+      "rssAfterStartMB": 69.48,
+      "heapUsedAfterStartMB": 14.66,
+      "schemaVersion": 13,
+      "protocol": 1,
+      "version": "0.2.0"
+    }
+  },
+  "kb": {
+    "stats": {
+      "documentCount": 50,
+      "totalChunks": 259,
+      "vectorDimension": 64
+    },
+    "ftsHit": {
+      "n": 15,
+      "p50": 3.891,
+      "p95": 4.905,
+      "max": 6.632,
+      "min": 3.726,
+      "mean": 4.079,
+      "total": 61.18,
+      "samples": [
+        6.632,
+        4.158,
+        4.165,
+        3.982,
+        4.108,
+        3.892,
+        3.801,
+        3.859,
+        3.755,
+        3.729,
+        3.754,
+        3.943,
+        3.726,
+        3.891,
+        3.787
+      ],
+      "queries": [
+        {
+          "query": "铜镜旧案",
+          "hits": 5,
+          "topScore": 0.5,
+          "matchedBy": "words",
+          "ranking": "fts",
+          "payloadBytes": 15123
+        },
+        {
+          "query": "雪夜灯火",
+          "hits": 5,
+          "topScore": 0.5,
+          "matchedBy": "words",
+          "ranking": "fts",
+          "payloadBytes": 17763
+        },
+        {
+          "query": "渡口账本",
+          "hits": 5,
+          "topScore": 0.5,
+          "matchedBy": "words",
+          "ranking": "fts",
+          "payloadBytes": 17715
+        },
+        {
+          "query": "青石药铺",
+          "hits": 5,
+          "topScore": 0.5,
+          "matchedBy": "words",
+          "ranking": "fts",
+          "payloadBytes": 17167
+        },
+        {
+          "query": "雨声石阶",
+          "hits": 5,
+          "topScore": 0.5,
+          "matchedBy": "words",
+          "ranking": "fts",
+          "payloadBytes": 17733
+        },
+        {
+          "query": "少年长剑",
+          "hits": 5,
+          "topScore": 0.5,
+          "matchedBy": "words",
+          "ranking": "fts",
+          "payloadBytes": 16577
+        },
+        {
+          "query": "铜镜旧案",
+          "hits": 5,
+          "topScore": 0.5,
+          "matchedBy": "words",
+          "ranking": "fts",
+          "payloadBytes": 15123
+        },
+        {
+          "query": "雪夜灯火",
+          "hits": 5,
+          "topScore": 0.5,
+          "matchedBy": "words",
+          "ranking": "fts",
+          "payloadBytes": 17763
+        },
+        {
+          "query": "渡口账本",
+          "hits": 5,
+          "topScore": 0.5,
+          "matchedBy": "words",
+          "ranking": "fts",
+          "payloadBytes": 17715
+        },
+        {
+          "query": "青石药铺",
+          "hits": 5,
+          "topScore": 0.5,
+          "matchedBy": "words",
+          "ranking": "fts",
+          "payloadBytes": 17167
+        },
+        {
+          "query": "雨声石阶",
+          "hits": 5,
+          "topScore": 0.5,
+          "matchedBy": "words",
+          "ranking": "fts",
+          "payloadBytes": 17733
+        },
+        {
+          "query": "少年长剑",
+          "hits": 5,
+          "topScore": 0.5,
+          "matchedBy": "words",
+          "ranking": "fts",
+          "payloadBytes": 16577
+        },
+        {
+          "query": "铜镜旧案",
+          "hits": 5,
+          "topScore": 0.5,
+          "matchedBy": "words",
+          "ranking": "fts",
+          "payloadBytes": 15123
+        },
+        {
+          "query": "雪夜灯火",
+          "hits": 5,
+          "topScore": 0.5,
+          "matchedBy": "words",
+          "ranking": "fts",
+          "payloadBytes": 17763
+        },
+        {
+          "query": "渡口账本",
+          "hits": 5,
+          "topScore": 0.5,
+          "matchedBy": "words",
+          "ranking": "fts",
+          "payloadBytes": 17715
+        }
+      ]
+    },
+    "ftsMiss": {
+      "n": 10,
+      "p50": 2.563,
+      "p95": 2.618,
+      "max": 2.636,
+      "min": 2.42,
+      "mean": 2.539,
+      "total": 25.39,
+      "samples": [
+        2.584,
+        2.571,
+        2.514,
+        2.636,
+        2.554,
+        2.592,
+        2.442,
+        2.42,
+        2.48,
+        2.596
+      ],
+      "queries": [
+        {
+          "query": "量子芯片",
+          "hits": 0,
+          "payloadBytes": 2
+        },
+        {
+          "query": "火箭发射",
+          "hits": 0,
+          "payloadBytes": 2
+        },
+        {
+          "query": "股票市场",
+          "hits": 0,
+          "payloadBytes": 2
+        },
+        {
+          "query": "冰川时代",
+          "hits": 0,
+          "payloadBytes": 2
+        },
+        {
+          "query": "量子芯片",
+          "hits": 0,
+          "payloadBytes": 2
+        },
+        {
+          "query": "火箭发射",
+          "hits": 0,
+          "payloadBytes": 2
+        },
+        {
+          "query": "股票市场",
+          "hits": 0,
+          "payloadBytes": 2
+        },
+        {
+          "query": "冰川时代",
+          "hits": 0,
+          "payloadBytes": 2
+        },
+        {
+          "query": "量子芯片",
+          "hits": 0,
+          "payloadBytes": 2
+        },
+        {
+          "query": "火箭发射",
+          "hits": 0,
+          "payloadBytes": 2
+        }
+      ]
+    },
+    "ftsWritingContext": {
+      "n": 10,
+      "p50": 3.7,
+      "p95": 3.911,
+      "max": 3.952,
+      "min": 3.598,
+      "mean": 3.739,
+      "total": 37.394,
+      "samples": [
+        3.709,
+        3.861,
+        3.672,
+        3.63,
+        3.681,
+        3.692,
+        3.598,
+        3.853,
+        3.952,
+        3.746
+      ],
+      "queries": [
+        {
+          "query": "渡口账本",
+          "hits": 5,
+          "payloadBytes": 17715
+        },
+        {
+          "query": "青石药铺",
+          "hits": 5,
+          "payloadBytes": 17167
+        },
+        {
+          "query": "雨声石阶",
+          "hits": 5,
+          "payloadBytes": 17733
+        },
+        {
+          "query": "少年长剑",
+          "hits": 5,
+          "payloadBytes": 16577
+        },
+        {
+          "query": "铜镜旧案",
+          "hits": 5,
+          "payloadBytes": 15123
+        },
+        {
+          "query": "雪夜灯火",
+          "hits": 5,
+          "payloadBytes": 17763
+        },
+        {
+          "query": "渡口账本",
+          "hits": 5,
+          "payloadBytes": 17715
+        },
+        {
+          "query": "青石药铺",
+          "hits": 5,
+          "payloadBytes": 17167
+        },
+        {
+          "query": "雨声石阶",
+          "hits": 5,
+          "payloadBytes": 17733
+        },
+        {
+          "query": "少年长剑",
+          "hits": 5,
+          "payloadBytes": 16577
+        }
+      ]
+    },
+    "semanticQuery": "镜灯",
+    "semanticQueryProbeCount": 1,
+    "hybridSearch": {
+      "n": 15,
+      "p50": 4.538,
+      "p95": 5.404,
+      "max": 6.727,
+      "min": 4.354,
+      "mean": 4.698,
+      "total": 70.472,
+      "samples": [
+        6.727,
+        4.721,
+        4.744,
+        4.614,
+        4.538,
+        4.45,
+        4.583,
+        4.466,
+        4.836,
+        4.414,
+        4.487,
+        4.479,
+        4.354,
+        4.463,
+        4.594
+      ],
+      "queries": [
+        {
+          "query": "铜镜旧案",
+          "hits": 5,
+          "topScore": 0.6639060397360625,
+          "matchedBy": "both",
+          "ranking": "fused",
+          "embedLatencyMs": 0.014,
+          "payloadBytes": 14794
+        },
+        {
+          "query": "雪夜灯火",
+          "hits": 5,
+          "topScore": 0.5,
+          "matchedBy": "words",
+          "ranking": "fts",
+          "embedLatencyMs": 0.011,
+          "payloadBytes": 16940
+        },
+        {
+          "query": "渡口账本",
+          "hits": 5,
+          "topScore": 0.634518741338355,
+          "matchedBy": "both",
+          "ranking": "fused",
+          "embedLatencyMs": 0.01,
+          "payloadBytes": 16572
+        },
+        {
+          "query": "青石药铺",
+          "hits": 5,
+          "topScore": 0.5,
+          "matchedBy": "words",
+          "ranking": "fts",
+          "embedLatencyMs": 0.01,
+          "payloadBytes": 15960
+        },
+        {
+          "query": "雨声石阶",
+          "hits": 5,
+          "topScore": 0.5,
+          "matchedBy": "words",
+          "ranking": "fts",
+          "embedLatencyMs": 0.01,
+          "payloadBytes": 12769
+        },
+        {
+          "query": "少年长剑",
+          "hits": 5,
+          "topScore": 0.7058422917666775,
+          "matchedBy": "both",
+          "ranking": "fused",
+          "embedLatencyMs": 0.009,
+          "payloadBytes": 13975
+        },
+        {
+          "query": "铜镜旧案",
+          "hits": 5,
+          "topScore": 0.6639060397360625,
+          "matchedBy": "both",
+          "ranking": "fused",
+          "embedLatencyMs": 0.009,
+          "payloadBytes": 14794
+        },
+        {
+          "query": "雪夜灯火",
+          "hits": 5,
+          "topScore": 0.5,
+          "matchedBy": "words",
+          "ranking": "fts",
+          "embedLatencyMs": 0.009,
+          "payloadBytes": 16940
+        },
+        {
+          "query": "渡口账本",
+          "hits": 5,
+          "topScore": 0.634518741338355,
+          "matchedBy": "both",
+          "ranking": "fused",
+          "embedLatencyMs": 0.009,
+          "payloadBytes": 16572
+        },
+        {
+          "query": "青石药铺",
+          "hits": 5,
+          "topScore": 0.5,
+          "matchedBy": "words",
+          "ranking": "fts",
+          "embedLatencyMs": 0.008,
+          "payloadBytes": 15960
+        },
+        {
+          "query": "雨声石阶",
+          "hits": 5,
+          "topScore": 0.5,
+          "matchedBy": "words",
+          "ranking": "fts",
+          "embedLatencyMs": 0.008,
+          "payloadBytes": 12769
+        },
+        {
+          "query": "少年长剑",
+          "hits": 5,
+          "topScore": 0.7058422917666775,
+          "matchedBy": "both",
+          "ranking": "fused",
+          "embedLatencyMs": 0.007,
+          "payloadBytes": 13975
+        },
+        {
+          "query": "铜镜旧案",
+          "hits": 5,
+          "topScore": 0.6639060397360625,
+          "matchedBy": "both",
+          "ranking": "fused",
+          "embedLatencyMs": 0.007,
+          "payloadBytes": 14794
+        },
+        {
+          "query": "雪夜灯火",
+          "hits": 5,
+          "topScore": 0.5,
+          "matchedBy": "words",
+          "ranking": "fts",
+          "embedLatencyMs": 0.008,
+          "payloadBytes": 16940
+        },
+        {
+          "query": "渡口账本",
+          "hits": 5,
+          "topScore": 0.634518741338355,
+          "matchedBy": "both",
+          "ranking": "fused",
+          "embedLatencyMs": 0.008,
+          "payloadBytes": 16572
+        }
+      ],
+      "embedLatencyMs": {
+        "n": 15,
+        "p50": 0.009,
+        "p95": 0.012,
+        "max": 0.014,
+        "min": 0.007,
+        "mean": 0.009,
+        "total": 0.137
+      },
+      "embeddingRequests": 15
+    },
+    "semanticSearch": {
+      "n": 15,
+      "p50": 2.824,
+      "p95": 3.022,
+      "max": 3.124,
+      "min": 2.728,
+      "mean": 2.838,
+      "total": 42.571,
+      "samples": [
+        2.833,
+        2.743,
+        2.768,
+        2.851,
+        2.979,
+        2.881,
+        2.824,
+        2.954,
+        2.747,
+        2.763,
+        2.849,
+        3.124,
+        2.761,
+        2.765,
+        2.728
+      ],
+      "query": "镜灯",
+      "results": [
+        {
+          "hits": 5,
+          "topScore": 0.6348986857595392,
+          "matchedBy": "meaning",
+          "ranking": "vector",
+          "embedLatencyMs": 0.007,
+          "payloadBytes": 16289
+        },
+        {
+          "hits": 5,
+          "topScore": 0.6348986857595392,
+          "matchedBy": "meaning",
+          "ranking": "vector",
+          "embedLatencyMs": 0.007,
+          "payloadBytes": 16289
+        },
+        {
+          "hits": 5,
+          "topScore": 0.6348986857595392,
+          "matchedBy": "meaning",
+          "ranking": "vector",
+          "embedLatencyMs": 0.007,
+          "payloadBytes": 16289
+        },
+        {
+          "hits": 5,
+          "topScore": 0.6348986857595392,
+          "matchedBy": "meaning",
+          "ranking": "vector",
+          "embedLatencyMs": 0.007,
+          "payloadBytes": 16289
+        },
+        {
+          "hits": 5,
+          "topScore": 0.6348986857595392,
+          "matchedBy": "meaning",
+          "ranking": "vector",
+          "embedLatencyMs": 0.035,
+          "payloadBytes": 16289
+        },
+        {
+          "hits": 5,
+          "topScore": 0.6348986857595392,
+          "matchedBy": "meaning",
+          "ranking": "vector",
+          "embedLatencyMs": 0.007,
+          "payloadBytes": 16289
+        },
+        {
+          "hits": 5,
+          "topScore": 0.6348986857595392,
+          "matchedBy": "meaning",
+          "ranking": "vector",
+          "embedLatencyMs": 0.007,
+          "payloadBytes": 16289
+        },
+        {
+          "hits": 5,
+          "topScore": 0.6348986857595392,
+          "matchedBy": "meaning",
+          "ranking": "vector",
+          "embedLatencyMs": 0.007,
+          "payloadBytes": 16289
+        },
+        {
+          "hits": 5,
+          "topScore": 0.6348986857595392,
+          "matchedBy": "meaning",
+          "ranking": "vector",
+          "embedLatencyMs": 0.007,
+          "payloadBytes": 16289
+        },
+        {
+          "hits": 5,
+          "topScore": 0.6348986857595392,
+          "matchedBy": "meaning",
+          "ranking": "vector",
+          "embedLatencyMs": 0.014,
+          "payloadBytes": 16289
+        },
+        {
+          "hits": 5,
+          "topScore": 0.6348986857595392,
+          "matchedBy": "meaning",
+          "ranking": "vector",
+          "embedLatencyMs": 0.007,
+          "payloadBytes": 16289
+        },
+        {
+          "hits": 5,
+          "topScore": 0.6348986857595392,
+          "matchedBy": "meaning",
+          "ranking": "vector",
+          "embedLatencyMs": 0.007,
+          "payloadBytes": 16289
+        },
+        {
+          "hits": 5,
+          "topScore": 0.6348986857595392,
+          "matchedBy": "meaning",
+          "ranking": "vector",
+          "embedLatencyMs": 0.007,
+          "payloadBytes": 16289
+        },
+        {
+          "hits": 5,
+          "topScore": 0.6348986857595392,
+          "matchedBy": "meaning",
+          "ranking": "vector",
+          "embedLatencyMs": 0.007,
+          "payloadBytes": 16289
+        },
+        {
+          "hits": 5,
+          "topScore": 0.6348986857595392,
+          "matchedBy": "meaning",
+          "ranking": "vector",
+          "embedLatencyMs": 0.007,
+          "payloadBytes": 16289
+        }
+      ],
+      "embedLatencyMs": {
+        "n": 15,
+        "p50": 0.007,
+        "p95": 0.02,
+        "max": 0.035,
+        "min": 0.007,
+        "mean": 0.009,
+        "total": 0.14
+      }
+    },
+    "hybridWritingContext": {
+      "n": 10,
+      "p50": 4.612,
+      "p95": 5.951,
+      "max": 6.452,
+      "min": 4.381,
+      "mean": 4.887,
+      "total": 48.871,
+      "samples": [
+        5.338,
+        4.48,
+        4.381,
+        4.477,
+        5.177,
+        6.452,
+        4.866,
+        4.475,
+        4.716,
+        4.508
+      ],
+      "queries": [
+        {
+          "query": "雪夜灯火",
+          "hits": 5,
+          "topScore": 0.5,
+          "matchedBy": "words",
+          "payloadBytes": 16940
+        },
+        {
+          "query": "渡口账本",
+          "hits": 5,
+          "topScore": 0.634518741338355,
+          "matchedBy": "both",
+          "payloadBytes": 16572
+        },
+        {
+          "query": "青石药铺",
+          "hits": 5,
+          "topScore": 0.5,
+          "matchedBy": "words",
+          "payloadBytes": 15960
+        },
+        {
+          "query": "雨声石阶",
+          "hits": 5,
+          "topScore": 0.5,
+          "matchedBy": "words",
+          "payloadBytes": 12769
+        },
+        {
+          "query": "少年长剑",
+          "hits": 5,
+          "topScore": 0.7058422917666775,
+          "matchedBy": "both",
+          "payloadBytes": 13975
+        },
+        {
+          "query": "铜镜旧案",
+          "hits": 5,
+          "topScore": 0.6639060397360625,
+          "matchedBy": "both",
+          "payloadBytes": 14794
+        },
+        {
+          "query": "雪夜灯火",
+          "hits": 5,
+          "topScore": 0.5,
+          "matchedBy": "words",
+          "payloadBytes": 16940
+        },
+        {
+          "query": "渡口账本",
+          "hits": 5,
+          "topScore": 0.634518741338355,
+          "matchedBy": "both",
+          "payloadBytes": 16572
+        },
+        {
+          "query": "青石药铺",
+          "hits": 5,
+          "topScore": 0.5,
+          "matchedBy": "words",
+          "payloadBytes": 15960
+        },
+        {
+          "query": "雨声石阶",
+          "hits": 5,
+          "topScore": 0.5,
+          "matchedBy": "words",
+          "payloadBytes": 12769
+        }
+      ]
+    },
+    "listDocuments": {
+      "n": 5,
+      "p50": 2.364,
+      "p95": 2.382,
+      "max": 2.383,
+      "min": 2.353,
+      "mean": 2.367,
+      "total": 11.833,
+      "samples": [
+        2.353,
+        2.354,
+        2.383,
+        2.379,
+        2.364
+      ],
+      "metas": [
+        50,
+        50,
+        50,
+        50,
+        50
+      ],
+      "count": 50,
+      "payloadBytes": 30744
+    },
+    "prepareDraftContext": {
+      "n": 10,
+      "p50": 28.783,
+      "p95": 35.642,
+      "max": 37.227,
+      "min": 26.458,
+      "mean": 29.554,
+      "total": 295.542,
+      "samples": [
+        37.227,
+        30.338,
+        29.155,
+        33.706,
+        26.84,
+        28.857,
+        26.458,
+        27.641,
+        26.612,
+        28.708
+      ],
+      "chapterNumber": 20,
+      "passages": 16,
+      "lanes": [
+        {
+          "lane": "author",
+          "documents": 10,
+          "staleDocuments": 0
+        },
+        {
+          "lane": "history",
+          "documents": 0,
+          "staleDocuments": 0
+        }
+      ],
+      "ranking": {
+        "method": "original",
+        "candidateCount": 16,
+        "reason": "embedding-not-siliconflow"
+      },
+      "snapshotBytes": 28138,
+      "embedLatencyMs": {
+        "n": 10,
+        "p50": 0.014,
+        "p95": 0.016,
+        "max": 0.017,
+        "min": 0.013,
+        "mean": 0.014,
+        "total": 0.14
+      }
+    }
+  },
+  "generation": {
+    "iterations": [],
+    "config": {
+      "chapters": 10,
+      "targetUnits": 2000,
+      "draftChars": 2000,
+      "streamChunks": 40,
+      "streamDelayMs": 4,
+      "cancelDelayMs": 80
+    }
+  },
+  "archive": {},
+  "lifecycle": {},
+  "memory": {
+    "overall": {
+      "start": {
+        "rssBytes": 69648384,
+        "rssMB": 66.42,
+        "heapTotalMB": 16.14,
+        "heapUsedMB": 12.73,
+        "externalMB": 7.75,
+        "arrayBuffersMB": 0.14
+      },
+      "peak": {
+        "rssBytes": 131993600,
+        "rssMB": 125.88,
+        "heapUsedMB": 34.41,
+        "externalMB": 9.11,
+        "arrayBuffersMB": 1.43
+      },
+      "end": {
+        "rssBytes": 130088960,
+        "rssMB": 124.06,
+        "heapTotalMB": 56.59,
+        "heapUsedMB": 27.85,
+        "externalMB": 8.08,
+        "arrayBuffersMB": 0.46
+      }
+    }
+  },
+  "diagnostics": {
+    "system": {
+      "node": "v26.13.0",
+      "sqlite": "3.54.0",
+      "rssAfterAllMB": 125.88,
+      "heapUsedAfterAllMB": 27.44
+    },
+    "final": {
+      "hostErrors": [],
+      "transportErrors": [],
+      "slowCallLogInstalled": true,
+      "windowCount": 1,
+      "notifications": 0,
+      "dialogCalls": 1,
+      "projectOpen": true
+    }
+  },
+  "issues": [
+    "FATAL: Error: generation:compose-visible: IPC_HANDLER_FAILED\n    at invoke (file:///D:/%E5%B7%A5%E7%A8%8B/AI%E4%BA%A7%E7%89%A9/%E5%A8%B1%E4%B9%90/01_%E9%A1%B9%E7%9B%AE/Pagekin/%E5%AE%89%E5%8D%93%E7%A7%BB%E6%A4%8D/perf/lib/harness.mjs:100:21)\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\n    at async runScale (file:///D:/%E5%B7%A5%E7%A8%8B/AI%E4%BA%A7%E7%89%A9/%E5%A8%B1%E4%B9%90/01_%E9%A1%B9%E7%9B%AE/Pagekin/%E5%AE%89%E5%8D%93%E7%A7%BB%E6%A4%8D/perf/run.mjs:793:27)\n    at async file:///D:/%E5%B7%A5%E7%A8%8B/AI%E4%BA%A7%E7%89%A9/%E5%A8%B1%E4%B9%90/01_%E9%A1%B9%E7%9B%AE/Pagekin/%E5%AE%89%E5%8D%93%E7%A7%BB%E6%A4%8D/perf/run.mjs:1248:3"
+  ]
+}

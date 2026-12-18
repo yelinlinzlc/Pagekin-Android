@@ -1,0 +1,31 @@
+{
+  "name": "@pagekin/host-archive",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Pagekin Android host independent archive package (P2-8): portable project archive export / inspect / restore as new copy, bundling upstream electron/services archive + restore code on Node (host-sqlite + electron-shim).",
+  "license": "UNLICENSED",
+  "type": "module",
+  "main": "./dist/pagekin-archive.mjs",
+  "exports": {
+    ".": "./dist/pagekin-archive.mjs"
+  },
+  "engines": {
+    "node": ">=24.5.0"
+  },
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "scan": "node scripts/scan-bundle.mjs",
+    "test": "node scripts/build.mjs && node --test test/",
+    "bench": "node scripts/bench.mjs",
+    "smoke:fixtures": "node scripts/verify-upstream-fixtures.mjs"
+  },
+  "dependencies": {
+    "yauzl": "^2.10.0"
+  },
+  "devDependencies": {
+    "@types/node": "^24.19.5",
+    "@types/yauzl": "^2.10.3",
+    "esbuild": "^0.28.2",
+    "typescript": "^6.0.2"
+  }
+}

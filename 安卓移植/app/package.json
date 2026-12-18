@@ -1,0 +1,22 @@
+﻿{
+  "name": "pagekin-shutong-android",
+  "version": "0.1.0",
+  "license": "GPL-3.0-only",
+  "private": true,
+  "description": "书童 Pagekin Android 开发壳（Capacitor 9.2.0 + @capacitor/app 9.0.2 + @capawesome/capacitor-nodejs 0.4.0 + PagekinPlatform 原生插件 + window.aiNovelAPI 桥接层）",
+  "scripts": {
+    "sync": "cap sync android",
+    "add:android": "cap add android",
+    "build:debug": "cd android && gradlew.bat assembleDebug --console=plain",
+    "build:arm64": "cd android && gradlew.bat assembleDebug -PpagekinAbi=arm64-v8a --console=plain"
+  },
+  "dependencies": {
+    "@capacitor/android": "9.2.0",
+    "@capacitor/app": "9.0.2",
+    "@capacitor/core": "9.2.0",
+    "@capawesome/capacitor-nodejs": "0.4.0"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "9.2.0"
+  }
+}

@@ -1,0 +1,63 @@
+import { Cpu, MoreHorizontal } from 'lucide-react'
+import type { ModelProfile } from '../../../shared/ipc-channels'
+import { BUILTIN_PRESETS } from '../../../shared/provider-presets'
+import { useLocaleStore } from '../../../stores/locale-store'
+import { Button } from '../../ui/Button'
+import { Menu } from '../../ui/Menu'
+
+function providerName(model: ModelProfile): string {
+  const preset = BUILTIN_PRESETS.find(candidate => candidate.provider === model.provider)
+  return preset?.displayName ?? model.provider
+}
+
+function passFocusOnRemoval(button: HTMLButtonElement | null) {
+  const next = button?.nextElementSibling
+  return () => {
+    if (button === document.activeElement && next instanceof HTMLElement) next.focus()
+  }
+}
+
+export default function ModelProfileList({ models, defaultId, label, onEdit, onSetDefault, onDelete }: {
+  models: ModelProfile[]
+  defaultId: string | null
+  label: string
+  onEdit: (model: ModelProfile) => void
+  onSetDefault: (modelId: string) => void
+  onDelete: (model: ModelProfile) => void
+}) {
+  const text = useLocaleStore(s => s.text)
+  const unpicked = !models.some(model => model.id === defaultId)
+  return (
+    <ul className="stage-set-models" aria-label={label}>
+      {models.map(model => {
+        const isDefault = model.id === defaultId
+        const name = model.name || model.modelName
+        return (
+          <li key={model.id} className="stage-set-model" data-default={isDefault || undefined}>
+            <span className="stage-set-model-mark" aria-hidden="true"><Cpu size={16} /></span>
+            <div className="stage-set-model-text">
+              <div className="stage-set-model-name">
+                <span>{name}</span>
+                {isDefault && <span className="stage-badge">{text('默认', 'Default', 'デフォルト')}</span>}
+              </div>
+              <p className="stage-set-model-meta">{providerName(model)} · {model.modelName}</p>
+            </div>
+            <div className="stage-set-model-actions">
+              {unpicked && <Button ref={passFocusOnRemoval} variant="secondary" size="sm" onClick={() => onSetDefault(model.id)} aria-label={text(`将「${name}」设为默认`, `Make default: “${name}”`, `「${name}」をデフォルトに設定`)}>{text('设为默认', 'Make default', 'デフォルトに設定')}</Button>}
+              <Button variant="text" size="sm" onClick={() => onEdit(model)} aria-label={text(`编辑「${name}」`, `Edit “${name}”`, `「${name}」を編集`)}>{text('编辑', 'Edit', '編集')}</Button>
+              <Menu
+                label={text(`「${name}」更多操作`, `More for “${name}”`, `「${name}」のその他の操作`)}
+                icon={<MoreHorizontal size={16} aria-hidden="true" />}
+                align="end"
+                groups={[
+                  ...(isDefault || unpicked ? [] : [{ id: 'default', items: [{ id: 'default', label: text('设为默认', 'Make default', 'デフォルトに設定'), onSelect: () => onSetDefault(model.id) }] }]),
+                  { id: 'danger', tone: 'danger' as const, items: [{ id: 'delete', label: text('删除模型…', 'Delete model…', 'モデルを削除…'), onSelect: () => onDelete(model) }] },
+                ]}
+              />
+            </div>
+          </li>
+        )
+      })}
+    </ul>
+  )
+}

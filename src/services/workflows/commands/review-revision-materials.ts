@@ -1,0 +1,53 @@
+import { reviewRevisionAiBrief, reviewRevisionAuthorMaterial, type ReviewRevisionMaterials } from '../../../shared/review-revision-generation'
+import type { MaterialAdmission } from '../../../shared/generation-owner-contract'
+import { knowledgeSourceId, type GenerationKnowledgeSnapshotV2 } from '../../../shared/generation-knowledge'
+import { hashAuthorText } from '../../../shared/source-ref'
+import { promptLanguageText } from '../../prompt-language'
+import { authorKnowledgeText, selectReviewRevisionMaterials, unknownReviewMaterialIdentity, type ChapterMaterialIdentity, type ReviewRevisionMaterial } from '../chapter-materials'
+
+export function reviewHistoryMaterials(frozen: ReviewRevisionMaterials, current: ChapterMaterialIdentity): ReviewRevisionMaterial[] {
+  const text = (zh: string, en: string) => promptLanguageText(frozen.writingLanguage, zh, en)
+  return [...frozen.history, ...(frozen.predecessor ? [frozen.predecessor] : [])].map(item => ({
+    identity: item.identity ?? unknownReviewMaterialIdentity(current),
+    category: 'finalized-history',
+    required: item.chapterNumber === frozen.source.chapterNumber - 1,
+    text: [
+      text(`【第${item.chapterNumber}章${item === frozen.predecessor ? '已选保存前驱｜可能含未解决问题，不覆盖作者设定' : '定稿历史'}】`,
+        `[Chapter ${item.chapterNumber} ${item === frozen.predecessor ? 'selected saved predecessor | unresolved issues may remain; does not override author settings' : 'finalized history'}]`),
+      item.content,
+      ...(item.projection?.sourceStatus === 'current' ? (item.projection.facts ?? []).map(fact =>
+        text(`- [${fact.category}] ${fact.statement}（来源第${fact.sourceChapter}章；证据：${fact.evidence}）`,
+          `- [${fact.category}] ${fact.statement} (source: Chapter ${fact.sourceChapter}; evidence: ${fact.evidence})`)) : []),
+    ].join('\n'),
+  }))
+}
+
+async function authorKnowledgeMaterials(frozen: ReviewRevisionMaterials, current: ChapterMaterialIdentity,
+  snapshot: GenerationKnowledgeSnapshotV2 | undefined): Promise<ReviewRevisionMaterial[]> {
+  const passages = snapshot?.passages.filter(passage => passage.lane === 'author').sort((left, right) => left.rank - right.rank) ?? []
+  return Promise.all(passages.map(async passage => {
+    const text = authorKnowledgeText(frozen.writingLanguage, passage)
+    return { identity: { projectId: current.projectId, sourceId: knowledgeSourceId(passage), revision: 1,
+      contentHash: await hashAuthorText(text), provenance: 'author' as const },
+    category: 'reference' as const, required: false, text, tier: 'author-knowledge' as const, knowledgeRank: passage.rank }
+  }))
+}
+
+export async function selectFrozenReviewRevisionMaterials(frozen: ReviewRevisionMaterials, current: ChapterMaterialIdentity,
+  admission: MaterialAdmission, nonMaterialUnits: number, historyRenderedCopies = 1,
+  knowledgeSnapshot?: GenerationKnowledgeSnapshotV2) {
+  const author = reviewRevisionAuthorMaterial(frozen)
+  const ai = reviewRevisionAiBrief(frozen)
+  const materials: ReviewRevisionMaterial[] = [{ identity: { projectId: current.projectId,
+    sourceId: 'author:required', revision: 1, contentHash: await hashAuthorText(author), provenance: 'author' },
+  category: 'author', required: true, text: author },
+  ...reviewHistoryMaterials(frozen, current).map(material => ({ ...material, renderedCopies: historyRenderedCopies }))]
+  if (ai) materials.push({ identity: { projectId: current.projectId,
+    sourceId: `review:confirmed:${frozen.confirmation!.reviewSourceId}`, revision: frozen.confirmation!.reviewSourceId,
+    contentHash: await hashAuthorText(ai), provenance: 'derived' }, category: 'future-plan', required: true, text: ai })
+  materials.push(...await authorKnowledgeMaterials(frozen, current, knowledgeSnapshot))
+  const blueprint = frozen.blueprints.find(item => item.chapterNumber === frozen.source.chapterNumber)
+  return selectReviewRevisionMaterials({ current, writingLanguage: frozen.writingLanguage, materials,
+    admission, nonMaterialUnits,
+    relevanceTerms: [blueprint?.title ?? '', blueprint?.keyEvents ?? '', ...(blueprint?.characters ?? [])] })
+}

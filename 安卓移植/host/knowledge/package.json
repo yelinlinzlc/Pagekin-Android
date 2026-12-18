@@ -1,0 +1,40 @@
+{
+  "name": "@pagekin/host-knowledge",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Pagekin Android host knowledge base replacement layer (P2-7): SQLite-backed documents/chunks/vectors + in-process cosine retrieval + FTS fallback + resumable vector rebuild over host-sqlite",
+  "license": "GPL-3.0-only",
+  "type": "module",
+  "main": "./dist/index.mjs",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.mjs",
+      "default": "./dist/index.mjs"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist",
+    "src",
+    "scripts",
+    "test",
+    "README.md"
+  ],
+  "engines": {
+    "node": ">=24.5.0"
+  },
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "test": "node scripts/build.mjs && node scripts/build-compat.mjs && node --expose-gc --test \"test/*.test.mjs\"",
+    "test:only": "node --expose-gc --test \"test/*.test.mjs\"",
+    "compat": "node scripts/build-compat.mjs",
+    "bench": "node --expose-gc scripts/bench.mjs"
+  },
+  "devDependencies": {
+    "@types/node": "^24.19.5",
+    "esbuild": "^0.28.2",
+    "typescript": "^6.0.2"
+  }
+}

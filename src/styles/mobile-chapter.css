@@ -1,0 +1,253 @@
+/* ============================================================
+   书童 Pagekin · 移动章节编辑面样式（D3-4b）
+   - 仅 .paper-ink[data-mobile='true'] 生效（StageShell 移动壳 ≤820px 才写 data-mobile），桌面零影响
+   - 纸面全宽、移动正文排版、底部停靠条（.pk-me-dock）避让、批注/审阅槽改为贴底面板
+   - 颜色全部引用 tokens.css 变量，不写颜色字面量
+   ============================================================ */
+
+.paper-ink[data-mobile='true'] .stage-ch {
+  flex-direction: column;
+  min-width: 0;
+}
+
+.paper-ink[data-mobile='true'] .stage-ch-scroll {
+  flex: 1 1 auto;
+  min-width: 0;
+  min-height: 0;
+  overflow-x: hidden;
+  overflow-y: auto;
+  padding: 0 0 calc(112px + var(--pk-me-ime-inset, var(--ime-inset, 0px)) + var(--inset-bottom, 0px));
+  scroll-padding-bottom: calc(112px + var(--pk-me-ime-inset, var(--ime-inset, 0px)) + var(--inset-bottom, 0px));
+  overscroll-behavior-y: contain;
+  -webkit-overflow-scrolling: touch;
+}
+
+/* 查找替换面板打开时更高，底部留白跟着加大，避免最后一段被面板挡住 */
+.paper-ink[data-mobile='true'] .stage-ch-scroll:has(.pk-me-find) {
+  padding-bottom: calc(268px + var(--pk-me-ime-inset, var(--ime-inset, 0px)) + var(--inset-bottom, 0px));
+  scroll-padding-bottom: calc(268px + var(--pk-me-ime-inset, var(--ime-inset, 0px)) + var(--inset-bottom, 0px));
+}
+
+/* 手机全宽纸面：取消桌面圆角/投影/外边距，内容左右留 16dp（含安全区） */
+.paper-ink[data-mobile='true'] .stage-ch-page {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  padding: 14px max(16px, var(--inset-right, 0px)) 28px max(16px, var(--inset-left, 0px));
+  border-radius: 0;
+  background: var(--paper);
+  box-shadow: none;
+}
+
+/* ---------- 章头 ---------- */
+
+.paper-ink[data-mobile='true'] .stage-ch-head {
+  display: flex;
+  flex-direction: column;
+}
+
+.paper-ink[data-mobile='true'] .stage-ch-kicker {
+  align-items: center;
+  gap: 10px;
+}
+
+.paper-ink[data-mobile='true'] .stage-ch-numeral {
+  font-size: 44px;
+}
+
+.paper-ink[data-mobile='true'] .stage-ch-titlerow {
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.paper-ink[data-mobile='true'] .stage-ch-title {
+  flex: 1 1 160px;
+  font-size: calc(28px * var(--font-scale, 1));
+  line-height: 1.25;
+}
+
+.paper-ink[data-mobile='true'] .stage-ch-head .pi-life {
+  margin-top: 12px;
+}
+
+.paper-ink[data-mobile='true'] .stage-ch-version-chip {
+  min-height: 36px;
+}
+
+/* ---------- 阶段操作条（可换行，触控目标 ≥44dp） ---------- */
+
+.paper-ink[data-mobile='true'] .stage-ch-actions {
+  gap: 8px;
+  margin: 16px 0 18px;
+  padding-bottom: 14px;
+}
+
+.paper-ink[data-mobile='true'] .stage-ch-actions-sticky {
+  margin-top: 10px;
+  padding-top: 10px;
+  background: var(--paper);
+}
+
+.paper-ink[data-mobile='true'] .stage-ch-actions :where(button, .pi-btn) {
+  min-height: 44px;
+}
+
+.paper-ink[data-mobile='true'] .stage-ch-hint {
+  flex: 1 1 100%;
+  margin-left: 0;
+  font-size: var(--m-fs-caption, calc(12px * var(--font-scale, 1)));
+  line-height: 1.5;
+}
+
+.paper-ink[data-mobile='true'] .stage-ch-notices {
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+/* ---------- 正文编辑面：宋体 17.5sp / 1.95，占满纸面宽度 ---------- */
+
+.paper-ink[data-mobile='true'] .stage-ch-prose {
+  min-width: 0;
+}
+
+.paper-ink[data-mobile='true'] .stage-ch .stage-ch-prose .cm-editor {
+  font-size: calc(17.5px * var(--font-scale, 1));
+}
+
+.paper-ink[data-mobile='true'] .stage-ch .stage-ch-prose .cm-scroller {
+  padding-bottom: 0;
+  overflow-x: hidden;
+}
+
+.paper-ink[data-mobile='true'] .stage-ch .stage-ch-prose .cm-content {
+  width: 100%;
+  max-width: 100%;
+  padding: 0;
+  font-family: var(--pk-m-font-prose, var(--font-prose));
+  line-height: var(--m-prose-lh, 1.95);
+  overflow-wrap: anywhere;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+.paper-ink[data-mobile='true'] .stage-ch .stage-ch-prose .cm-line {
+  padding: 0;
+}
+
+.paper-ink[data-mobile='true'] .stage-ch-prose[data-readonly] .cm-content {
+  caret-color: transparent;
+}
+
+/* 底部停靠工具条/查找面板：左右让开安全区（仍贴视口/软键盘底部） */
+.paper-ink[data-mobile='true'] .stage-ch .pk-me-dock {
+  left: var(--inset-left, 0px);
+  right: var(--inset-right, 0px);
+}
+
+/* ---------- 批注槽 / 审稿侧页：手机改为贴底会话面板，不再挤占正文列宽 ---------- */
+
+.paper-ink[data-mobile='true'] .stage-ch-sheet-slot {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 30;
+  width: 100%;
+  max-height: min(74%, 560px);
+  display: flex;
+  flex-direction: column;
+  pointer-events: none;
+}
+
+.paper-ink[data-mobile='true'] .stage-ch-sheet-slot:empty {
+  display: none;
+}
+
+/* 批注面板让出底部 48dp 键盘快捷条 + 安全区，避免底部「统一修改」被挡 */
+.paper-ink[data-mobile='true'] .stage-ch-sheet-slot:has(> .cm-annotations) {
+  bottom: calc(48px + var(--pk-me-ime-inset, var(--ime-inset, 0px)) + var(--inset-bottom, 0px));
+}
+
+.paper-ink[data-mobile='true'] .stage-ch-sheet-slot > * {
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 0;
+  max-height: 100%;
+  pointer-events: auto;
+  border-radius: var(--radius-panel, 14px) var(--radius-panel, 14px) 0 0;
+  box-shadow: var(--shadow-pop);
+}
+
+.paper-ink[data-mobile='true'] .stage-ch-sheet-slot > .paper-ink.cm-annotations {
+  width: 100%;
+  max-height: 100%;
+  border-left: 0;
+  border-top: 1px solid var(--rule);
+  background: var(--layer, var(--paper));
+}
+
+.paper-ink[data-mobile='true'] .stage-ch-sheet-slot > .pi-sheet {
+  width: 100%;
+  max-width: 100%;
+  border-radius: var(--radius-panel, 14px) var(--radius-panel, 14px) 0 0;
+}
+
+.paper-ink[data-mobile='true'] .cm-annotations-head,
+.paper-ink[data-mobile='true'] .cm-annotations-foot {
+  padding: 10px 14px;
+}
+
+.paper-ink[data-mobile='true'] .cm-annotations-foot {
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.paper-ink[data-mobile='true'] .cm-annotations-head .pi-btn,
+.paper-ink[data-mobile='true'] .cm-annotations-foot .pi-btn {
+  min-height: 44px;
+}
+
+.paper-ink[data-mobile='true'] .cm-annotations-list {
+  padding: 0 14px;
+}
+
+.paper-ink[data-mobile='true'] .cm-annotation {
+  padding-right: 44px;
+}
+
+.paper-ink[data-mobile='true'] .cm-annotation > .pi-btn {
+  width: 44px;
+  height: 44px;
+}
+
+/* ---------- 沉浸写作底栏上移，避开底部快捷条 ---------- */
+
+.paper-ink[data-mobile='true'] .stage-ch-focusbar {
+  bottom: calc(48px + var(--pk-me-ime-inset, var(--ime-inset, 0px)) + var(--inset-bottom, 0px));
+  z-index: 20;
+  height: 32px;
+  padding: 0 12px;
+  background: var(--paper);
+  font-size: var(--m-fs-caption, calc(12px * var(--font-scale, 1)));
+}
+
+.paper-ink[data-mobile='true'] .stage-ch-focus-progress {
+  flex: 1 1 auto;
+  max-width: 160px;
+}
+
+.paper-ink[data-mobile='true'] .stage-ch[data-focus] .stage-ch-page {
+  max-width: none;
+  padding: 16px max(16px, var(--inset-right, 0px)) 48px max(16px, var(--inset-left, 0px));
+}
+
+/* ---------- 减少动态效果 ---------- */
+
+@media (prefers-reduced-motion: reduce) {
+  .paper-ink[data-mobile='true'] .stage-ch-scroll {
+    scroll-behavior: auto;
+  }
+}

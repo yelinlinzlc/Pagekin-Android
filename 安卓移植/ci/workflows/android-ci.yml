@@ -1,0 +1,466 @@
+name: Android CI
+
+# 书童 Pagekin 安卓 CI / 发布流水线（P4-7 模板；P4-12 收尾修订）
+# 启用方式：已安装到仓库根 .github/workflows/android-ci.yml（本模板与安装副本保持一致；修改后需同步复制）。
+# 仓库根 = Pagekin/，以下所有路径均相对仓库根（中文目录 安卓移植/... 在 ubuntu-latest 上可直接使用）。
+# 默认（push/PR/workflow_dispatch）只运行检查、构建并上传 artifacts；仅 push tag v* 时 release job 创建 GitHub Release。
+# 供应链：全部第三方 actions 均 pin 到 commit SHA（2026-12-18 经 GitHub API 核对，见 RELEASE_CHECKLIST §9）。
+# 发布门槛：tag 触发时 release job 要求 android-build 全部通过、manifest.publishable=true、签名非 debug、
+# tag==v<versionName>、APK 独立 aapt2/apksigner/包内容（LICENSE/NOTICES.md/PRIVACY.md）复核通过。
+
+on:
+  push:
+    branches: [master, main, 'android/**']
+    tags: ['v*']
+  pull_request:
+    branches: [master, main]
+  workflow_dispatch:
+    inputs:
+      upstream_mode:
+        description: '上游检查批次：fast=选定 mobile/editor/settings 测试；full=全部 node + browser 测试'
+        type: choice
+        required: true
+        default: fast
+        options: [fast, full]
+      skip_android:
+        description: '跳过 Android 构建（只跑 host-tests / upstream-checks）'
+        type: boolean
+        required: false
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: android-ci-${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  # tag 发布不取消进行中的运行，避免 Release 创建被中途打断
+  cancel-in-progress: ${{ !startsWith(github.ref, 'refs/tags/v') }}
+
+env:
+  NODE_VERSION: '24.5.0'
+  CI: 'true'
+  UPSTREAM_MODE: ${{ github.event.inputs.upstream_mode || 'fast' }}
+
+jobs:
+  # ---------------------------------------------------------------- 宿主测试（Linux, Node 24.5）
+  host-tests:
+    name: Host tests (sqlite / electron-shim / entry / llm / knowledge)
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - name: Checkout
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2（与上游 workflow 一致）
+
+      - name: Set up Node 24
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4（与上游 workflow 一致）
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: npm
+          cache-dependency-path: |
+            安卓移植/host/electron-shim/package-lock.json
+            安卓移植/host/entry/package-lock.json
+            安卓移植/host/llm/package-lock.json
+            安卓移植/host/knowledge/package-lock.json
+
+      - name: Run host tests
+        # 脚本会在缺 node_modules 的包内执行 npm ci --ignore-scripts；sqlite/electron-shim 所需的 esbuild/tsc
+        # 自动回退到 host/llm 等子包已安装副本（ESBUILD_PATH / TSC_PATH），不依赖上游根 node_modules。
+        run: node 安卓移植/ci/host-tests.mjs
+
+      - name: Upload host test summary
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4（与上游 workflow 一致）
+        with:
+          name: host-tests-summary
+          path: |
+            安卓移植/ci/out/host-tests-summary.json
+            安卓移植/ci/out/logs/
+          if-no-files-found: warn
+          retention-days: 14
+
+  # ---------------------------------------------------------------- 上游静态检查 + 测试（Linux, Node 24.5, pnpm 11.11）
+  upstream-checks:
+    name: Upstream checks (${{ github.event.inputs.upstream_mode || 'fast' }})
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - name: Checkout
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2（与上游 workflow 一致）
+
+      - name: Set up pnpm 11.11.0
+        uses: pnpm/action-setup@a7487c7e89a18df4991f7f222e4898a00d66ddda # v4（与上游 workflow 一致）
+        with:
+          version: 11.11.0
+
+      - name: Set up Node 24
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4（与上游 workflow 一致）
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: pnpm
+          cache-dependency-path: pnpm-lock.yaml
+
+      - name: Install locked upstream dependencies
+        run: pnpm install --ignore-scripts --frozen-lockfile
+
+      - name: Cache Playwright browsers
+        uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4.3.0（tag v4 对应 commit）
+        with:
+          path: ~/.cache/ms-playwright
+          key: playwright-${{ runner.os }}-${{ hashFiles('pnpm-lock.yaml') }}
+          restore-keys: |
+            playwright-${{ runner.os }}-
+
+      - name: Install Playwright Chromium
+        run: pnpm exec playwright install --with-deps chromium
+
+      - name: Resolve Playwright Chromium executable
+        # 把 Playwright 自带的 Chromium 路径显式传给 vitest.browser.config.ts（AI_NOVEL_VITEST_CHROMIUM）；
+        # 解析失败时 upstream-tests.mjs 会按 Playwright 缓存/系统浏览器自动回退。
+        run: |
+          set -euo pipefail
+          CHROME=$(node -e "const { chromium } = require('playwright'); process.stdout.write(chromium.executablePath())")
+          if [ -n "$CHROME" ] && [ -x "$CHROME" ]; then
+            echo "AI_NOVEL_VITEST_CHROMIUM=$CHROME" >> "$GITHUB_ENV"
+            echo "AI_NOVEL_VITEST_CHROMIUM=$CHROME"
+          else
+            echo "::warning::未能解析 Playwright Chromium 可执行文件（$CHROME），退回 upstream-tests.mjs 自动探测。"
+          fi
+
+      - name: Run upstream checks (tsc + vitest node/browser)
+        run: node 安卓移植/ci/upstream-tests.mjs --mode "$UPSTREAM_MODE" --no-install
+
+      - name: Upload upstream summary
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4（与上游 workflow 一致）
+        with:
+          name: upstream-tests-summary
+          path: |
+            安卓移植/ci/out/upstream-tests-summary.json
+            安卓移植/ci/out/logs/upstream-*.log
+          if-no-files-found: warn
+          retention-days: 14
+
+  # ---------------------------------------------------------------- Android 构建（Linux, JDK 21, Node 24.5, Android SDK 37）
+  android-build:
+    name: Android ${{ matrix.id }}
+    if: ${{ github.event_name != 'workflow_dispatch' || inputs.skip_android != true }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          # x86_64 debug（MEmu 模拟器验证路径；非发布，产物名含 -debug，不标记 publishable）
+          - id: x86_64-debug-github
+            release: false
+            channel: github
+            abi: x86_64
+            legacy: false
+            release_asset: false
+          # GitHub 渠道 arm64 release 现代打包（未压缩 .so，约 128 MiB，超 120 MB，仅作对照/内部使用）
+          - id: github-arm64-release-modern
+            release: true
+            channel: github
+            abi: arm64-v8a
+            legacy: false
+            release_asset: false
+          # GitHub 渠道 arm64 release legacy 压缩打包（约 48 MiB，推荐分发；--release-asset -> pagekin-android-arm64-<ver>.apk）
+          - id: github-arm64-release-legacy
+            release: true
+            channel: github
+            abi: arm64-v8a
+            legacy: true
+            release_asset: true
+          # Play 渠道 arm64 release legacy（-PpagekinChannel=play，移除 REQUEST_INSTALL_PACKAGES）
+          - id: play-arm64-release-legacy
+            release: true
+            channel: play
+            abi: arm64-v8a
+            legacy: true
+            release_asset: false
+    steps:
+      - name: Checkout
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2（与上游 workflow 一致）
+
+      - name: Clean previous build outputs (isolate stale APKs)
+        # 仅清理 CI 临时工作区中的 ci/out，避免仓库里历史验证包被一并上传为 artifact；不会在本地执行。
+        run: rm -rf 安卓移植/ci/out
+
+      - name: Set up Node 24
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4（与上游 workflow 一致）
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: npm
+          cache-dependency-path: 安卓移植/app/package-lock.json
+
+      - name: Set up JDK 21 (Temurin)
+        uses: actions/setup-java@cf277c60eb25467037889841efdb72551f06f6c3 # v4（tag v4 对应 commit）
+        with:
+          distribution: temurin
+          java-version: '21'
+
+      - name: Set up Android SDK command-line tools
+        uses: android-actions/setup-android@9fc6c4e9069bf8d3d10b2204b1fb8f6ef7065407 # v3（tag v3 对应 commit）
+
+      - name: Install Android SDK packages
+        run: |
+          set -euo pipefail
+          yes | sdkmanager --licenses > /dev/null || true
+          # AGP 9.4.1 + compileSdk 37；@capawesome/capacitor-nodejs 的 CMake 构建使用 AGP 默认 NDK 28.2.13676358 / CMake 3.22.1
+          sdkmanager --install \
+            "platforms;android-37.0" \
+            "build-tools;37.0.0" \
+            "platform-tools" \
+            "ndk;28.2.13676358" \
+            "cmake;3.22.1"
+
+      - name: Cache Gradle
+        uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4.3.0（tag v4 对应 commit）
+        with:
+          path: |
+            ~/.gradle/caches
+            ~/.gradle/wrapper
+          key: gradle-${{ runner.os }}-${{ hashFiles('安卓移植/app/android/gradle/wrapper/gradle-wrapper.properties', '安卓移植/app/android/**/*.gradle', '安卓移植/app/android/gradle.properties') }}
+          restore-keys: |
+            gradle-${{ runner.os }}-
+
+      - name: Install Capacitor app dependencies
+        working-directory: 安卓移植/app
+        run: npm ci --ignore-scripts --no-audit --no-fund
+
+      - name: Prepare release signing keystore (optional)
+        id: signing
+        env:
+          PAGEKIN_KEYSTORE_BASE64: ${{ secrets.PAGEKIN_KEYSTORE_BASE64 }}
+          PAGEKIN_KEYSTORE_PASSWORD: ${{ secrets.PAGEKIN_KEYSTORE_PASSWORD }}
+          PAGEKIN_KEY_ALIAS: ${{ secrets.PAGEKIN_KEY_ALIAS }}
+          PAGEKIN_KEY_PASSWORD: ${{ secrets.PAGEKIN_KEY_PASSWORD }}
+        run: |
+          set -euo pipefail
+          provided=0
+          if [ -n "${PAGEKIN_KEYSTORE_BASE64:-}" ]; then provided=$((provided + 1)); fi
+          if [ -n "${PAGEKIN_KEYSTORE_PASSWORD:-}" ]; then provided=$((provided + 1)); fi
+          if [ -n "${PAGEKIN_KEY_ALIAS:-}" ]; then provided=$((provided + 1)); fi
+          if [ -n "${PAGEKIN_KEY_PASSWORD:-}" ]; then provided=$((provided + 1)); fi
+          if [ "$provided" -eq 0 ]; then
+            echo "configured=false" >> "$GITHUB_OUTPUT"
+            echo "::warning::PAGEKIN_KEYSTORE_* secrets 未配置：release 构建将按 Gradle 规则回退 debug 签名（仅用于 CI 验证，publishable=false，产物会被隔离到 ci/out/unpublished/*.UNPUBLISHED.apk，release job 会拒绝发布）。"
+            exit 0
+          fi
+          if [ "$provided" -ne 4 ]; then
+            echo "::error::签名 secrets 不完整：需要 PAGEKIN_KEYSTORE_BASE64 / PAGEKIN_KEYSTORE_PASSWORD / PAGEKIN_KEY_ALIAS / PAGEKIN_KEY_PASSWORD 四项全部配置（当前 $provided/4）。"
+            exit 1
+          fi
+          KEYSTORE_FILE="$RUNNER_TEMP/pagekin-release.jks"
+          printf '%s' "${PAGEKIN_KEYSTORE_BASE64:-}" | base64 --decode > "$KEYSTORE_FILE"
+          chmod 600 "$KEYSTORE_FILE"
+          {
+            echo "PAGEKIN_KEYSTORE_FILE=$KEYSTORE_FILE"
+            echo "PAGEKIN_KEYSTORE_PASSWORD<<PAGEKIN_SECRET_EOF"
+            printf '%s\n' "${PAGEKIN_KEYSTORE_PASSWORD:-}"
+            echo "PAGEKIN_SECRET_EOF"
+            echo "PAGEKIN_KEY_ALIAS<<PAGEKIN_SECRET_EOF"
+            printf '%s\n' "${PAGEKIN_KEY_ALIAS:-}"
+            echo "PAGEKIN_SECRET_EOF"
+            echo "PAGEKIN_KEY_PASSWORD<<PAGEKIN_SECRET_EOF"
+            printf '%s\n' "${PAGEKIN_KEY_PASSWORD:-}"
+            echo "PAGEKIN_SECRET_EOF"
+          } >> "$GITHUB_ENV"
+          echo "configured=true" >> "$GITHUB_OUTPUT"
+          echo "release keystore 已解码到 $KEYSTORE_FILE（不打印密钥内容）"
+
+      - name: Build APK (${{ matrix.id }})
+        env:
+          BUILD_TYPE_FLAG: ${{ matrix.release && '--release' || '--debug' }}
+          SIGN_FLAG: ${{ matrix.release && steps.signing.outputs.configured == 'true' && '--sign' || '' }}
+          LEGACY_FLAG: ${{ matrix.legacy && '--legacy-packaging' || '' }}
+          RELEASE_ASSET_FLAG: ${{ matrix.release_asset && '--release-asset' || '' }}
+        run: |
+          set -euo pipefail
+          node 安卓移植/ci/android-build.mjs \
+            --sync \
+            $BUILD_TYPE_FLAG \
+            --channel "${{ matrix.channel }}" \
+            --abi "${{ matrix.abi }}" \
+            $LEGACY_FLAG \
+            $RELEASE_ASSET_FLAG \
+            $SIGN_FLAG
+
+      - name: Upload Android artifacts
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4（与上游 workflow 一致）
+        with:
+          name: android-${{ matrix.id }}
+          path: 安卓移植/ci/out/
+          if-no-files-found: warn
+          retention-days: 14
+
+  # ---------------------------------------------------------------- 发布（仅 tag v*，且需已配置正式签名 secrets）
+  release:
+    name: GitHub Release (${{ github.ref_name }})
+    needs: [host-tests, upstream-checks, android-build]
+    if: startsWith(github.ref, 'refs/tags/v')
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: write
+    steps:
+      - name: Checkout
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2（与上游 workflow 一致）
+
+      - name: Set up JDK 21 (Temurin)
+        uses: actions/setup-java@cf277c60eb25467037889841efdb72551f06f6c3 # v4（tag v4 对应 commit）
+        with:
+          distribution: temurin
+          java-version: '21'
+
+      - name: Set up Android SDK command-line tools
+        uses: android-actions/setup-android@9fc6c4e9069bf8d3d10b2204b1fb8f6ef7065407 # v3（tag v3 对应 commit）
+
+      - name: Install Android build-tools 37.0.0
+        run: |
+          set -euo pipefail
+          yes | sdkmanager --licenses > /dev/null || true
+          sdkmanager --install "build-tools;37.0.0"
+
+      - name: Download Android artifacts
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0（与上游 workflow 一致）
+        with:
+          pattern: android-*
+          path: dist
+
+      - name: Verify signed release artifact and tag
+        id: verify
+        env:
+          ART_DIR: dist/android-github-arm64-release-legacy
+        run: |
+          set -euo pipefail
+          export MANIFEST="$ART_DIR/android-build-manifest.json"
+          test -f "$MANIFEST" || { echo "::error::缺少 manifest: $MANIFEST"; ls -R dist; exit 1; }
+          node - <<'NODE'
+          const fs = require("fs");
+          const path = require("path");
+          const m = JSON.parse(fs.readFileSync(process.env.MANIFEST, "utf8"));
+          const fail = (msg) => { console.error("::error::" + msg); process.exit(1); };
+          if (m.status !== "passed") fail("构建状态非 passed: " + m.status);
+          if (m.inputs?.buildType !== "release") fail("构建类型不是 release: " + m.inputs?.buildType);
+          if (m.inputs?.channel !== "github" || m.inputs?.abi !== "arm64-v8a" || m.inputs?.legacyNativePackaging !== true) fail("不是 github arm64 legacy release 构建");
+          if (m.inputs?.releaseAsset !== true) fail("不是 --release-asset 构建产物");
+          if (m.signing?.mode !== "release-keystore") fail("签名模式为 " + m.signing?.mode + "（未配置 PAGEKIN_KEYSTORE_* secrets 的 debug 回退包禁止发布）");
+          if (m.signing?.publishable !== true) fail("manifest.signing.publishable != true，拒绝发布" + (m.signing?.publishableReasons?.length ? "（" + m.signing.publishableReasons.join("；") + "）" : ""));
+          if (Array.isArray(m.signing?.publishableReasons) && m.signing.publishableReasons.length > 0) fail("存在不可发布原因: " + m.signing.publishableReasons.join("；"));
+          if (m.checks?.apksigner?.isDebugCertificate !== false) fail("产物证书仍为 Android Debug 证书，拒绝发布");
+          if (m.checks?.zipalign?.status !== "passed") fail("zipalign 检查未通过: " + m.checks?.zipalign?.status);
+          if (m.checks?.badging?.status !== "passed") fail("aapt2 badging 检查未通过: " + m.checks?.badging?.status);
+          if (m.checks?.badging?.hasRequestInstallPackages !== true) fail("github 渠道 APK 缺少 REQUEST_INSTALL_PACKAGES");
+          const versionCode = Number(m.version?.versionCode);
+          if (!Number.isSafeInteger(versionCode) || versionCode <= 0) fail("versionCode 非法: " + m.version?.versionCode);
+          if (m.version?.versionName === "1.0" && versionCode === 1) fail("versionName/versionCode 仍为占位值 1.0/1；请先按 RELEASE_CHECKLIST §1 更新 build.gradle 再打 tag");
+          const artifact = m.artifact || {};
+          if (artifact.isolated === true || artifact.unpublished === true || /unpublished/i.test(String(artifact.path || "")) || /\.UNPUBLISHED\.apk$/i.test(String(artifact.fileName || ""))) fail("产物处于不可发布隔离目录/命名: " + artifact.fileName);
+          const expectedAsset = "pagekin-android-arm64-" + m.version.versionName + ".apk";
+          if (artifact.fileName !== expectedAsset) fail("Release 资产名 " + artifact.fileName + " 与期望 " + expectedAsset + " 不一致");
+          const expectedTag = "v" + m.version.versionName;
+          if (process.env.GITHUB_REF_NAME !== expectedTag) fail("tag " + process.env.GITHUB_REF_NAME + " 与 versionName " + m.version.versionName + " 不匹配（期望 " + expectedTag + "；请先更新 build.gradle 的 versionName/versionCode 再打 tag）");
+          const artifactPath = path.join(process.env.ART_DIR, artifact.fileName);
+          if (!fs.existsSync(artifactPath)) fail("缺少 APK 文件: " + artifactPath);
+          const certSha = String(m.signing?.certificate?.signerSha256 || "").toLowerCase();
+          if (!/^[0-9a-f]{64}$/.test(certSha)) fail("manifest 缺少合法签名证书 SHA-256");
+          console.log("release artifact OK: " + artifact.fileName + " (" + artifact.sizeBytes + " B) sha256=" + artifact.sha256);
+          fs.writeFileSync(path.join(process.env.RUNNER_TEMP, "release-asset.txt"), artifact.fileName);
+          fs.appendFileSync(process.env.GITHUB_OUTPUT, "version_name=" + m.version.versionName + "\nversion_code=" + versionCode + "\ncert_sha256=" + certSha + "\n");
+          NODE
+          cd "$ART_DIR"
+          APK="$(cat "$RUNNER_TEMP/release-asset.txt")"
+          sha256sum -c "${APK}.sha256"
+
+      - name: Verify APK independently (aapt2 / apksigner / license files)
+        env:
+          ART_DIR: dist/android-github-arm64-release-legacy
+          EXPECTED_VERSION_NAME: ${{ steps.verify.outputs.version_name }}
+          EXPECTED_VERSION_CODE: ${{ steps.verify.outputs.version_code }}
+          EXPECTED_CERT_SHA256: ${{ steps.verify.outputs.cert_sha256 }}
+        run: |
+          set -euo pipefail
+          APK="$ART_DIR/$(cat "$RUNNER_TEMP/release-asset.txt")"
+          test -f "$APK" || { echo "::error::缺少 APK: $APK"; exit 1; }
+          TMP="$RUNNER_TEMP/apk-verify"
+          mkdir -p "$TMP"
+          aapt2 dump badging "$APK" > "$TMP/badging.txt"
+          grep -q "^package: name='com.pagekin.shutong' versionCode='${EXPECTED_VERSION_CODE}' versionName='${EXPECTED_VERSION_NAME}'" "$TMP/badging.txt" || { echo "::error::aapt2 badging 包名/版本不匹配"; grep '^package:' "$TMP/badging.txt" || true; exit 1; }
+          grep -q "^sdkVersion:'26'$" "$TMP/badging.txt" || grep -q "^minSdkVersion:'26'$" "$TMP/badging.txt" || { echo "::error::minSdk 不是 26"; exit 1; }
+          grep -q "^targetSdkVersion:'37'$" "$TMP/badging.txt" || { echo "::error::targetSdk 不是 37"; exit 1; }
+          grep -q "^native-code: 'arm64-v8a'$" "$TMP/badging.txt" || { echo "::error::native-code 不是仅 arm64-v8a"; grep '^native-code:' "$TMP/badging.txt" || true; exit 1; }
+          if grep -q '^application-debuggable' "$TMP/badging.txt"; then
+            echo "::error::release APK 标记为 debuggable"
+            exit 1
+          fi
+          grep "^uses-permission: name='" "$TMP/badging.txt" | sed "s/^uses-permission: name='//; s/'$//" | sort > "$TMP/permissions.txt"
+          cat > "$TMP/permissions.expected" <<'EOF'
+          android.permission.FOREGROUND_SERVICE
+          android.permission.FOREGROUND_SERVICE_DATA_SYNC
+          android.permission.INTERNET
+          android.permission.POST_NOTIFICATIONS
+          android.permission.REQUEST_INSTALL_PACKAGES
+          android.permission.WAKE_LOCK
+          com.pagekin.shutong.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION
+          EOF
+          if ! diff -u "$TMP/permissions.expected" "$TMP/permissions.txt"; then
+            echo "::error::github 渠道权限集合与期望的 7 项不一致"
+            exit 1
+          fi
+          apksigner verify --verbose --print-certs "$APK" > "$TMP/apksigner.txt"
+          grep -q 'Verified using v2 scheme' "$TMP/apksigner.txt" || { echo "::error::APK 未通过 v2 签名校验"; exit 1; }
+          if grep -i 'certificate DN:' "$TMP/apksigner.txt" | grep -qi 'Android Debug'; then
+            echo "::error::APK 签名证书仍为 Android Debug"
+            exit 1
+          fi
+          grep -qi "certificate SHA-256 digest: *${EXPECTED_CERT_SHA256}" "$TMP/apksigner.txt" || { echo "::error::apksigner 证书指纹与 manifest 不一致"; grep -i 'SHA-256' "$TMP/apksigner.txt" || true; exit 1; }
+          unzip -Z1 "$APK" > "$TMP/entries.txt"
+          for f in assets/public/index.html assets/public/bridge-shim.js assets/public/nodejs/pagekin-host.mjs assets/public/NOTICES.md assets/public/LICENSE assets/public/PRIVACY.md assets/public/SOURCE_OFFER.md; do
+            if ! grep -qx "$f" "$TMP/entries.txt"; then
+              echo "::error::APK 缺少 $f（需先将 安卓移植/release-docs 部署进 app/www 并 cap sync）"
+              exit 1
+            fi
+          done
+          grep -Eq '^assets/public/assets/index-[^/]+\.js$' "$TMP/entries.txt" || { echo "::error::APK 缺少当前 React 构建 assets/public/assets/index-*.js"; exit 1; }
+          grep -Eq '^assets/public/licenses/.+' "$TMP/entries.txt" || { echo "::error::APK 缺少 assets/public/licenses/ 许可原文"; exit 1; }
+          for bad in assets/public/app.js assets/public/core.js assets/public/screens.js assets/public/styles.css; do
+            if grep -qx "$bad" "$TMP/entries.txt"; then
+              echo "::error::APK 含旧设计原型文件 $bad（疑似过期 www 构建）"
+              exit 1
+            fi
+          done
+          unzip -p "$APK" assets/public/LICENSE | grep -q 'GNU GENERAL PUBLIC LICENSE' || { echo "::error::LICENSE 不是 GPL-3.0 文本"; exit 1; }
+          unzip -p "$APK" assets/public/NOTICES.md | grep -q 'GPL-3.0' || { echo "::error::NOTICES.md 内容异常"; exit 1; }
+          echo "APK independent verification OK: $APK"
+
+      - name: Generate release notes
+        env:
+          ART_DIR: dist/android-github-arm64-release-legacy
+        run: |
+          set -euo pipefail
+          node 安卓移植/ci/release-notes.mjs "$ART_DIR/android-build-manifest.json" "$ART_DIR" "$RUNNER_TEMP/release-notes.md"
+          cat "$RUNNER_TEMP/release-notes.md"
+
+      - name: Create GitHub Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ART_DIR: dist/android-github-arm64-release-legacy
+        run: |
+          set -euo pipefail
+          TAG="$GITHUB_REF_NAME"
+          APK="$(cat "$RUNNER_TEMP/release-asset.txt")"
+          if gh release view "$TAG" > /dev/null 2>&1; then
+            echo "::error::GitHub Release $TAG 已存在，拒绝覆盖。"
+            exit 1
+          fi
+          PRERELEASE_FLAG=""
+          case "$TAG" in
+            *-rc*|*-beta*|*-alpha*|*-pre*) PRERELEASE_FLAG="--prerelease" ;;
+          esac
+          gh release create "$TAG" "$ART_DIR/$APK" "$ART_DIR/$APK.sha256" \
+            --title "Pagekin Android $TAG" \
+            --notes-file "$RUNNER_TEMP/release-notes.md" \
+            --verify-tag \
+            $PRERELEASE_FLAG

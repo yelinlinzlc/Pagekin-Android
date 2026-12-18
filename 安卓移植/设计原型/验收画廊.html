@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>书童 Pagekin · 安卓设计原型验收画廊</title>
+<style>
+  :root { --bg:#141519; --panel:#1c1d23; --ink:#e9e7e1; --muted:#9c9aa3; --accent:#a9bef0; --line:rgba(255,255,255,.08); }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink); font:14px/1.6 "Microsoft YaHei UI","PingFang SC",system-ui,sans-serif; }
+  header { padding:34px 28px 18px; max-width:1500px; margin:0 auto; }
+  .kicker { color:var(--accent); font-size:12px; letter-spacing:.14em; }
+  h1 { margin:8px 0 6px; font:600 30px/1.25 "Noto Serif SC","Songti SC",SimSun,serif; }
+  .sub { color:var(--muted); max-width:820px; }
+  .stats { display:flex; gap:10px; flex-wrap:wrap; margin-top:16px; }
+  .stat { background:var(--panel); border:1px solid var(--line); border-radius:10px; padding:8px 12px; font-size:12.5px; color:#cfcdc6; }
+  .stat b { color:#fff; font:italic 400 18px Georgia,serif; margin-right:5px; }
+  nav { max-width:1500px; margin:8px auto 0; padding:0 28px; display:flex; gap:10px; flex-wrap:wrap; }
+  nav a { color:var(--accent); text-decoration:none; font-size:13px; border:1px solid var(--line); border-radius:999px; padding:5px 12px; }
+  main { max-width:1500px; margin:0 auto; padding:14px 28px 60px; }
+  h2 { font:600 20px/1.4 "Noto Serif SC","Songti SC",SimSun,serif; margin:34px 0 4px; }
+  .hint { color:var(--muted); font-size:12.5px; margin-bottom:14px; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(230px,1fr)); gap:18px; }
+  figure { margin:0; background:var(--panel); border:1px solid var(--line); border-radius:16px; padding:10px 10px 12px; }
+  figure a { display:block; border-radius:10px; overflow:hidden; background:#0d0e11; }
+  figure img { display:block; width:100%; height:auto; }
+  figcaption { font-size:12px; color:#c9c7c0; padding:9px 4px 0; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  footer { color:#7f7e87; font-size:12px; text-align:center; padding:20px; }
+</style></head>
+<body>
+<header>
+  <div class="kicker">书童 PAGEKIN · ANDROID DESIGN PROTOTYPE</div>
+  <h1>掌中书卷 · 设计原型验收画廊</h1>
+  <div class="sub">30 屏高保真原型 + 9 个抽屉/弹层，覆盖书房 → 设定 → 架构 → 角色 → 蓝图 → 正文 → 写/审/修/定 → 重开，以及导入拆书、知识库、运行中心、设置与深色主题。图片为 390×844 @2x 真机比例截图，点击可看原图。</div>
+  <div class="stats"><span class="stat"><b>30</b>逐屏截图</span><span class="stat"><b>46</b>流程截图</span><span class="stat"><b>30</b>页面</span><span class="stat"><b>9</b>浮层</span><span class="stat"><b>119</b>功能验收项对应设计</span><span class="stat"><b>8.83 MB</b>WOFF2 字体子集</span></div>
+</header>
+<nav><a href="#flow">完整流程截图</a><a href="#screens">逐屏截图</a><a href="index.html">打开可交互原型 →</a></nav>
+<main>
+  <h2 id="flow">一、完整流程截图</h2>
+  <div class="hint">按演示脚本顺序：书房 → 审稿 → 修稿差异 → 定稿后处理 → 重新打开；新建 → 架构/角色 → 蓝图/写作选项 → 流式生成；批注、查找、导入向导、运行、设置与深色模式。</div>
+  <div class="grid">
+<figure><a href="验收截图/流程/01_书房.png" target="_blank"><img loading="lazy" src="验收截图/流程/01_书房.png" alt="01 · 书房" /></a><figcaption>01 · 书房</figcaption></figure>
+<figure><a href="验收截图/流程/02_正文_待审稿.png" target="_blank"><img loading="lazy" src="验收截图/流程/02_正文_待审稿.png" alt="02 · 正文 · 待审稿" /></a><figcaption>02 · 正文 · 待审稿</figcaption></figure>
+<figure><a href="验收截图/流程/03_审稿报告.png" target="_blank"><img loading="lazy" src="验收截图/流程/03_审稿报告.png" alt="03 · 审稿报告" /></a><figcaption>03 · 审稿报告</figcaption></figure>
+<figure><a href="验收截图/流程/04_修稿差异.png" target="_blank"><img loading="lazy" src="验收截图/流程/04_修稿差异.png" alt="04 · 修稿差异" /></a><figcaption>04 · 修稿差异</figcaption></figure>
+<figure><a href="验收截图/流程/05_修稿差异_2of3.png" target="_blank"><img loading="lazy" src="验收截图/流程/05_修稿差异_2of3.png" alt="05 · 修稿差异 · 2of3" /></a><figcaption>05 · 修稿差异 · 2of3</figcaption></figure>
+<figure><a href="验收截图/流程/06_正文_待定稿.png" target="_blank"><img loading="lazy" src="验收截图/流程/06_正文_待定稿.png" alt="06 · 正文 · 待定稿" /></a><figcaption>06 · 正文 · 待定稿</figcaption></figure>
+<figure><a href="验收截图/流程/07_定稿确认抽屉.png" target="_blank"><img loading="lazy" src="验收截图/流程/07_定稿确认抽屉.png" alt="07 · 定稿确认抽屉" /></a><figcaption>07 · 定稿确认抽屉</figcaption></figure>
+<figure><a href="验收截图/流程/08_定稿后处理_进行中.png" target="_blank"><img loading="lazy" src="验收截图/流程/08_定稿后处理_进行中.png" alt="08 · 定稿后处理 · 进行中" /></a><figcaption>08 · 定稿后处理 · 进行中</figcaption></figure>
+<figure><a href="验收截图/流程/09_定稿后处理_完成.png" target="_blank"><img loading="lazy" src="验收截图/流程/09_定稿后处理_完成.png" alt="09 · 定稿后处理 · 完成" /></a><figcaption>09 · 定稿后处理 · 完成</figcaption></figure>
+<figure><a href="验收截图/流程/10_正文_已定稿.png" target="_blank"><img loading="lazy" src="验收截图/流程/10_正文_已定稿.png" alt="10 · 正文 · 已定稿" /></a><figcaption>10 · 正文 · 已定稿</figcaption></figure>
+<figure><a href="验收截图/流程/11_重新打开修改.png" target="_blank"><img loading="lazy" src="验收截图/流程/11_重新打开修改.png" alt="11 · 重新打开修改" /></a><figcaption>11 · 重新打开修改</figcaption></figure>
+<figure><a href="验收截图/流程/12_重开稿.png" target="_blank"><img loading="lazy" src="验收截图/流程/12_重开稿.png" alt="12 · 重开稿" /></a><figcaption>12 · 重开稿</figcaption></figure>
+<figure><a href="验收截图/流程/13_新建作品.png" target="_blank"><img loading="lazy" src="验收截图/流程/13_新建作品.png" alt="13 · 新建作品" /></a><figcaption>13 · 新建作品</figcaption></figure>
+<figure><a href="验收截图/流程/14_设定.png" target="_blank"><img loading="lazy" src="验收截图/流程/14_设定.png" alt="14 · 设定" /></a><figcaption>14 · 设定</figcaption></figure>
+<figure><a href="验收截图/流程/15_架构_角色页签.png" target="_blank"><img loading="lazy" src="验收截图/流程/15_架构_角色页签.png" alt="15 · 架构 · 角色页签" /></a><figcaption>15 · 架构 · 角色页签</figcaption></figure>
+<figure><a href="验收截图/流程/16_角色_状态.png" target="_blank"><img loading="lazy" src="验收截图/流程/16_角色_状态.png" alt="16 · 角色 · 状态" /></a><figcaption>16 · 角色 · 状态</figcaption></figure>
+<figure><a href="验收截图/流程/17_角色_建议已采用.png" target="_blank"><img loading="lazy" src="验收截图/流程/17_角色_建议已采用.png" alt="17 · 角色 · 建议已采用" /></a><figcaption>17 · 角色 · 建议已采用</figcaption></figure>
+<figure><a href="验收截图/流程/18_角色_时间线.png" target="_blank"><img loading="lazy" src="验收截图/流程/18_角色_时间线.png" alt="18 · 角色 · 时间线" /></a><figcaption>18 · 角色 · 时间线</figcaption></figure>
+<figure><a href="验收截图/流程/19_架构_大纲.png" target="_blank"><img loading="lazy" src="验收截图/流程/19_架构_大纲.png" alt="19 · 架构 · 大纲" /></a><figcaption>19 · 架构 · 大纲</figcaption></figure>
+<figure><a href="验收截图/流程/20_章蓝图.png" target="_blank"><img loading="lazy" src="验收截图/流程/20_章蓝图.png" alt="20 · 章蓝图" /></a><figcaption>20 · 章蓝图</figcaption></figure>
+<figure><a href="验收截图/流程/21_写作选项抽屉.png" target="_blank"><img loading="lazy" src="验收截图/流程/21_写作选项抽屉.png" alt="21 · 写作选项抽屉" /></a><figcaption>21 · 写作选项抽屉</figcaption></figure>
+<figure><a href="验收截图/流程/22_写作选项_线索延后.png" target="_blank"><img loading="lazy" src="验收截图/流程/22_写作选项_线索延后.png" alt="22 · 写作选项 · 线索延后" /></a><figcaption>22 · 写作选项 · 线索延后</figcaption></figure>
+<figure><a href="验收截图/流程/23_流式生成中.png" target="_blank"><img loading="lazy" src="验收截图/流程/23_流式生成中.png" alt="23 · 流式生成中" /></a><figcaption>23 · 流式生成中</figcaption></figure>
+<figure><a href="验收截图/流程/24_生成完成_正文.png" target="_blank"><img loading="lazy" src="验收截图/流程/24_生成完成_正文.png" alt="24 · 生成完成 · 正文" /></a><figcaption>24 · 生成完成 · 正文</figcaption></figure>
+<figure><a href="验收截图/流程/25_资料抽屉.png" target="_blank"><img loading="lazy" src="验收截图/流程/25_资料抽屉.png" alt="25 · 资料抽屉" /></a><figcaption>25 · 资料抽屉</figcaption></figure>
+<figure><a href="验收截图/流程/26_导出与备份.png" target="_blank"><img loading="lazy" src="验收截图/流程/26_导出与备份.png" alt="26 · 导出与备份" /></a><figcaption>26 · 导出与备份</figcaption></figure>
+<figure><a href="验收截图/流程/27_章节更多.png" target="_blank"><img loading="lazy" src="验收截图/流程/27_章节更多.png" alt="27 · 章节更多" /></a><figcaption>27 · 章节更多</figcaption></figure>
+<figure><a href="验收截图/流程/28_查找替换.png" target="_blank"><img loading="lazy" src="验收截图/流程/28_查找替换.png" alt="28 · 查找替换" /></a><figcaption>28 · 查找替换</figcaption></figure>
+<figure><a href="验收截图/流程/29_批注抽屉.png" target="_blank"><img loading="lazy" src="验收截图/流程/29_批注抽屉.png" alt="29 · 批注抽屉" /></a><figcaption>29 · 批注抽屉</figcaption></figure>
+<figure><a href="验收截图/流程/30_批注统一修改.png" target="_blank"><img loading="lazy" src="验收截图/流程/30_批注统一修改.png" alt="30 · 批注统一修改" /></a><figcaption>30 · 批注统一修改</figcaption></figure>
+<figure><a href="验收截图/流程/31_导入_章节预览.png" target="_blank"><img loading="lazy" src="验收截图/流程/31_导入_章节预览.png" alt="31 · 导入 · 章节预览" /></a><figcaption>31 · 导入 · 章节预览</figcaption></figure>
+<figure><a href="验收截图/流程/32_导入_用途.png" target="_blank"><img loading="lazy" src="验收截图/流程/32_导入_用途.png" alt="32 · 导入 · 用途" /></a><figcaption>32 · 导入 · 用途</figcaption></figure>
+<figure><a href="验收截图/流程/33_导入_选项.png" target="_blank"><img loading="lazy" src="验收截图/流程/33_导入_选项.png" alt="33 · 导入 · 选项" /></a><figcaption>33 · 导入 · 选项</figcaption></figure>
+<figure><a href="验收截图/流程/34_导入_进行中.png" target="_blank"><img loading="lazy" src="验收截图/流程/34_导入_进行中.png" alt="34 · 导入 · 进行中" /></a><figcaption>34 · 导入 · 进行中</figcaption></figure>
+<figure><a href="验收截图/流程/35_导入_完成.png" target="_blank"><img loading="lazy" src="验收截图/流程/35_导入_完成.png" alt="35 · 导入 · 完成" /></a><figcaption>35 · 导入 · 完成</figcaption></figure>
+<figure><a href="验收截图/流程/36_运行_进行中.png" target="_blank"><img loading="lazy" src="验收截图/流程/36_运行_进行中.png" alt="36 · 运行 · 进行中" /></a><figcaption>36 · 运行 · 进行中</figcaption></figure>
+<figure><a href="验收截图/流程/37_运行_历史.png" target="_blank"><img loading="lazy" src="验收截图/流程/37_运行_历史.png" alt="37 · 运行 · 历史" /></a><figcaption>37 · 运行 · 历史</figcaption></figure>
+<figure><a href="验收截图/流程/38_运行_诊断.png" target="_blank"><img loading="lazy" src="验收截图/流程/38_运行_诊断.png" alt="38 · 运行 · 诊断" /></a><figcaption>38 · 运行 · 诊断</figcaption></figure>
+<figure><a href="验收截图/流程/39_设置.png" target="_blank"><img loading="lazy" src="验收截图/流程/39_设置.png" alt="39 · 设置" /></a><figcaption>39 · 设置</figcaption></figure>
+<figure><a href="验收截图/流程/40_设置_深色.png" target="_blank"><img loading="lazy" src="验收截图/流程/40_设置_深色.png" alt="40 · 设置 · 深色" /></a><figcaption>40 · 设置 · 深色</figcaption></figure>
+<figure><a href="验收截图/流程/41_书房_深色.png" target="_blank"><img loading="lazy" src="验收截图/流程/41_书房_深色.png" alt="41 · 书房 · 深色" /></a><figcaption>41 · 书房 · 深色</figcaption></figure>
+<figure><a href="验收截图/流程/42_正文_深色.png" target="_blank"><img loading="lazy" src="验收截图/流程/42_正文_深色.png" alt="42 · 正文 · 深色" /></a><figcaption>42 · 正文 · 深色</figcaption></figure>
+<figure><a href="验收截图/流程/43_审稿_深色.png" target="_blank"><img loading="lazy" src="验收截图/流程/43_审稿_深色.png" alt="43 · 审稿 · 深色" /></a><figcaption>43 · 审稿 · 深色</figcaption></figure>
+<figure><a href="验收截图/流程/44_模型配置_测试中.png" target="_blank"><img loading="lazy" src="验收截图/流程/44_模型配置_测试中.png" alt="44 · 模型配置 · 测试中" /></a><figcaption>44 · 模型配置 · 测试中</figcaption></figure>
+<figure><a href="验收截图/流程/45_模型配置_测试成功.png" target="_blank"><img loading="lazy" src="验收截图/流程/45_模型配置_测试成功.png" alt="45 · 模型配置 · 测试成功" /></a><figcaption>45 · 模型配置 · 测试成功</figcaption></figure>
+<figure><a href="验收截图/流程/46_蓝图_深色.png" target="_blank"><img loading="lazy" src="验收截图/流程/46_蓝图_深色.png" alt="46 · 蓝图 · 深色" /></a><figcaption>46 · 蓝图 · 深色</figcaption></figure>
+  </div>
+  <h2 id="screens">二、逐屏截图（30 屏）</h2>
+  <div class="hint">通过桌面演示外壳右侧「跳到页面」切到每一屏后截取的 390×844 手机画面；深色模式可在原型右上角切换。</div>
+  <div class="grid">
+<figure><a href="验收截图/library.png" target="_blank"><img loading="lazy" src="验收截图/library.png" alt="library" /></a><figcaption>library</figcaption></figure>
+<figure><a href="验收截图/new-project.png" target="_blank"><img loading="lazy" src="验收截图/new-project.png" alt="new-project" /></a><figcaption>new-project</figcaption></figure>
+<figure><a href="验收截图/import.png" target="_blank"><img loading="lazy" src="验收截图/import.png" alt="import" /></a><figcaption>import</figcaption></figure>
+<figure><a href="验收截图/search.png" target="_blank"><img loading="lazy" src="验收截图/search.png" alt="search" /></a><figcaption>search</figcaption></figure>
+<figure><a href="验收截图/setup.png" target="_blank"><img loading="lazy" src="验收截图/setup.png" alt="setup" /></a><figcaption>setup</figcaption></figure>
+<figure><a href="验收截图/architecture.png" target="_blank"><img loading="lazy" src="验收截图/architecture.png" alt="architecture" /></a><figcaption>architecture</figcaption></figure>
+<figure><a href="验收截图/character.png" target="_blank"><img loading="lazy" src="验收截图/character.png" alt="character" /></a><figcaption>character</figcaption></figure>
+<figure><a href="验收截图/blueprint.png" target="_blank"><img loading="lazy" src="验收截图/blueprint.png" alt="blueprint" /></a><figcaption>blueprint</figcaption></figure>
+<figure><a href="验收截图/blueprint-chapter.png" target="_blank"><img loading="lazy" src="验收截图/blueprint-chapter.png" alt="blueprint-chapter" /></a><figcaption>blueprint-chapter</figcaption></figure>
+<figure><a href="验收截图/ai-check.png" target="_blank"><img loading="lazy" src="验收截图/ai-check.png" alt="ai-check" /></a><figcaption>ai-check</figcaption></figure>
+<figure><a href="验收截图/batch.png" target="_blank"><img loading="lazy" src="验收截图/batch.png" alt="batch" /></a><figcaption>batch</figcaption></figure>
+<figure><a href="验收截图/chapter.png" target="_blank"><img loading="lazy" src="验收截图/chapter.png" alt="chapter" /></a><figcaption>chapter</figcaption></figure>
+<figure><a href="验收截图/generating.png" target="_blank"><img loading="lazy" src="验收截图/generating.png" alt="generating" /></a><figcaption>generating</figcaption></figure>
+<figure><a href="验收截图/review.png" target="_blank"><img loading="lazy" src="验收截图/review.png" alt="review" /></a><figcaption>review</figcaption></figure>
+<figure><a href="验收截图/revision.png" target="_blank"><img loading="lazy" src="验收截图/revision.png" alt="revision" /></a><figcaption>revision</figcaption></figure>
+<figure><a href="验收截图/annotation-diff.png" target="_blank"><img loading="lazy" src="验收截图/annotation-diff.png" alt="annotation-diff" /></a><figcaption>annotation-diff</figcaption></figure>
+<figure><a href="验收截图/finalizing.png" target="_blank"><img loading="lazy" src="验收截图/finalizing.png" alt="finalizing" /></a><figcaption>finalizing</figcaption></figure>
+<figure><a href="验收截图/reopen.png" target="_blank"><img loading="lazy" src="验收截图/reopen.png" alt="reopen" /></a><figcaption>reopen</figcaption></figure>
+<figure><a href="验收截图/plot.png" target="_blank"><img loading="lazy" src="验收截图/plot.png" alt="plot" /></a><figcaption>plot</figcaption></figure>
+<figure><a href="验收截图/knowledge.png" target="_blank"><img loading="lazy" src="验收截图/knowledge.png" alt="knowledge" /></a><figcaption>knowledge</figcaption></figure>
+<figure><a href="验收截图/versions.png" target="_blank"><img loading="lazy" src="验收截图/versions.png" alt="versions" /></a><figcaption>versions</figcaption></figure>
+<figure><a href="验收截图/trash.png" target="_blank"><img loading="lazy" src="验收截图/trash.png" alt="trash" /></a><figcaption>trash</figcaption></figure>
+<figure><a href="验收截图/skills.png" target="_blank"><img loading="lazy" src="验收截图/skills.png" alt="skills" /></a><figcaption>skills</figcaption></figure>
+<figure><a href="验收截图/stats.png" target="_blank"><img loading="lazy" src="验收截图/stats.png" alt="stats" /></a><figcaption>stats</figcaption></figure>
+<figure><a href="验收截图/run.png" target="_blank"><img loading="lazy" src="验收截图/run.png" alt="run" /></a><figcaption>run</figcaption></figure>
+<figure><a href="验收截图/settings.png" target="_blank"><img loading="lazy" src="验收截图/settings.png" alt="settings" /></a><figcaption>settings</figcaption></figure>
+<figure><a href="验收截图/models.png" target="_blank"><img loading="lazy" src="验收截图/models.png" alt="models" /></a><figcaption>models</figcaption></figure>
+<figure><a href="验收截图/model-form.png" target="_blank"><img loading="lazy" src="验收截图/model-form.png" alt="model-form" /></a><figcaption>model-form</figcaption></figure>
+<figure><a href="验收截图/about.png" target="_blank"><img loading="lazy" src="验收截图/about.png" alt="about" /></a><figcaption>about</figcaption></figure>
+<figure><a href="验收截图/participation.png" target="_blank"><img loading="lazy" src="验收截图/participation.png" alt="participation" /></a><figcaption>participation</figcaption></figure>
+  </div>
+</main>
+<footer>书童 Pagekin · Android 设计原型 · 纸墨设计（GPL-3.0） · 生成于 2026-12-18</footer>
+</body></html>

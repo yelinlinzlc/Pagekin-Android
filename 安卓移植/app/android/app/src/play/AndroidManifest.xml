@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- P1-7 Play 渠道 Manifest overlay：仅 -PpagekinChannel=play 时由 build.gradle 的 androidComponents 追加。
+     商店托管更新不需要、Play 政策也不允许声明 REQUEST_INSTALL_PACKAGES，合并阶段移除 main manifest 中的声明。 -->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <uses-permission
+        android:name="android.permission.REQUEST_INSTALL_PACKAGES"
+        tools:node="remove" />
+</manifest>

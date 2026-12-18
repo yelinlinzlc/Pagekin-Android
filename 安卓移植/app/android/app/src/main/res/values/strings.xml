@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">书童 Pagekin</string>
+    <string name="title_activity_main">书童 Pagekin</string>
+    <string name="package_name">com.pagekin.shutong</string>
+    <string name="custom_url_scheme">com.pagekin.shutong</string>
+</resources>

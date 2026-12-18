@@ -1,0 +1,113 @@
+/* 书童 Pagekin · 移动端子集字体（D3-1）
+ * 来源：安卓移植/设计交付/fonts/ 的 8 个 WOFF2 子集（Noto Serif SC / Noto Sans SC /
+ * LXGW WenKai / Instrument Serif / Inter；OFL 1.1，许可见 ./licenses/）。
+ * 字体族名统一加 `PK Mobile ` 前缀：上游 src/styles/paper-ink/fonts.css 已用同名字体族
+ * 声明了全量 TTF，这里绝不能重复声明同名族，避免覆盖桌面端字体加载。
+ * 移动组件通过 --pk-m-font-* 令牌优先使用本文件字体族，缺字时回退到上游全量字体与系统字体。
+ *
+ * 注意：Vite 应用内由 src/styles/mobile.css 内联同一组 @font-face（url 指向 /fonts-mobile/）；
+ * 本文件是给独立 WebView / Capacitor 壳直接 <link> 使用的等价副本，修改时请两处同步。
+ */
+
+@font-face {
+  font-family: 'PK Mobile Serif';
+  src: url('./NotoSerifSC-VariableFont_wght.woff2') format('woff2');
+  font-weight: 200 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'PK Mobile Sans';
+  src: url('./NotoSansSC-VariableFont_wght.woff2') format('woff2');
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'PK Mobile WenKai';
+  src: url('./LXGWWenKai-Regular.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'PK Mobile WenKai';
+  src: url('./LXGWWenKai-Medium.woff2') format('woff2');
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'PK Mobile Num';
+  src: url('./InstrumentSerif-Latin-Regular.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'PK Mobile Num';
+  src: url('./InstrumentSerif-Latin-Italic.woff2') format('woff2');
+  font-weight: 400;
+  font-style: italic;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'PK Mobile Inter';
+  src: url('./Inter-VariableFont_opsz,wght.woff2') format('woff2');
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'PK Mobile Inter';
+  src: url('./Inter-Italic-VariableFont_opsz,wght.woff2') format('woff2');
+  font-weight: 100 900;
+  font-style: italic;
+  font-display: swap;
+}
+
+/* 英文弯引号 / 省略号 / 间隔号沿用上游 :lang(en) 的标点字体规则，仅换族名与子集文件 */
+@font-face {
+  font-family: 'PK Mobile Sans Latin Quotes';
+  src: url('./NotoSansSC-VariableFont_wght.woff2') format('woff2');
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+  font-feature-settings: "pwid";
+  unicode-range: U+2018-2019, U+201C-201D;
+}
+
+@font-face {
+  font-family: 'PK Mobile Serif Latin Quotes';
+  src: url('./NotoSerifSC-VariableFont_wght.woff2') format('woff2');
+  font-weight: 200 900;
+  font-style: normal;
+  font-display: swap;
+  font-feature-settings: "pwid";
+  unicode-range: U+2018-2019, U+201C-201D;
+}
+
+@font-face {
+  font-family: 'PK Mobile Inter Latin Punctuation';
+  src: url('./Inter-VariableFont_opsz,wght.woff2') format('woff2');
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+2026, U+00B7, U+2022;
+}
+
+@font-face {
+  font-family: 'PK Mobile Num Latin Punctuation';
+  src: url('./InstrumentSerif-Latin-Regular.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+2026, U+00B7, U+2022;
+}

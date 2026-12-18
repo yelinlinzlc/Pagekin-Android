@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 正式配置（release/默认生效）：禁止全部明文流量，仅允许 HTTPS（与 usesCleartextTraffic=false 等价且更明确）。
+     P1-7 更新机制默认源为 https://api.github.com / https://github.com，无需任何明文例外。
+     调试用回环明文例外仅在 src/debug/res/xml/network_security_config.xml overlay 中提供。 -->
+<network-security-config>
+    <base-config cleartextTrafficPermitted="false" />
+</network-security-config>

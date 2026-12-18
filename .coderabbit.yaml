@@ -1,0 +1,6 @@
+reviews:
+  path_filters:
+    - "!README*.md"
+    - "!CONTRIBUTING.md"
+    - "!LICENSE"
+    - "!docs/**/*.md"

@@ -1,0 +1,1001 @@
+/* ============================================================
+   书童 Pagekin · 移动对话框 / 导入 / 规划恢复（D3-4j）
+   - 覆盖：MobileDialogFrame（AI 生成蓝图 / 批量创作移动底部抽屉）、
+     角色卡导入 MobileSheet、CharacterProposalSelectionPanel、
+     PlanningRecoveryFrame、LegacyRosterRecoveryPanel、
+     ArchitectureConfirmDialog（移动壳下带 data-mobile）
+   - 所有规则限定 .paper-ink[data-mobile='true'] 或带 data-mobile 的对话框；
+     桌面 ≥821px 不命中
+   - 颜色只用 var(--...) / color-mix / transparent；触控 ≥44px；长内容换行
+   ============================================================ */
+
+/* ---------- 1. MobileDialogFrame：通用移动底部抽屉 ---------- */
+.paper-ink[data-mobile='true'] .pk-m-dialog-sheet {
+  max-width: 100%;
+  background: var(--surface);
+}
+
+.paper-ink[data-mobile='true'] .pk-m-dialog-sheet .pk-m-sheet-head {
+  padding: calc(8px + var(--inset-top, 0px)) max(16px, var(--inset-right, 0px)) 10px max(16px, var(--inset-left, 0px));
+  border-bottom: 1px solid var(--rule);
+  background: var(--surface);
+}
+
+.paper-ink[data-mobile='true'] .pk-m-dialog-sheet .pk-m-sheet-title {
+  overflow-wrap: anywhere;
+}
+
+.paper-ink[data-mobile='true'] .pk-m-dialog-sheet .pk-m-sheet-sub {
+  margin-top: 4px;
+  font-size: var(--m-fs-ui-sm, calc(13px * var(--font-scale, 1)));
+  line-height: 1.55;
+  color: var(--ink-2);
+  overflow-wrap: anywhere;
+}
+
+.paper-ink[data-mobile='true'] .pk-m-dialog-sheet-body {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  min-width: 0;
+  padding: 12px max(16px, var(--inset-right, 0px)) 16px max(16px, var(--inset-left, 0px));
+  overflow-x: hidden;
+  overflow-wrap: anywhere;
+}
+
+.paper-ink[data-mobile='true'] .pk-m-dialog-sheet .pk-m-sheet-foot {
+  flex-wrap: wrap;
+  align-items: stretch;
+  gap: 8px;
+  padding: 10px max(16px, var(--inset-right, 0px)) calc(12px + var(--inset-bottom, 0px)) max(16px, var(--inset-left, 0px));
+  border-top: 1px solid var(--rule);
+  background: var(--paper);
+}
+
+.paper-ink[data-mobile='true'] .pk-m-dialog-sheet .pk-m-sheet-foot > .stage-bp-dialog-note {
+  flex: 1 1 100%;
+  order: -1;
+  align-self: auto;
+  margin: 0;
+  text-align: left;
+  font-size: var(--m-fs-caption, calc(12px * var(--font-scale, 1)));
+  line-height: 1.5;
+  color: var(--ink-3);
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+.paper-ink[data-mobile='true'] .pk-m-dialog-sheet .pk-m-sheet-foot > .pi-btn {
+  flex: 1 1 120px;
+  width: auto;
+  height: auto;
+  min-height: 48px;
+  padding: 10px 14px;
+  justify-content: center;
+  line-height: 1.3;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+.paper-ink[data-mobile='true'] .pk-m-dialog-sheet .pk-m-sheet-foot > .pi-btn--primary {
+  flex: 1.35 1 140px;
+}
+
+/* ---------- 2. 角色卡导入（CharacterCardImportButton → MobileSheet） ---------- */
+.paper-ink[data-mobile='true'] .pk-m-cast-import-trigger {
+  height: auto;
+  min-height: 44px;
+  padding: 8px 12px;
+  line-height: 1.3;
+  white-space: normal;
+}
+
+.paper-ink[data-mobile='true'] .pk-m-cast-import-body .cast-import-description {
+  margin: 0;
+  font: 400 var(--m-fs-ui-dense, calc(14px * var(--font-scale, 1))) / 1.65 var(--pk-m-font-ui, var(--font-ui));
+  color: var(--ink-2);
+  overflow-wrap: anywhere;
+}
+
+.paper-ink[data-mobile='true'] .pk-m-cast-import-body .cast-import-consent {
+  display: block;
+  white-space: pre-line;
+  color: var(--ink);
+  font: 400 var(--m-fs-ui-dense, calc(14px * var(--font-scale, 1))) / 1.7 var(--pk-m-font-ui, var(--font-ui));
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+.paper-ink[data-mobile='true'] .pk-m-cast-import-body .cast-import-source {
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 200px;
+  height: auto;
+  padding: 10px 12px;
+  border-radius: var(--radius-lg, 10px);
+  font-size: var(--m-fs-section, calc(16px * var(--font-scale, 1)));
+  line-height: 1.65;
+  resize: vertical;
+  overflow-wrap: anywhere;
+}
+
+.paper-ink[data-mobile='true'] .pk-m-cast-import-body .cast-import-files {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-top: 0;
+  min-width: 0;
+}
+
+.paper-ink[data-mobile='true'] .pk-m-cast-import-body .cast-import-files .pi-btn {
+  flex: 0 1 auto;
+  height: auto;
+  min-height: 44px;
+  padding: 8px 12px;
+  line-height: 1.3;
+  white-space: normal;
+}
+
+.paper-ink[data-mobile='true'] .pk-m-cast-import-body .cast-import-names {
+  flex: 1 1 100%;
+  min-width: 0;
+  padding: 8px 10px;
+  border-radius: var(--radius-control, 9px);
+  background: var(--sunken);
+  font-size: var(--m-fs-caption, calc(12.5px * var(--font-scale, 1)));
+  line-height: 1.55;
+  color: var(--ink-2);
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+.paper-ink[data-mobile='true'] .pk-m-cast-import-body .pk-m-cast-import-error {
+  margin: 0;
+  padding: 10px 12px;
+  border-radius: var(--radius-lg, 10px);
+  background: var(--danger-soft);
+  color: var(--danger);
+  font: 400 var(--m-fs-ui-sm, calc(13px * var(--font-scale, 1))) / 1.6 var(--pk-m-font-ui, var(--font-ui));
+  overflow-wrap: anywhere;
+}
+
+/* ---------- 3. 角色候选预览 / 采用确认（CharacterProposalSelectionPanel） ---------- */
+.paper-ink[data-mobile='true'] .pk-m-proposal {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 0;
+  color: var(--ink-2);
+  font-size: var(--m-fs-ui-sm, calc(13px * var(--font-scale, 1)));
+  line-height: 1.6;
+}
+
+.paper-ink[data-mobile='true'] .pk-m-proposal > * + * {
+  margin-top: 0;
+}
+
+.paper-ink[data-mobile='true'] .pk-m-proposal .pk-m-proposal-intro {
+  margin: 0;
+  font-size: var(--m-fs-caption, calc(12.5px * var(--font-scale, 1)));
+  line-height: 1.6;
+  color: var(--ink-2);
+  overflow-wrap: anywhere;
+}
+
+.paper-ink[data-mobile='true'] .pk-m-proposal .pk-m-proposal-item {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+  padding: 10px 12px;
+  border: 1px solid var(--rule);
+  border-radius: 12px;
+  background: var(--paper);
+}
+
+.paper-ink[data-mobile='true'] .pk-m-proposal .pk-m-proposal-item > * + * {
+  margin-top: 0;
+}
+
+.paper-ink[data-mobile='true'] .pk-m-proposal .pk-m-proposal-name {
+  display: block;
+  font-size: var(--m-fs-ui, calc(14.5px * var(--font-scale, 1)));
+  font-weight: 600;
+  line-height: 1.4;
+  color: var(--ink);
+  overflow-wrap: anywhere;
+}
+
+.paper-ink[data-mobile='true'] .pk-m-proposal .pk-m-proposal-summary {
+  display: block;
+  font-size: var(--m-fs-caption, calc(12.5px * var(--font-scale, 1)));
+  line-height: 1.55;
+  color: var(--ink-2);
+  overflow-wrap: anywhere;
+}
+
+.paper-ink[data-mobile='true'] .pk-m-proposal .pk-m-proposal-select {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 100%;
+  height: auto;
+  min-height: 44px;
+  padding: 8px 10px;
+  font-size: var(--m-fs-section, calc(16px * var(--font-scale, 1)));
+  line-height: 1.35;
+  border-radius: var(--radius-control, 9px);
+  border: 1px solid var(--rule-strong);
+  background: var(--surface);
+  color: var(--ink);
+}
+
+.paper-ink[data-mobile='true'] .pk-m-proposal .pk-m-proposal-edit {
+  margin-top: 2px;
+  font-size: var(--m-fs-caption, calc(12.5px * var(--font-scale, 1)));
+}
+
+.paper-ink[data-mobile='true'] .pk-m-proposal .pk-m-proposal-edit > summary {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 8px 0;
+  cursor: pointer;
+  font-size: var(--m-fs-ui-sm, calc(13px * var(--font-scale, 1)));
+  font-weight: 500;
+  color: var(--ink-2);
+  overflow-wrap: anywhere;
+}
+
+.paper-ink[data-mobile='true'] .pk-m-proposal .pk-m-proposal-edit-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 10px;
+  padding-top: 4px;
+}
+
+.paper-ink[data-mobile='true'] .pk-m-proposal .pk-m-proposal-edit-grid label {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+  font-size: var(--m-fs-caption, calc(12.5px * var(--font-scale, 1)));
+  color: var(--ink-3);
+}
+
+.paper-ink[data-mobile='true'] .pk-m-proposal .pk-m-proposal-edit input:not([type='checkbox']),
+.paper-ink[data-mobile='true'] .pk-m-proposal .pk-m-proposal-edit select {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 100%;
+  height: auto;
+  min-height: 44px;
+  padding: 8px 10px;
+  font-size: var(--m-fs-section, calc(16px * var(--font-scale, 1)));
+  line-height: 1.35;
+  border-radius: var(--radius-control, 9px);
+  border: 1px solid var(--rule-strong);
+  background: var(--paper);
+  color: var(--ink);
+}
+
+.paper-ink[data-mobile='true'] .pk-m-proposal .pk-m-proposal-relation {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  min-height: 44px;
+  padding: 6px 0;
+  font-size: var(--m-fs-caption, calc(12.5px * var(--font-scale, 1)));
+  line-height: 1.55;
+  color: var(--ink-2);
+  overflow-wrap: anywhere;
+}
+
+.paper-ink[data-mobile='true'] .pk-m-proposal .pk-m-proposal-relation input[type='checkbox'] {
+  flex: none;
+  width: 20px;
+  height: 20px;
+  margin-top: 1px;
+}
+
+/* ---------- 4. AI 生成蓝图 / 批量创作（MobileDialogFrame + 原字段结构） ---------- */
+.paper-ink[data-mobile='true'] .pk-m-dialog-sheet .stage-bp-dialog-body {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  min-width: 0;
+}
+
+.paper-ink[data-mobile='true'] .pk-m-dialog-sheet .stage-bp-dialog-body .stage-dialog-error,
+.paper-ink[data-mobile='true'] .pk-m-dialog-sheet .stage-bp-dialog-body .stage-dialog-error.stage-bp-prewrap {
+  margin: 0;
+  font-size: var(--m-fs-ui-sm, calc(13px * var(--font-scale, 1)));
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+
+.paper-ink[data-mobile='true'] .pk-m-dialog-sheet .stage-bp-dialog-body .pi-notice {
+  padding: 12px;
+  min-width: 0;
+}
+
+.paper-ink[data-mobile='true'] .pk-m-dialog-sheet .stage-bp-dialog-body .pi-notice-title {
+  font-size: var(--m-fs-ui-dense, calc(14px * var(--font-scale, 1)));
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.paper-ink[data-mobile='true'] .pk-m-dialog-sheet .stage-bp-dialog-body .pi-notice-text {
+  font-size: var(--m-fs-caption, calc(12.5px * var(--font-scale, 1)));
+  line-height: 1.6;
+  max-width: none;
+  overflow-wrap: anywhere;
+}
+
+.paper-ink[data-mobile='true'] .pk-m-dialog-sheet .stage-bp-dialog-body .pi-notice-actions {
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.paper-ink[data-mobile='true'] .pk-m-dialog-sheet .stage-bp-dialog-body .pi-notice-actions .pi-btn {
+  height: auto;
+  min-height: 44px;
+  padding: 8px 12px;
+  line-height: 1.3;
+  white-space: normal;
+}
+
+.paper-ink[data-mobile='true'] .pk-m-dialog-sheet .stage-bp-dialog-line {
+  display: block;
+  line-height: 1.55;
+  overflow-wrap: anywhere;
+}
+
+.paper-ink[data-mobile='true'] .pk-m-dialog-sheet .stage-bp-dialog-body :where(.pi-field) {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+  font-size: var(--m-fs-ui-sm, calc(13px * var(--font-scale, 1)));
+  line-height: 1.5;
+  color: var(--ink-2);
+}
+
+.paper-ink[data-mobile='true'] .pk-m-dialog-sheet .stage-bp-dialog-body .pi-field em {
+  font-style: normal;
+  color: var(--ink-3);
+}
+
+.paper-ink[data-mobile='true'] .pk-m-dialog-sheet .stage-bp-dialog-body :where(input:not([type='checkbox']):not([type='radio']), select, textarea),
+.paper-ink[data-mobile='true'] .pk-m-dialog-sheet .stage-bp-dialog-body .pi-input {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 100%;
+  height: auto;
+  min-height: 48px;
+  padding: 9px 12px;
+  font-size: var(--m-fs-section, calc(16px * var(--font-scale, 1)));
+  line-height: 1.4;
+  border-radius: var(--radius-control, 9px);
+}
+
+.paper-ink[data-mobile='true'] .pk-m-dialog-sheet .stage-bp-dialog-body .stage-bp-dialog-textarea {
+  min-height: 88px;
+  padding: 10px 12px;
+  line-height: 1.65;
+  resize: vertical;
+}
+
+.paper-ink[data-mobile='true'] .pk-m-dialog-sheet .stage-bp-dialog-body .stage-bp-dialog-row,
+.paper-ink[data-mobile='true'] .pk-m-dialog-sheet .stage-bp-dialog-body .stage-bp-dialog-row-3 {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 12px;
+  align-items: stretch;
+}
+
+.paper-ink[data-mobile='true'] .pk-m-dialog-sheet .stage-bp-dialog-body .stage-bp-dialog-field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  min-width: 0;
+  font-size: var(--m-fs-ui-sm, calc(13px * var(--font-scale, 1)));
+}
+
+.paper-ink[data-mobile='true'] .pk-m-dialog-sheet .stage-bp-dialog-body .stage-bp-dialog-field > legend {
+  margin-bottom: 0;
+  padding: 0;
+  font-size: var(--m-fs-caption, calc(12.5px * var(--font-scale, 1)));
+  line-height: 1.5;
+  color: var(--ink-2);
+}
+
+.paper-ink[data-mobile='true'] .pk-m-dialog-sheet .stage-bp-dialog-body .stage-bp-option {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px 8px;
+  min-height: 44px;
+  padding: 4px 0;
+  line-height: 1.5;
+  color: var(--ink);
+  overflow-wrap: anywhere;
+}
+
+.paper-ink[data-mobile='true'] .pk-m-dialog-sheet .stage-bp-dialog-body .stage-bp-option input[type='radio'],
+.paper-ink[data-mobile='true'] .pk-m-dialog-sheet .stage-bp-dialog-body .stage-bp-mode input[type='radio'] {
+  flex: none;
+  width: 20px;
+  height: 20px;
+  margin: 0;
+  accent-color: var(--accent);
+}
+
+.paper-ink[data-mobile='true'] .pk-m-dialog-sheet .stage-bp-dialog-body .stage-bp-num {
+  flex: 0 0 88px;
+  width: 88px;
+  min-height: 44px;
+  height: 44px;
+  padding: 0 8px;
+  text-align: center;
+}
+
+.paper-ink[data-mobile='true'] .pk-m-dialog-sheet .stage-bp-dialog-body .stage-bp-dialog-hint {
+  margin: 0;
+  font-size: var(--m-fs-caption, calc(12.5px * var(--font-scale, 1)));
+  line-height: 1.6;
+  color: var(--ink-2);
+  overflow-wrap: anywhere;
+}
+
+.paper-ink[data-mobile='true'] .pk-m-dialog-sheet .stage-bp-dialog-body .stage-bp-readonly {
+  display: flex;
+  align-items: center;
+  height: auto;
+  min-height: 44px;
+  padding: 8px 12px;
+  border-radius: var(--radius-control, 9px);
+  background: var(--sunken);
+  font-size: var(--m-fs-ui-dense, calc(14px * var(--font-scale, 1)));
+  line-height: 1.4;
+  color: var(--ink);
+}
+
+.paper-ink[data-mobile='true'] .pk-m-dialog-sheet .stage-bp-dialog-body .stage-bp-modes {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 8px;
+}
+
+.paper-ink[data-mobile='true'] .pk-m-dialog-sheet .stage-bp-dialog-body .stage-bp-mode {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  min-height: 48px;
+  padding: 10px 12px;
+  border-radius: var(--radius-lg, 10px);
+  box-shadow: 0 0 0 1px var(--rule-strong);
+  cursor: pointer;
+  min-width: 0;
+}
+
+.paper-ink[data-mobile='true'] .pk-m-dialog-sheet .stage-bp-dialog-body .stage-bp-mode:has(input:checked) {
+  box-shadow: 0 0 0 1.5px var(--accent);
+  background: var(--accent-soft);
+}
+
+.paper-ink[data-mobile='true'] .pk-m-dialog-sheet .stage-bp-dialog-body .stage-bp-mode[data-tone='warn']:has(input:checked) {
+  box-shadow: 0 0 0 1.5px var(--warn);
+  background: var(--warn-soft);
+}
+
+.paper-ink[data-mobile='true'] .pk-m-dialog-sheet .stage-bp-dialog-body .stage-bp-mode b {
+  display: block;
+  font-size: var(--m-fs-ui-dense, calc(14px * var(--font-scale, 1)));
+  line-height: 1.4;
+  color: var(--ink);
+}
+
+.paper-ink[data-mobile='true'] .pk-m-dialog-sheet .stage-bp-dialog-body .stage-bp-mode small {
+  display: block;
+  margin-top: 2px;
+  font-size: var(--m-fs-caption, calc(12.5px * var(--font-scale, 1)));
+  line-height: 1.55;
+  color: var(--ink-2);
+  overflow-wrap: anywhere;
+}
+
+.paper-ink[data-mobile='true'] .pk-m-dialog-sheet .stage-bp-dialog-body .pi-seg {
+  display: flex;
+  width: 100%;
+  max-width: 100%;
+  box-sizing: border-box;
+  gap: 2px;
+  padding: 3px;
+  border-radius: var(--radius-control, 9px);
+}
+
+.paper-ink[data-mobile='true'] .pk-m-dialog-sheet .stage-bp-dialog-body .pi-seg-item {
+  flex: 1 1 0;
+  min-width: 0;
+  height: auto;
+  min-height: 44px;
+  padding: 6px 8px;
+  border-radius: 8px;
+  font-size: var(--m-fs-ui-sm, calc(13px * var(--font-scale, 1)));
+  line-height: 1.3;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+.paper-ink[data-mobile='true'] .pk-m-dialog-sheet .stage-preflight {
+  padding: 12px;
+  font-size: var(--m-fs-caption, calc(12.5px * var(--font-scale, 1)));
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+
+.paper-ink[data-mobile='true'] .pk-m-dialog-sheet .stage-preflight-save,
+.paper-ink[data-mobile='true'] .pk-m-dialog-sheet .stage-preflight-actions {
+  flex-wrap: wrap;
+  justify-content: flex-start;
+  gap: 6px;
+}
+
+.paper-ink[data-mobile='true'] .pk-m-dialog-sheet .stage-preflight .pi-btn {
+  height: auto;
+  min-height: 44px;
+  padding: 8px 12px;
+  line-height: 1.3;
+  white-space: normal;
+}
+
+.paper-ink[data-mobile='true'] .pk-m-dialog-sheet .stage-preflight-saved > summary {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+}
+
+.paper-ink[data-mobile='true'] .pk-m-dialog-sheet .stage-preflight-exemption {
+  flex-wrap: wrap;
+}
+
+/* ---------- 5. PlanningRecoveryFrame（大纲恢复稿 / 蓝图恢复稿） ---------- */
+.paper-ink[data-mobile='true'] .stage-bp-recovery {
+  flex: none;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  height: 100%;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 12px max(16px, var(--inset-right, 0px)) calc(24px + var(--inset-bottom, 0px)) max(16px, var(--inset-left, 0px));
+  box-sizing: border-box;
+  overflow-y: auto;
+  overflow-x: hidden;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+  container-type: normal;
+  background: var(--surface);
+  color: var(--ink);
+}
+
+.paper-ink[data-mobile='true'] .stage-bp-recovery .stage-bp-head {
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  flex-wrap: nowrap;
+  gap: 10px;
+  min-width: 0;
+  padding: 4px 0 12px;
+  border-bottom: 1px solid var(--rule);
+}
+
+.paper-ink[data-mobile='true'] .stage-bp-recovery .stage-bp-heading {
+  flex: none;
+  min-width: 0;
+  width: 100%;
+}
+
+.paper-ink[data-mobile='true'] .stage-bp-recovery .stage-bp-kicker {
+  gap: 8px;
+  flex-wrap: wrap;
+  min-width: 0;
+}
+
+.paper-ink[data-mobile='true'] .stage-bp-recovery .stage-bp-eyebrow {
+  font-size: var(--m-fs-caption, calc(12px * var(--font-scale, 1)));
+  line-height: 1.5;
+  letter-spacing: .08em;
+  color: var(--ink-3);
+  overflow-wrap: anywhere;
+}
+
+.paper-ink[data-mobile='true'] .stage-bp-recovery .stage-bp-h1 {
+  margin: 6px 0 0;
+  font: 600 calc(22px * var(--font-scale, 1)) / 1.3 var(--pk-m-font-display, var(--font-display));
+  color: var(--ink);
+  overflow-wrap: anywhere;
+}
+
+.paper-ink[data-mobile='true'] .stage-bp-recovery .stage-bp-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  min-width: 0;
+}
+
+.paper-ink[data-mobile='true'] .stage-bp-recovery .stage-bp-recovery-end {
+  flex: 0 0 auto;
+  font-size: var(--m-fs-caption, calc(12.5px * var(--font-scale, 1)));
+  line-height: 1.4;
+  color: var(--ink-2);
+  overflow-wrap: anywhere;
+}
+
+.paper-ink[data-mobile='true'] .stage-bp-recovery .stage-bp-recovery-end-input {
+  flex: 0 0 88px;
+  width: 88px;
+  height: 44px;
+  min-height: 44px;
+  margin: 0 4px 0 0;
+  padding: 0 8px;
+  box-sizing: border-box;
+  text-align: center;
+  font-size: var(--m-fs-section, calc(16px * var(--font-scale, 1)));
+}
+
+.paper-ink[data-mobile='true'] .stage-bp-recovery .stage-bp-actions > .pi-btn:not(.pi-btn--icon) {
+  flex: 1 1 140px;
+  width: auto;
+  height: auto;
+  min-height: 48px;
+  padding: 10px 12px;
+  justify-content: center;
+  font-size: var(--m-fs-ui-dense, calc(14px * var(--font-scale, 1)));
+  line-height: 1.3;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+.paper-ink[data-mobile='true'] .stage-bp-recovery .stage-bp-actions > .pi-btn.pi-btn--icon {
+  flex: 0 0 44px;
+  width: 44px;
+  min-width: 44px;
+  height: 44px;
+  min-height: 44px;
+  padding: 0;
+}
+
+.paper-ink[data-mobile='true'] .stage-bp-recovery > .pi-notice {
+  flex: none;
+  width: auto;
+  margin: 0;
+  padding: 12px;
+  min-width: 0;
+  border-radius: 12px;
+}
+
+.paper-ink[data-mobile='true'] .stage-bp-recovery > .pi-notice .pi-notice-title {
+  font-size: var(--m-fs-ui-dense, calc(14px * var(--font-scale, 1)));
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.paper-ink[data-mobile='true'] .stage-bp-recovery > .pi-notice .pi-notice-text {
+  max-width: none;
+  font-size: var(--m-fs-caption, calc(12.5px * var(--font-scale, 1)));
+  line-height: 1.65;
+  overflow-wrap: anywhere;
+}
+
+.paper-ink[data-mobile='true'] .stage-bp-recovery > .pi-notice .pi-notice-text p {
+  margin: 0 0 4px;
+}
+
+.paper-ink[data-mobile='true'] .stage-bp-recovery > .pi-notice .pi-notice-text p:last-child {
+  margin-bottom: 0;
+}
+
+.paper-ink[data-mobile='true'] .stage-bp-recovery .stage-bp-recovery-error {
+  flex: none;
+  margin: 0;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: var(--danger-soft);
+  color: var(--danger);
+  font-size: var(--m-fs-ui-sm, calc(13px * var(--font-scale, 1)));
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+
+.paper-ink[data-mobile='true'] .stage-bp-recovery .stage-bp-recovery-original {
+  flex: none;
+  margin: 0;
+  min-width: 0;
+}
+
+.paper-ink[data-mobile='true'] .stage-bp-recovery .stage-bp-recovery-original > summary {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  min-height: 44px;
+  padding: 8px 2px;
+  cursor: pointer;
+  font-size: var(--m-fs-ui-sm, calc(13px * var(--font-scale, 1)));
+  font-weight: 500;
+  line-height: 1.4;
+  color: var(--ink-2);
+  list-style: none;
+}
+
+.paper-ink[data-mobile='true'] .stage-bp-recovery .stage-bp-recovery-original > summary::-webkit-details-marker {
+  display: none;
+}
+
+.paper-ink[data-mobile='true'] .stage-bp-recovery .stage-bp-recovery-original > summary > svg {
+  flex: none;
+  transition: transform var(--dur-fast, 140ms) var(--ease);
+}
+
+.paper-ink[data-mobile='true'] .stage-bp-recovery .stage-bp-recovery-original[open] > summary > svg {
+  transform: rotate(90deg);
+}
+
+.paper-ink[data-mobile='true'] .stage-bp-recovery .stage-bp-recovery-original > pre {
+  max-height: 180px;
+  overflow: auto;
+  margin: 0 0 4px;
+  padding: 10px 12px;
+  box-sizing: border-box;
+  border-radius: var(--radius-lg, 10px);
+  background: var(--sunken);
+  color: var(--ink-2);
+  font: 400 calc(12px * var(--font-scale, 1)) / 1.6 var(--font-mono, ui-monospace, monospace);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+  overscroll-behavior: contain;
+}
+
+.paper-ink[data-mobile='true'] .stage-bp-recovery .stage-bp-recovery-editor {
+  flex: 1 0 320px;
+  min-height: 320px;
+  width: auto;
+  margin: 0;
+  overflow: hidden;
+  border: 1px solid var(--rule-strong);
+  border-radius: var(--radius-lg, 10px);
+  background: var(--paper);
+  box-sizing: border-box;
+}
+
+.paper-ink[data-mobile='true'] .stage-bp-recovery .stage-bp-recovery-editor .cm-editor {
+  height: 100%;
+}
+
+/* ---------- 6. 旧版角色名单修复恢复（LegacyRosterRecoveryPanel） ---------- */
+.paper-ink[data-mobile='true'] .pk-m-legacy-roster {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+  padding: 12px;
+  box-sizing: border-box;
+  background: var(--paper);
+  color: var(--ink-2);
+  font-size: var(--m-fs-ui-sm, calc(13px * var(--font-scale, 1)));
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+
+.paper-ink[data-mobile='true'] .pk-m-legacy-roster > * {
+  margin-top: 0;
+  margin-bottom: 0;
+  min-width: 0;
+}
+
+.paper-ink[data-mobile='true'] .pk-m-legacy-roster > div {
+  font-weight: 600;
+  color: var(--ink);
+  font-size: var(--m-fs-ui-dense, calc(14px * var(--font-scale, 1)));
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.paper-ink[data-mobile='true'] .pk-m-legacy-roster > pre {
+  max-height: 180px;
+  overflow: auto;
+  margin: 0;
+  padding: 10px 12px;
+  box-sizing: border-box;
+  border-radius: var(--radius-lg, 10px);
+  background: var(--sunken);
+  color: var(--ink-2);
+  font: 400 calc(12px * var(--font-scale, 1)) / 1.6 var(--font-mono, ui-monospace, monospace);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+  overscroll-behavior: contain;
+}
+
+.paper-ink[data-mobile='true'] .pk-m-legacy-roster > p {
+  font-size: var(--m-fs-caption, calc(12.5px * var(--font-scale, 1)));
+  line-height: 1.6;
+  color: var(--ink-2);
+  overflow-wrap: anywhere;
+}
+
+.paper-ink[data-mobile='true'] .pk-m-legacy-roster > p[role='alert'] {
+  color: var(--danger);
+}
+
+.paper-ink[data-mobile='true'] .pk-m-legacy-roster > .pi-btn {
+  width: 100%;
+  height: auto;
+  min-height: 44px;
+  padding: 9px 12px;
+  justify-content: center;
+  line-height: 1.3;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+/* ---------- 7. 架构 AI 生成确认弹层（ArchitectureConfirmDialog，移动壳 data-mobile） ---------- */
+.pi-dialog.pk-m-arch-confirm-dialog[data-mobile='true'] {
+  box-sizing: border-box;
+  max-width: calc(100vw - 24px);
+  padding: 0;
+  border-radius: var(--radius-panel, 14px);
+  overflow-wrap: anywhere;
+}
+
+.pi-dialog.pk-m-arch-confirm-dialog[data-mobile='true'] .pi-dialog-head {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 18px 56px 8px 16px;
+}
+
+.pi-dialog.pk-m-arch-confirm-dialog[data-mobile='true'] .pi-dialog-title {
+  font-size: var(--m-fs-title, calc(18px * var(--font-scale, 1)));
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+
+.pi-dialog.pk-m-arch-confirm-dialog[data-mobile='true'] .pi-dialog-sub {
+  font-size: var(--m-fs-caption, calc(12.5px * var(--font-scale, 1)));
+  line-height: 1.55;
+  color: var(--ink-2);
+  overflow-wrap: anywhere;
+}
+
+.pi-dialog.pk-m-arch-confirm-dialog[data-mobile='true'] .pi-dialog-close {
+  top: 8px;
+  right: 8px;
+  width: 44px;
+  height: 44px;
+  min-height: 44px;
+}
+
+.pi-dialog.pk-m-arch-confirm-dialog[data-mobile='true'] .pk-m-arch-confirm-body {
+  padding: 8px 16px 14px;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.pi-dialog.pk-m-arch-confirm-dialog[data-mobile='true'] .pk-m-arch-confirm-body > * {
+  min-width: 0;
+  max-width: 100%;
+  box-sizing: border-box;
+}
+
+.pi-dialog.pk-m-arch-confirm-dialog[data-mobile='true'] .pk-m-arch-confirm-body :where(p, span, label, div) {
+  overflow-wrap: anywhere;
+}
+
+.pi-dialog.pk-m-arch-confirm-dialog[data-mobile='true'] .pk-m-arch-confirm-body label {
+  align-items: flex-start;
+  gap: 10px;
+  min-height: 44px;
+  padding: 6px 0;
+  font-size: var(--m-fs-ui-sm, calc(13px * var(--font-scale, 1)));
+  line-height: 1.55;
+  cursor: pointer;
+}
+
+.pi-dialog.pk-m-arch-confirm-dialog[data-mobile='true'] .pk-m-arch-confirm-body label > span {
+  min-width: 0;
+  flex: 1 1 auto;
+}
+
+.pi-dialog.pk-m-arch-confirm-dialog[data-mobile='true'] .pk-m-arch-confirm-body label > span[data-mark] {
+  flex: none;
+  white-space: normal;
+  line-height: 1.4;
+  text-align: center;
+}
+
+.pi-dialog.pk-m-arch-confirm-dialog[data-mobile='true'] .pk-m-arch-select-all {
+  flex: none;
+  min-height: 44px;
+  padding: 8px 10px;
+  font-size: var(--m-fs-ui-sm, calc(13px * var(--font-scale, 1)));
+  line-height: 1.3;
+  cursor: pointer;
+}
+
+.pi-dialog.pk-m-arch-confirm-dialog[data-mobile='true'] .pk-m-arch-range {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  font-size: var(--m-fs-ui-sm, calc(13px * var(--font-scale, 1)));
+}
+
+.pi-dialog.pk-m-arch-confirm-dialog[data-mobile='true'] .pk-m-arch-confirm-body input[type='number'] {
+  box-sizing: border-box;
+  width: 84px;
+  max-width: 100%;
+  height: 44px;
+  min-height: 44px;
+  padding: 6px 8px;
+  font-size: var(--m-fs-section, calc(16px * var(--font-scale, 1)));
+}
+
+.pi-dialog.pk-m-arch-confirm-dialog[data-mobile='true'] .pk-m-arch-confirm-body textarea {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 100%;
+  min-height: 88px;
+  padding: 9px 12px;
+  font-size: var(--m-fs-section, calc(16px * var(--font-scale, 1)));
+  line-height: 1.6;
+}
+
+.pi-dialog.pk-m-arch-confirm-dialog[data-mobile='true'] .pk-m-arch-confirm-body button:not(.pk-m-arch-select-all) {
+  min-height: 44px;
+  font-size: var(--m-fs-ui-sm, calc(13px * var(--font-scale, 1)));
+  line-height: 1.35;
+}
+
+.pi-dialog.pk-m-arch-confirm-dialog[data-mobile='true'] .pi-dialog-foot {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 12px 16px calc(12px + var(--inset-bottom, 0px));
+}
+
+.pi-dialog.pk-m-arch-confirm-dialog[data-mobile='true'] .pi-dialog-foot > .pi-btn {
+  flex: 1 1 120px;
+  height: auto;
+  min-height: 44px;
+  padding: 10px 12px;
+  justify-content: center;
+  line-height: 1.3;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+/* ---------- 8. 减少动态效果 ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .paper-ink[data-mobile='true'] .pk-m-dialog-sheet *,
+  .paper-ink[data-mobile='true'] .pk-m-proposal *,
+  .paper-ink[data-mobile='true'] .stage-bp-recovery *,
+  .paper-ink[data-mobile='true'] .pk-m-legacy-roster *,
+  .pi-dialog.pk-m-arch-confirm-dialog[data-mobile='true'] * {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}

@@ -1,0 +1,107 @@
+/* 书童 Pagekin · 设计交付字体（WebView / 原型可直接引用）
+   由 设计交付/scripts/subset_fonts.py 生成；url 均相对本文件。
+   中文字体的 WOFF2 为全量字符集（ASCII + 标点符号 + 假名 + GB2312 6763 字 + 项目用 GB2312 外汉字）；
+   同名 TTF 为原生备用（精简字符集，见 README.md）；Inter / Instrument Serif 为原样内容。
+   字体族名：Noto Serif SC、Noto Sans SC、LXGW WenKai、Instrument Serif、Inter。 */
+
+@font-face {
+  font-family: 'Noto Serif SC';
+  src: url('./NotoSerifSC-VariableFont_wght.woff2') format('woff2');
+  font-weight: 200 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Noto Sans SC';
+  src: url('./NotoSansSC-VariableFont_wght.woff2') format('woff2');
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'LXGW WenKai';
+  src: url('./LXGWWenKai-Regular.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'LXGW WenKai';
+  src: url('./LXGWWenKai-Medium.woff2') format('woff2');
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Instrument Serif';
+  src: url('./InstrumentSerif-Latin-Regular.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Instrument Serif';
+  src: url('./InstrumentSerif-Latin-Italic.woff2') format('woff2');
+  font-weight: 400;
+  font-style: italic;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Inter';
+  src: url('./Inter-VariableFont_opsz,wght.woff2') format('woff2');
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Inter';
+  src: url('./Inter-Italic-VariableFont_opsz,wght.woff2') format('woff2');
+  font-weight: 100 900;
+  font-style: italic;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Noto Sans SC Latin Quotes';
+  src: url('./NotoSansSC-VariableFont_wght.woff2') format('woff2');
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+  font-feature-settings: "pwid";
+  unicode-range: U+2018-2019, U+201C-201D;
+}
+
+@font-face {
+  font-family: 'Noto Serif SC Latin Quotes';
+  src: url('./NotoSerifSC-VariableFont_wght.woff2') format('woff2');
+  font-weight: 200 900;
+  font-style: normal;
+  font-display: swap;
+  font-feature-settings: "pwid";
+  unicode-range: U+2018-2019, U+201C-201D;
+}
+
+@font-face {
+  font-family: 'Inter Latin Punctuation';
+  src: url('./Inter-VariableFont_opsz,wght.woff2') format('woff2');
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+2026, U+00B7, U+2022;
+}
+
+@font-face {
+  font-family: 'Instrument Serif Latin Punctuation';
+  src: url('./InstrumentSerif-Latin-Regular.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+2026, U+00B7, U+2022;
+}

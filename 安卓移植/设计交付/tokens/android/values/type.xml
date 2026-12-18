@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 书童 Pagekin · paper-ink 字号与行高令牌
+     来源：src/styles/paper-ink/tokens.css、primitives.css、DESIGN.md
+     生成：安卓移植/设计交付/scripts/build_tokens.py（请勿手改）
+     字体族（随包字体见 设计交付/fonts）：
+       标题 / 正文：Noto Serif SC（400 / 600）；界面：Noto Sans SC（400 / 500）；
+       数字：Instrument Serif Italic；等宽诊断：JetBrains Mono（未内置时用系统 monospace）；
+       手写补充：LXGW WenKai（400 / 500）；英文界面：Inter。 -->
+<resources>
+
+    <!-- 字号阶梯（9 级，sp） -->
+    <dimen name="pagekin_text_11">11sp</dimen>
+    <dimen name="pagekin_text_12">12sp</dimen>
+    <dimen name="pagekin_text_13">13sp</dimen>
+    <dimen name="pagekin_text_14">14sp</dimen>
+    <dimen name="pagekin_text_16">16sp</dimen>
+    <dimen name="pagekin_text_20">20sp</dimen>
+    <dimen name="pagekin_text_24">24sp</dimen>
+    <dimen name="pagekin_text_30">30sp</dimen>
+    <dimen name="pagekin_text_36">36sp</dimen>
+
+    <!-- 正文（prose）：18sp，行高 2.05（36.9sp），每行约 34em -->
+    <dimen name="pagekin_text_prose">18sp</dimen>
+    <dimen name="pagekin_leading_prose">36.9sp</dimen>
+
+    <!-- 界面行高：基础行高 1.55（primitives.css / tokens.css 的 .paper-ink font 声明） -->
+    <dimen name="pagekin_leading_ui">20.15sp</dimen>
+    <dimen name="pagekin_leading_ui_sm">18.6sp</dimen>
+    <dimen name="pagekin_leading_ui_xs">17.05sp</dimen>
+</resources>

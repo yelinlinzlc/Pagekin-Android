@@ -1,0 +1,27 @@
+* text=auto eol=lf
+
+*.bat text eol=crlf
+*.cmd text eol=crlf
+*.ps1 text eol=crlf
+
+*.ainovel binary
+*.dll binary
+*.dmg binary
+*.exe binary
+*.gif binary
+*.ico binary
+*.jpeg binary
+*.jpg binary
+*.mp4 binary
+*.pdf binary
+*.png binary
+*.ttf binary
+*.webm binary
+*.woff binary
+*.woff2 binary
+*.zip binary
+
+docs/plans/novel-quality-modernization/** -text
+docs/plans/novel-quality-program-2026-09-13/** -text
+docs/plans/novel-quality-program-v3-2026-09-13/** -text
+docs/plans/NOVEL-QUALITY-CURRENT.md -text

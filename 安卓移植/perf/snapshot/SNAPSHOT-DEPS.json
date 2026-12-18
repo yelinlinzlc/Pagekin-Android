@@ -1,0 +1,52 @@
+{
+    "copiedAt":  "2026-12-18T10:47:56.5305970+08:00",
+    "sqlite":  [
+                   {
+                       "name":  "core.cjs",
+                       "bytes":  33139,
+                       "sha256":  "d8d7d3aebf1be0c0acf39f4f6030855b320af87caed32b04b47fc1138a9b727c"
+                   },
+                   {
+                       "name":  "index.cjs",
+                       "bytes":  509,
+                       "sha256":  "fa8e928b9a94d5426a68b3163b1da20284008df140492ca6a7ddc71d5f2a01f0"
+                   },
+                   {
+                       "name":  "index.d.ts",
+                       "bytes":  2585,
+                       "sha256":  "97aaa4c55981c3d454a7888c0aa99442f07f5a7c8ccd48ed505b5c31eccf250e"
+                   },
+                   {
+                       "name":  "index.mjs",
+                       "bytes":  31341,
+                       "sha256":  "8d7462da7dbd1575bed10a3e1f5527a782e3819c4146ed0f7d75d7d0000122a7"
+                   }
+               ],
+    "electronShim":  [
+                         {
+                             "name":  "core.d.ts",
+                             "bytes":  15430,
+                             "sha256":  "c820a764c7467bf786f12b4af3ae67fb12b33e926c2e4d300f362bf9e429bc39"
+                         },
+                         {
+                             "name":  "index.cjs",
+                             "bytes":  77709,
+                             "sha256":  "ed5afdd7dc9b753997d4623cb723b045a9e1d9dd7efff48515cc99b1b33d4be8"
+                         },
+                         {
+                             "name":  "index.d.ts",
+                             "bytes":  5665,
+                             "sha256":  "079b7af938c949ff3a7322c9ad317e0db3a59751abc6f887a226fd6ec700d505"
+                         },
+                         {
+                             "name":  "index.mjs",
+                             "bytes":  73406,
+                             "sha256":  "77843cabdf95f38a1bb9b822b9ac45df9d5a4af9483d8ae996d7beea9964ccde"
+                         },
+                         {
+                             "name":  "types.d.ts",
+                             "bytes":  9732,
+                             "sha256":  "6e713d99fadc88498628af64c081dc413cc9b1e8bd5221c238382e94e19ea53e"
+                         }
+                     ]
+}

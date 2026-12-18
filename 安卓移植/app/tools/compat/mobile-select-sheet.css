@@ -1,0 +1,40 @@
+/* 书童 Pagekin — 通用 <select> 底部抽屉（部署层兼容样式，配合 compat/mobile-select-sheet.js）
+ * 视觉复用 mobile-settings.css 的 .pk-set-pages-* 纸墨风格；这里只补通用抽屉的差异（长文本换行/禁用态/滚动留白）。 */
+
+.paper-ink[data-mobile='true'] .pk-select-sheet .pk-m-sheet-body {
+  padding-bottom: calc(18px + env(safe-area-inset-bottom, 0px));
+}
+
+.paper-ink[data-mobile='true'] .pk-select-sheet .pk-set-pages-item {
+  padding: 10px 12px;
+}
+
+/* 通用下拉选项文本可能较长（模型名、章节名、供应商）：允许两行内换行，不再单行截断 */
+.paper-ink[data-mobile='true'] .pk-select-sheet .pk-set-pages-item-name {
+  white-space: normal;
+  overflow: visible;
+  text-overflow: clip;
+  overflow-wrap: anywhere;
+  line-height: 1.4;
+}
+
+.paper-ink[data-mobile='true'] .pk-select-sheet .pk-set-pages-item:disabled {
+  opacity: .42;
+  cursor: default;
+}
+
+.paper-ink[data-mobile='true'] .pk-select-sheet .pk-set-pages-item:disabled:active {
+  background: transparent;
+}
+
+.paper-ink[data-mobile='true'] .pk-select-sheet .pk-set-pages-item[data-current]:disabled {
+  opacity: .55;
+}
+
+.paper-ink[data-mobile='true'] .pk-select-sheet .pk-set-pages-group-title {
+  margin-top: 2px;
+}
+
+.paper-ink[data-mobile='true'] .pk-select-sheet:focus {
+  outline: none;
+}

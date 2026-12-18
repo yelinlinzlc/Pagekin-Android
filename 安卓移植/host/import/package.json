@@ -1,0 +1,31 @@
+﻿{
+  "name": "@pagekin/host-import",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Pagekin Android host independent import-parsing package (P2-10): EPUB / TXT / MD parsing, encoding detection, chapter splitting, and file inspection for the import-controller and import workflow.",
+  "license": "GPL-3.0-only",
+  "type": "module",
+  "main": "./dist/pagekin-import.mjs",
+  "exports": {
+    ".": "./dist/pagekin-import.mjs"
+  },
+  "engines": {
+    "node": ">=24.5.0"
+  },
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "scan": "node scripts/scan-bundle.mjs",
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "test": "node scripts/build.mjs && node --test test/",
+    "bench": "node scripts/bench.mjs"
+  },
+  "dependencies": {
+    "yauzl": "^2.10.0"
+  },
+  "devDependencies": {
+    "@types/node": "^24.19.5",
+    "@types/yauzl": "^2.10.3",
+    "esbuild": "^0.28.2",
+    "typescript": "^6.0.2"
+  }
+}

@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="light">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no" />
+  <meta name="theme-color" content="#EEEDE8" />
+  <title>书童 Pagekin · Android 设计原型</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="dev-shell">
+    <header class="dev-bar">
+      <div class="dev-brand">
+        <span class="dev-logo" aria-hidden="true"></span>
+        <div>
+          <div class="dev-title">书童 Pagekin <span>Android 设计原型</span></div>
+          <div class="dev-sub">纸墨气质 · 拇指可达 · 写审修定一条线</div>
+        </div>
+      </div>
+      <div class="dev-controls">
+        <label class="dev-jump">
+          <span>跳到页面</span>
+          <select id="screen-jump" aria-label="跳到页面"></select>
+        </label>
+        <button class="dev-btn" id="theme-toggle" type="button" aria-label="切换深浅色">
+          <span class="dev-btn-ic" id="theme-toggle-ic"></span><span id="theme-toggle-text">深色</span>
+        </button>
+        <button class="dev-btn" id="restart-demo" type="button">重置演示</button>
+      </div>
+    </header>
+
+    <main class="dev-stage">
+      <div class="phone-wrap">
+        <div class="phone-frame">
+          <div class="phone-screen" id="phone">
+            <div class="mock-status" aria-hidden="true">
+              <span class="mock-time">13:32</span>
+              <span class="mock-island"></span>
+              <span class="mock-sys">
+                <svg width="15" height="12" viewBox="0 0 15 12" fill="currentColor"><rect x="0" y="8" width="2.4" height="4" rx=".6"/><rect x="4" y="5.5" width="2.4" height="6.5" rx=".6"/><rect x="8" y="3" width="2.4" height="9" rx=".6"/><rect x="12" y="0.5" width="2.4" height="11.5" rx=".6" opacity=".35"/></svg>
+                <svg width="15" height="12" viewBox="0 0 16 12" fill="currentColor"><path d="M8 11.2 5.6 8.7a3.5 3.5 0 0 1 4.8 0L8 11.2Zm0-4.9c-1.7 0-3.3.6-4.5 1.8L2 6.6A8.6 8.6 0 0 1 8 4.2c2.3 0 4.4.9 6 2.4l-1.5 1.5A6.4 6.4 0 0 0 8 6.3Zm0-4.1c-2.8 0-5.4 1.1-7.3 2.9L0 3.5A10.8 10.8 0 0 1 8 .3c3 0 5.8 1.2 8 3.2l-.7 1.6A9.4 9.4 0 0 0 8 2.2Z"/></svg>
+                <span class="mock-batt"><i></i></span>
+              </span>
+            </div>
+            <div id="app" class="app"></div>
+            <div id="overlay-root" class="overlay-root"></div>
+            <div id="toast-root" class="toast-root" aria-live="polite"></div>
+          </div>
+        </div>
+        <div class="phone-caption">390 × 844 · 真实手机/APK 中自动全屏</div>
+      </div>
+
+      <aside class="dev-notes" id="dev-notes" aria-live="polite"></aside>
+    </main>
+  </div>
+
+  <script src="icons.js"></script>
+  <script src="data.js"></script>
+  <script src="core.js"></script>
+  <script src="screens.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

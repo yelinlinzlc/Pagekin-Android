@@ -1,0 +1,344 @@
+{
+  "generatedBy": "scripts/subset_fonts.py",
+  "sourceDir": "public/fonts",
+  "subsetTool": "pyftsubset (fontTools)",
+  "extraOptions": [
+    "--layout-features+=pwid"
+  ],
+  "charset": {
+    "gb2312": {
+      "level1": 3755,
+      "level2": 3008,
+      "total": 6763
+    },
+    "baseSymbolsKanaPunct": 573,
+    "projectLevel2Used": 277,
+    "projectExtraCjk": 253,
+    "fullCount": 7589,
+    "liteCount": 4858,
+    "fullDescription": "ASCII 可打印 + 常用西文标点/符号 + CJK 符号与标点 + 全角形式 + 平假名/片假名 + GB2312 第 1 区符号 + GB2312 全部汉字 6763 + 项目用 GB2312 外汉字 253",
+    "liteDescription": "ASCII 可打印 + 常用西文标点/符号 + CJK 符号与标点 + 全角形式 + 平假名/片假名 + GB2312 第 1 区符号 + GB2312 一级汉字 3755 + 项目用二级汉字 277 + 项目用 GB2312 外汉字 253"
+  },
+  "ttfCharset": "lite",
+  "fonts": [
+    {
+      "family": "Noto Serif SC",
+      "role": "衬线，标题 / 正文；可变字体 wght 200–900",
+      "source": "NotoSerifSC-VariableFont_wght.ttf",
+      "sourceBytes": 25053412,
+      "outputs": [
+        {
+          "file": "NotoSerifSC-VariableFont_wght.woff2",
+          "format": "woff2",
+          "charset": "full",
+          "bytes": 2707292,
+          "sha256": "928deb79ca8023d1f695ca0668887d0b9fa97e0ced07e655bc05f3c2ff706b8b",
+          "inspect": {
+            "flavor": "woff2",
+            "glyphs": 7883,
+            "cmapCount": 7581,
+            "axes": [
+              {
+                "tag": "wght",
+                "min": 200.0,
+                "default": 200.0,
+                "max": 900.0
+              }
+            ]
+          }
+        },
+        {
+          "file": "NotoSerifSC-VariableFont_wght.ttf",
+          "format": "ttf",
+          "charset": "lite",
+          "bytes": 3381088,
+          "sha256": "dc03c839e0e2b4f3da5aaa950709bb9c217ecd657eaabe44162c6ae1db92e86d",
+          "inspect": {
+            "flavor": null,
+            "glyphs": 5152,
+            "cmapCount": 4850,
+            "axes": [
+              {
+                "tag": "wght",
+                "min": 200.0,
+                "default": 200.0,
+                "max": 900.0
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "family": "Noto Sans SC",
+      "role": "无衬线，界面；可变字体 wght 100–900",
+      "source": "NotoSansSC-VariableFont_wght.ttf",
+      "sourceBytes": 17773248,
+      "outputs": [
+        {
+          "file": "NotoSansSC-VariableFont_wght.woff2",
+          "format": "woff2",
+          "charset": "full",
+          "bytes": 2025584,
+          "sha256": "656be5c632378092878f57428173ccd2a5fc781de7a3cec4f94fe07fb9a7aa38",
+          "inspect": {
+            "flavor": "woff2",
+            "glyphs": 7880,
+            "cmapCount": 7580,
+            "axes": [
+              {
+                "tag": "wght",
+                "min": 100.0,
+                "default": 100.0,
+                "max": 900.0
+              }
+            ]
+          }
+        },
+        {
+          "file": "NotoSansSC-VariableFont_wght.ttf",
+          "format": "ttf",
+          "charset": "lite",
+          "bytes": 2441312,
+          "sha256": "de8cd20099240c9295ba37904a378a3e8ca376465125439a56c45083cc92b544",
+          "inspect": {
+            "flavor": null,
+            "glyphs": 5149,
+            "cmapCount": 4849,
+            "axes": [
+              {
+                "tag": "wght",
+                "min": 100.0,
+                "default": 100.0,
+                "max": 900.0
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "family": "LXGW WenKai",
+      "role": "霞鹜文楷 Regular 400，手写补充",
+      "source": "LXGWWenKai-Regular.ttf",
+      "sourceBytes": 25575676,
+      "outputs": [
+        {
+          "file": "LXGWWenKai-Regular.woff2",
+          "format": "woff2",
+          "charset": "full",
+          "bytes": 1643744,
+          "sha256": "cf0c32a24b4ed2252d2f94d54e3ac1cbb08288816269c5c0d475b95bddb5b9a5",
+          "inspect": {
+            "flavor": "woff2",
+            "glyphs": 7699,
+            "cmapCount": 7581,
+            "axes": []
+          }
+        },
+        {
+          "file": "LXGWWenKai-Regular.ttf",
+          "format": "ttf",
+          "charset": "lite",
+          "bytes": 2147392,
+          "sha256": "b9b4ac81683976f86d7187678a7e6a2eee357ed343b0658542bedaf1b1258cbc",
+          "inspect": {
+            "flavor": null,
+            "glyphs": 4968,
+            "cmapCount": 4850,
+            "axes": []
+          }
+        }
+      ]
+    },
+    {
+      "family": "LXGW WenKai",
+      "role": "霞鹜文楷 Medium 500，手写补充",
+      "source": "LXGWWenKai-Medium.ttf",
+      "sourceBytes": 25379848,
+      "outputs": [
+        {
+          "file": "LXGWWenKai-Medium.woff2",
+          "format": "woff2",
+          "charset": "full",
+          "bytes": 1673068,
+          "sha256": "0395a3b6dc80710076a88f14bb20db8591566e45a705906b35d2f91c25d1bbbb",
+          "inspect": {
+            "flavor": "woff2",
+            "glyphs": 7699,
+            "cmapCount": 7581,
+            "axes": []
+          }
+        },
+        {
+          "file": "LXGWWenKai-Medium.ttf",
+          "format": "ttf",
+          "charset": "lite",
+          "bytes": 2137692,
+          "sha256": "5844823e4e0026ea18749c2c60078e50c22aedba7fb32970ec3415ddf90c106b",
+          "inspect": {
+            "flavor": null,
+            "glyphs": 4968,
+            "cmapCount": 4850,
+            "axes": []
+          }
+        }
+      ]
+    },
+    {
+      "family": "Instrument Serif",
+      "role": "数字 / 章节号（normal）",
+      "source": null,
+      "sourceBytes": null,
+      "outputs": [
+        {
+          "file": "InstrumentSerif-Latin-Regular.woff2",
+          "format": "woff2",
+          "charset": "original",
+          "bytes": 21032,
+          "sha256": "5eb09b5ac0e28b67c2f041c8ba6d244604ca0c0980d65912ab2d47fed84ddc31",
+          "inspect": {
+            "flavor": "woff2",
+            "glyphs": 220,
+            "cmapCount": 206,
+            "axes": []
+          }
+        },
+        {
+          "file": "InstrumentSerif-Latin-Italic.woff2",
+          "format": "woff2",
+          "charset": "original",
+          "bytes": 22128,
+          "sha256": "5a51946dfffa82972bc98745359c46761515641fda557c25116459a9f83da4a7",
+          "inspect": {
+            "flavor": "woff2",
+            "glyphs": 220,
+            "cmapCount": 206,
+            "axes": []
+          }
+        }
+      ]
+    },
+    {
+      "family": "Inter",
+      "role": "英文界面（正体，原样保留供原生用）",
+      "source": null,
+      "sourceBytes": null,
+      "outputs": [
+        {
+          "file": "Inter-VariableFont_opsz,wght.ttf",
+          "format": "ttf",
+          "charset": "original",
+          "bytes": 874708,
+          "sha256": "0be2399ea925f1f83ff974764761da9860ec50742ed29a5d4c1ffd0c5c7ac3a8",
+          "inspect": {
+            "flavor": null,
+            "glyphs": 2926,
+            "cmapCount": 2849,
+            "axes": [
+              {
+                "tag": "opsz",
+                "min": 14.0,
+                "default": 14.0,
+                "max": 32.0
+              },
+              {
+                "tag": "wght",
+                "min": 100.0,
+                "default": 400.0,
+                "max": 900.0
+              }
+            ]
+          }
+        },
+        {
+          "file": "Inter-Italic-VariableFont_opsz,wght.ttf",
+          "format": "ttf",
+          "charset": "original",
+          "bytes": 904532,
+          "sha256": "6136f73372fedc37b80fd1a8ec3e21734073ff17376f3672718f186779672e7a",
+          "inspect": {
+            "flavor": null,
+            "glyphs": 2890,
+            "cmapCount": 2813,
+            "axes": [
+              {
+                "tag": "opsz",
+                "min": 14.0,
+                "default": 14.0,
+                "max": 32.0
+              },
+              {
+                "tag": "wght",
+                "min": 100.0,
+                "default": 400.0,
+                "max": 900.0
+              }
+            ]
+          }
+        },
+        {
+          "file": "Inter-VariableFont_opsz,wght.woff2",
+          "format": "woff2",
+          "charset": "original",
+          "bytes": 348932,
+          "sha256": "bff0f2e92cf937b8f279fdcc2bc40cdcf6668ce0cc5fd74de5f3738f674a4676",
+          "inspect": {
+            "flavor": "woff2",
+            "glyphs": 2926,
+            "cmapCount": 2849,
+            "axes": [
+              {
+                "tag": "opsz",
+                "min": 14.0,
+                "default": 14.0,
+                "max": 32.0
+              },
+              {
+                "tag": "wght",
+                "min": 100.0,
+                "default": 400.0,
+                "max": 900.0
+              }
+            ]
+          },
+          "note": "由同目录 TTF 原样转容器（glyph / 轴不变）"
+        },
+        {
+          "file": "Inter-Italic-VariableFont_opsz,wght.woff2",
+          "format": "woff2",
+          "charset": "original",
+          "bytes": 385192,
+          "sha256": "e020c1861590ade77a9795eaba21aba572d0c4f2161ed4d3b4d355e1a3fb426a",
+          "inspect": {
+            "flavor": "woff2",
+            "glyphs": 2890,
+            "cmapCount": 2813,
+            "axes": [
+              {
+                "tag": "opsz",
+                "min": 14.0,
+                "default": 14.0,
+                "max": 32.0
+              },
+              {
+                "tag": "wght",
+                "min": 100.0,
+                "default": 400.0,
+                "max": 900.0
+              }
+            ]
+          },
+          "note": "由同目录 TTF 原样转容器（glyph / 轴不变）"
+        }
+      ]
+    }
+  ],
+  "totals": {
+    "chineseWoff2Bytes": 8049688,
+    "chineseTtfBytes": 10107484,
+    "chineseAllBytes": 18157172,
+    "latinBytes": 2556524,
+    "allFontFilesBytes": 20713696
+  }
+}

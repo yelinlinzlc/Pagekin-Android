@@ -1,0 +1,36 @@
+{
+  "name": "@pagekin/host-sqlite",
+  "version": "0.1.0",
+  "private": true,
+  "description": "better-sqlite3-compatible adapter over Node 24.5+ built-in node:sqlite (DatabaseSync) for the Pagekin Android port",
+  "license": "GPL-3.0-only",
+  "type": "module",
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.mjs",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.mjs",
+      "require": "./dist/index.cjs",
+      "default": "./dist/index.cjs"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist",
+    "src",
+    "scripts",
+    "test",
+    "README.md"
+  ],
+  "engines": {
+    "node": ">=24.5.0"
+  },
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "test": "node scripts/build.mjs && node --test",
+    "scan": "node scripts/scan-upstream.mjs",
+    "probe": "node scripts/probe-runtime.mjs --json --out artifacts/probe-node-runtime.json"
+  }
+}

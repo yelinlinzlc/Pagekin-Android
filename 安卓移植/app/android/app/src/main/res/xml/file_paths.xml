@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<paths xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- P1-7 应用更新：下载的 APK 存放在 cacheDir/updates/，经 FileProvider 授权给系统安装器读取 -->
+    <!-- P2-12 T4/M-01：仅保留 updates/ 最小路径；移除 Capacitor 遗留 external-path/cache-path 全量暴露 -->
+    <cache-path name="updates" path="updates/" />
+</paths>

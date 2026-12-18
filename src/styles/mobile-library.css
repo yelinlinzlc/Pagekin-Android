@@ -1,0 +1,1022 @@
+/* ============================================================
+   D3-4c 书房首页（Library / home）移动化样式
+   - 布局选择器全部以 .pk-ml 限定：该根节点只在 MobileLibrary（≤820px 移动壳/容器）渲染，
+     桌面 ≥821px 不输出 .pk-ml，因此零回归；
+   - 壳级/Portal 规则以 .paper-ink.stage-shell[data-mobile='true'] 限定（顶栏去重、弹层、搜索面板）；
+   - 颜色只引用 paper-ink tokens 的 var(--...)，无颜色字面量；圆角/阴影/字号贴合 09 B-01 与原型。
+   ============================================================ */
+
+/* ---------- 1. 根容器与品牌行（原型 .lib-top） ---------- */
+.stage-lib.pk-ml {
+  flex: 1;
+  min-height: 0;
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  flex-wrap: nowrap;
+  align-items: stretch;
+  align-content: stretch;
+  gap: 0;
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+  background: var(--surface);
+  color: var(--ink);
+  font-family: var(--pk-m-font-ui, var(--font-ui));
+}
+
+.stage-lib.pk-ml::-webkit-scrollbar {
+  display: none;
+}
+
+.pk-ml-top {
+  position: sticky;
+  top: 0;
+  z-index: 6;
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding-top: calc(8px + var(--inset-top, env(safe-area-inset-top, 0px)));
+  padding-right: max(16px, var(--inset-right, 0px));
+  padding-bottom: 6px;
+  padding-left: max(16px, var(--inset-left, 0px));
+  background: var(--surface);
+}
+
+.pk-ml-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.pk-ml-brand-mark {
+  position: relative;
+  flex: none;
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  background: var(--accent);
+  box-shadow: inset 0 1px 0 var(--hi), var(--shadow-button);
+}
+
+.pk-ml-brand-mark::before {
+  content: '';
+  position: absolute;
+  left: 10px;
+  right: 10px;
+  top: 8px;
+  height: 19px;
+  border-radius: 2px 6px 2px 2px;
+  background: var(--accent-ink);
+  opacity: .94;
+}
+
+.pk-ml-brand-mark::after {
+  content: '';
+  position: absolute;
+  left: 14px;
+  top: 18px;
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 5px 0 0 var(--accent);
+}
+
+.pk-ml-brand-text {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.pk-ml-brand-word {
+  font: 600 calc(23px * var(--font-scale, 1)) / 1.1 var(--pk-m-font-display, var(--font-display));
+  letter-spacing: .04em;
+  color: var(--ink);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.pk-ml-brand-sub {
+  margin-top: 3px;
+  font: 400 var(--m-fs-micro, calc(11px * var(--font-scale, 1))) / 1.3 var(--pk-m-font-ui, var(--font-ui));
+  letter-spacing: .04em;
+  color: var(--ink-3);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.pk-ml-top-actions {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 0;
+}
+
+.pk-ml-iconbtn {
+  flex: none;
+  width: 48px;
+  height: 48px;
+  min-width: 48px;
+  min-height: 48px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-pill, 999px);
+  background: transparent;
+  color: var(--ink-2);
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.pk-ml-iconbtn:active {
+  background: var(--wash);
+  color: var(--ink);
+}
+
+.pk-ml-iconbtn:focus-visible {
+  outline: none;
+  box-shadow: var(--focus-ring);
+}
+
+/* ---------- 2. 滚动内容区与问候标题（原型 .lib-greeting） ---------- */
+.pk-ml-body {
+  flex: 1 0 auto;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  padding-top: 4px;
+  padding-right: max(16px, var(--inset-right, 0px));
+  padding-bottom: calc(24px + var(--inset-bottom, 0px));
+  padding-left: max(16px, var(--inset-left, 0px));
+}
+
+.pk-ml-greeting {
+  padding: 10px 0 12px;
+  min-width: 0;
+}
+
+.pk-ml-date {
+  margin: 0 0 6px;
+  font: 500 var(--m-fs-micro, calc(11px * var(--font-scale, 1))) / 1.4 var(--pk-m-font-ui, var(--font-ui));
+  letter-spacing: .12em;
+  color: var(--ink-3);
+  overflow-wrap: anywhere;
+}
+
+.pk-ml-greeting-title {
+  margin: 0;
+  font: 600 calc(26px * var(--font-scale, 1)) / 1.28 var(--pk-m-font-display, var(--font-display));
+  letter-spacing: .01em;
+  color: var(--ink);
+  overflow-wrap: anywhere;
+}
+
+.pk-ml-eyebrow {
+  margin: 0;
+  font: 500 var(--m-fs-micro, calc(11px * var(--font-scale, 1))) / 1.4 var(--pk-m-font-ui, var(--font-ui));
+  letter-spacing: .14em;
+  color: var(--ink-3);
+}
+
+/* ---------- 3. 继续写作卡（原型 .continue-card） ---------- */
+.pk-ml-continue {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  min-width: 0;
+  padding: 14px;
+  border-radius: 16px;
+  background: var(--paper);
+  box-shadow: var(--shadow-panel);
+  overflow: hidden;
+}
+
+.pk-ml-continue::after {
+  content: '';
+  position: absolute;
+  right: -36px;
+  top: -36px;
+  width: 132px;
+  height: 132px;
+  border-radius: 50%;
+  background: radial-gradient(circle, var(--accent-soft) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+.pk-ml-continue-head {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  min-width: 0;
+}
+
+/* 复用桌面书封组件与封面色调（.stage-book[data-tone] 提供 --cover/--cover-ink），只缩为迷你封面 */
+.pk-ml-mini-cover {
+  flex: none;
+  width: 62px;
+  gap: 0;
+  min-width: 0;
+}
+
+.pk-ml-mini-cover .stage-book-cover {
+  width: 62px;
+  aspect-ratio: 3 / 4;
+  padding: 9px 7px 8px 9px;
+  gap: 4px;
+  border-radius: 5px 9px 9px 5px;
+  box-shadow:
+    inset 4px 0 0 color-mix(in srgb, var(--cover-ink) 10%, transparent),
+    0 0 0 1px var(--rule),
+    var(--shadow-panel);
+  cursor: default;
+  pointer-events: none;
+  transition: none;
+}
+
+.pk-ml-mini-cover .stage-book-cover:hover,
+.pk-ml-mini-cover .stage-book-cover:active {
+  transform: none;
+}
+
+.pk-ml-mini-cover .stage-book-title {
+  font-size: calc(16px * var(--font-scale, 1));
+  line-height: 1.15;
+  letter-spacing: .08em;
+}
+
+.pk-ml-mini-cover .stage-book-title[data-script='latin'] {
+  font-size: calc(10.5px * var(--font-scale, 1));
+  letter-spacing: 0;
+  overflow-wrap: anywhere;
+}
+
+.pk-ml-continue-main {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.pk-ml-continue-kicker {
+  margin: 0;
+  font: 600 var(--m-fs-micro, calc(11px * var(--font-scale, 1))) / 1.4 var(--pk-m-font-ui, var(--font-ui));
+  letter-spacing: .1em;
+  color: var(--accent);
+  overflow-wrap: anywhere;
+}
+
+.pk-ml-continue-title {
+  margin: 4px 0 0;
+  font: 600 calc(21px * var(--font-scale, 1)) / 1.25 var(--pk-m-font-display, var(--font-display));
+  letter-spacing: .02em;
+  color: var(--ink);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.pk-ml-continue-step {
+  margin: 4px 0 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 8px;
+  min-width: 0;
+  font: 500 var(--m-fs-ui-sm, calc(13px * var(--font-scale, 1))) / 1.45 var(--pk-m-font-ui, var(--font-ui));
+  color: var(--ink-2);
+}
+
+.pk-ml-continue-step-text {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.pk-ml-status {
+  display: inline-flex;
+  align-items: center;
+  flex: none;
+  min-height: 22px;
+  padding: 0 8px;
+  border-radius: var(--radius-pill, 999px);
+  background: var(--accent-soft);
+  color: var(--accent);
+  font: 500 var(--m-fs-caption, calc(12px * var(--font-scale, 1))) / 1.2 var(--pk-m-font-ui, var(--font-ui));
+  white-space: nowrap;
+}
+
+.pk-ml-status[data-tone='ok'] {
+  background: var(--ok-soft);
+  color: var(--ok);
+}
+
+.pk-ml-status[data-tone='warn'] {
+  background: var(--warn-soft);
+  color: var(--warn);
+}
+
+.pk-ml-continue-meta {
+  margin: 4px 0 0;
+  font: 400 var(--m-fs-caption, calc(12px * var(--font-scale, 1))) / 1.45 var(--pk-m-font-ui, var(--font-ui));
+  color: var(--ink-3);
+  overflow-wrap: anywhere;
+}
+
+.pk-ml-progress {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 12px;
+  min-width: 0;
+}
+
+.pk-ml-progress-track {
+  flex: 1;
+  min-width: 0;
+  height: 4px;
+  border-radius: 3px;
+  background: var(--track);
+  overflow: hidden;
+}
+
+.pk-ml-progress-fill {
+  display: block;
+  height: 100%;
+  width: calc(var(--ratio, 0) * 100%);
+  border-radius: inherit;
+  background: var(--accent);
+  transition: width var(--dur, 220ms) var(--ease);
+}
+
+.pk-ml-progress-label {
+  flex: none;
+  font: 400 var(--m-fs-micro, calc(11px * var(--font-scale, 1))) / 1.3 var(--pk-m-font-ui, var(--font-ui));
+  color: var(--ink-3);
+  white-space: nowrap;
+}
+
+.pk-ml-continue-actions {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: stretch;
+  gap: 8px;
+  margin-top: 12px;
+  min-width: 0;
+}
+
+.pk-ml .pk-ml-continue-primary {
+  flex: 1 1 auto;
+  min-width: 0;
+  min-height: 48px;
+  height: auto;
+  padding: 8px 14px;
+  line-height: 1.3;
+  white-space: normal;
+  text-align: center;
+}
+
+.pk-ml-btn-label {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.pk-ml .pk-ml-continue-primary > svg {
+  flex: none;
+  width: 15px;
+  height: 15px;
+}
+
+.pk-ml .pk-ml-continue-secondary {
+  flex: none;
+  min-height: 48px;
+  height: auto;
+  padding: 8px 14px;
+  line-height: 1.3;
+  color: var(--ink-2);
+  white-space: normal;
+}
+
+/* ---------- 4. 快捷入口（原型 .quick-row：新建作品 / 导入拆书 / 写作统计） ---------- */
+.pk-ml-quick {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  margin-top: 12px;
+  min-width: 0;
+}
+
+.pk-ml-quick-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+  min-width: 0;
+  min-height: 88px;
+  padding: 12px 10px;
+  border: 1px solid var(--rule);
+  border-radius: 13px;
+  background: var(--paper);
+  color: var(--ink);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition: background-color var(--dur-fast, 140ms) var(--ease), transform var(--dur-fast, 140ms) var(--ease);
+}
+
+button.pk-ml-quick-card:active {
+  background: var(--paper-press);
+  transform: scale(.98);
+}
+
+button.pk-ml-quick-card:focus-visible {
+  outline: none;
+  box-shadow: var(--focus-ring);
+}
+
+.pk-ml-quick-icon {
+  flex: none;
+  width: 30px;
+  height: 30px;
+  display: grid;
+  place-items: center;
+  border-radius: 9px;
+  background: var(--surface-2);
+  color: var(--ink-2);
+}
+
+.pk-ml-quick-icon--accent {
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+.pk-ml-quick-text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+  width: 100%;
+}
+
+.pk-ml-quick-text > b {
+  font: 600 var(--m-fs-ui-sm, calc(13px * var(--font-scale, 1))) / 1.3 var(--pk-m-font-ui, var(--font-ui));
+  color: var(--ink);
+  overflow-wrap: anywhere;
+}
+
+.pk-ml-quick-text > small {
+  font: 400 var(--m-fs-micro, calc(11px * var(--font-scale, 1))) / 1.35 var(--pk-m-font-ui, var(--font-ui));
+  color: var(--ink-3);
+  overflow-wrap: anywhere;
+}
+
+/* 写作统计卡：整卡为按钮，摘要来自真实 writing-stats:read（加载/失败显示占位，不显示假 0），点击打开移动写作统计页 */
+.pk-ml-quick-stat {
+  display: block;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+/* ---------- 5. 书架（原型 .shelf-head + .shelf-grid 2 列 + 新建占位卡） ---------- */
+.pk-ml-shelf {
+  margin-top: 20px;
+  min-width: 0;
+}
+
+.pk-ml-shelf-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 10px;
+  min-width: 0;
+}
+
+.pk-ml-shelf-title {
+  margin: 0;
+  flex: none;
+  font: 600 calc(17px * var(--font-scale, 1)) / 1.3 var(--pk-m-font-display, var(--font-display));
+  color: var(--ink);
+}
+
+.pk-ml-shelf-hint {
+  min-width: 0;
+  font: 400 var(--m-fs-micro, calc(11px * var(--font-scale, 1))) / 1.4 var(--pk-m-font-ui, var(--font-ui));
+  color: var(--ink-3);
+  text-align: right;
+  overflow-wrap: anywhere;
+}
+
+.pk-ml .stage-shelf-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px 12px;
+}
+
+.pk-ml .stage-book {
+  gap: 8px;
+  min-width: 0;
+}
+
+.pk-ml .stage-book-cover {
+  padding: 14px 12px 12px 14px;
+  border-radius: 5px 10px 10px 5px;
+  box-shadow:
+    inset 5px 0 0 color-mix(in srgb, var(--cover-ink) 10%, transparent),
+    0 0 0 1px var(--rule),
+    var(--stage-cover-drop, var(--shadow-panel));
+  transition: transform var(--dur-fast, 140ms) var(--ease), box-shadow var(--dur-fast, 140ms) var(--ease);
+  -webkit-tap-highlight-color: transparent;
+}
+
+.pk-ml .stage-book-cover:hover {
+  transform: none;
+}
+
+.pk-ml .stage-book-cover:active {
+  transform: scale(.985);
+}
+
+.pk-ml .stage-book[data-selected] .stage-book-cover {
+  box-shadow:
+    inset 5px 0 0 color-mix(in srgb, var(--cover-ink) 10%, transparent),
+    0 0 0 2px var(--surface),
+    0 0 0 4px var(--accent),
+    var(--stage-cover-drop, var(--shadow-panel));
+}
+
+.pk-ml .stage-book-title {
+  font-size: calc(22px * var(--font-scale, 1));
+  letter-spacing: .1em;
+}
+
+.pk-ml .stage-book-title[data-script='latin'] {
+  font-size: calc(17px * var(--font-scale, 1));
+  letter-spacing: .02em;
+}
+
+.pk-ml .stage-book-kicker {
+  font-size: var(--m-fs-micro, calc(11px * var(--font-scale, 1)));
+  letter-spacing: .08em;
+}
+
+.pk-ml .stage-book-figure {
+  font-size: calc(15px * var(--font-scale, 1));
+}
+
+.pk-ml .stage-book-foot {
+  align-items: flex-start;
+  gap: 2px;
+  min-width: 0;
+}
+
+.pk-ml .stage-book-caption {
+  padding-top: 1px;
+  min-width: 0;
+}
+
+.pk-ml .stage-book-name {
+  font: 600 calc(15px * var(--font-scale, 1)) / 1.35 var(--pk-m-font-display, var(--font-display));
+  letter-spacing: .01em;
+  color: var(--ink);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.pk-ml .stage-book-meta {
+  margin-top: 2px;
+  font: 400 var(--m-fs-micro, calc(11px * var(--font-scale, 1))) / 1.45 var(--pk-m-font-ui, var(--font-ui));
+  color: var(--ink-3);
+  white-space: normal;
+  overflow: visible;
+  text-overflow: clip;
+  overflow-wrap: anywhere;
+}
+
+.pk-ml .stage-book-foot .pi-btn--icon {
+  width: 44px;
+  height: 44px;
+  margin-top: -8px;
+  margin-right: -8px;
+  color: var(--ink-3);
+}
+
+.pk-ml .stage-book-foot .pi-btn--icon > svg {
+  width: 18px;
+  height: 18px;
+}
+
+.pk-ml .stage-book-progress {
+  display: block;
+  height: 3px;
+  border-radius: 3px;
+  background: var(--track);
+  overflow: hidden;
+}
+
+.pk-ml .stage-book-progress > span {
+  display: block;
+  height: 100%;
+  width: calc(var(--ratio, 0) * 100%);
+  border-radius: inherit;
+  background: var(--accent);
+  transition: width var(--dur, 220ms) var(--ease);
+}
+
+/* 书架尾部虚线「新建作品」占位卡（原型 .book-cover--add） */
+.pk-ml-add-card {
+  display: flex;
+  min-width: 0;
+}
+
+.pk-ml-add {
+  flex: 1;
+  width: 100%;
+  min-height: 44px;
+  aspect-ratio: 3 / 4;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 12px;
+  border: 1px dashed var(--rule-strong);
+  border-radius: 5px 10px 10px 5px;
+  background: var(--paper);
+  color: var(--ink-2);
+  font: inherit;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition: background-color var(--dur-fast, 140ms) var(--ease);
+}
+
+.pk-ml-add > svg {
+  flex: none;
+  color: var(--ink-3);
+}
+
+.pk-ml-add > b {
+  font: 600 var(--m-fs-ui-sm, calc(13px * var(--font-scale, 1))) / 1.3 var(--pk-m-font-ui, var(--font-ui));
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+
+.pk-ml-add:active {
+  background: var(--paper-press);
+}
+
+.pk-ml-add:focus-visible {
+  outline: none;
+  box-shadow: var(--focus-ring);
+}
+
+/* ---------- 6. 提示区 / 空书房 / 加载态 ---------- */
+.pk-ml-notes {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 20px;
+  min-width: 0;
+}
+
+.pk-ml-inline-notice {
+  margin-top: 12px;
+  min-width: 0;
+}
+
+.pk-ml-note {
+  margin: 0;
+  display: flex;
+  align-items: flex-start;
+  gap: 6px;
+  font: 400 var(--m-fs-caption, calc(12px * var(--font-scale, 1))) / 1.55 var(--pk-m-font-ui, var(--font-ui));
+  color: var(--ink-3);
+  overflow-wrap: anywhere;
+}
+
+.pk-ml-note > svg {
+  flex: none;
+  margin-top: 2px;
+}
+
+.pk-ml .pi-notice {
+  padding: 12px;
+  border: 1px solid var(--rule);
+  border-radius: var(--radius-panel, 14px);
+  background: var(--paper);
+  overflow-wrap: anywhere;
+}
+
+.pk-ml .pi-notice-title {
+  font: 600 var(--m-fs-ui-dense, calc(14px * var(--font-scale, 1))) / 1.55 var(--pk-m-font-display, var(--font-display));
+}
+
+.pk-ml .pi-notice-text {
+  font-size: var(--m-fs-ui-sm, calc(13px * var(--font-scale, 1)));
+  line-height: 1.65;
+}
+
+.pk-ml .pi-notice-actions {
+  grid-column: 1 / -1;
+  display: flex;
+}
+
+.pk-ml .pi-notice-actions .pi-btn {
+  flex: 1 1 auto;
+  min-height: 44px;
+  height: auto;
+  padding: 8px 12px;
+  line-height: 1.3;
+  white-space: normal;
+}
+
+.pk-ml .pi-btn {
+  min-height: 44px;
+  height: auto;
+  padding-top: 8px;
+  padding-bottom: 8px;
+  white-space: normal;
+}
+
+.pk-ml .stage-update {
+  padding: 12px;
+  border-radius: var(--radius-panel, 14px);
+  overflow-wrap: anywhere;
+}
+
+.pk-ml .stage-update-actions {
+  gap: 8px;
+}
+
+.pk-ml .stage-update-actions .pi-btn {
+  min-height: 44px;
+  height: auto;
+  padding: 8px 12px;
+  line-height: 1.3;
+  white-space: normal;
+}
+
+.pk-ml-loading {
+  margin: 18px 0 0;
+  padding: 14px;
+  border-radius: var(--radius-panel, 14px);
+  background: var(--paper);
+  font: 400 var(--m-fs-ui-sm, calc(13px * var(--font-scale, 1))) / 1.55 var(--pk-m-font-ui, var(--font-ui));
+  color: var(--ink-3);
+}
+
+.pk-ml-empty-card {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  min-width: 0;
+  padding: 20px 16px;
+  border-radius: 16px;
+  background: var(--paper);
+  box-shadow: var(--shadow-panel);
+}
+
+.pk-ml-empty-title {
+  margin: 8px 0 0;
+  font: 600 calc(24px * var(--font-scale, 1)) / 1.28 var(--pk-m-font-display, var(--font-display));
+  letter-spacing: .01em;
+  color: var(--ink);
+  overflow-wrap: anywhere;
+}
+
+.pk-ml-empty-lede {
+  margin: 10px 0 18px;
+  font: 400 var(--m-fs-ui-dense, calc(14px * var(--font-scale, 1))) / 1.65 var(--pk-m-font-ui, var(--font-ui));
+  color: var(--ink-2);
+  overflow-wrap: anywhere;
+}
+
+.pk-ml-empty-alt {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin-top: 10px;
+  min-width: 0;
+}
+
+.pk-ml .pk-ml-empty-alt .pk-m-btn {
+  flex: 1 1 auto;
+  min-height: 44px;
+  height: auto;
+  padding: 8px 10px;
+  font-size: var(--m-fs-ui-sm, calc(13px * var(--font-scale, 1)));
+  line-height: 1.3;
+  color: var(--ink-2);
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+.pk-ml-empty-notes {
+  width: 100%;
+  margin-top: 20px;
+  min-width: 0;
+}
+
+/* ---------- 7. 作品概览底部抽屉（复用 MobileSheet + 桌面 BookOverview） ---------- */
+.pk-ml-sheet-body {
+  padding: 4px 16px calc(16px + var(--inset-bottom, 0px));
+}
+
+.pk-ml-sheet-body .stage-ov {
+  padding: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+.pk-ml-sheet-body .stage-ov .stage-eyebrow {
+  font: 500 var(--m-fs-micro, calc(11px * var(--font-scale, 1))) / 1.4 var(--pk-m-font-ui, var(--font-ui));
+  letter-spacing: .12em;
+}
+
+.pk-ml-sheet-body .stage-ov-title {
+  margin-top: 6px;
+  font-size: calc(22px * var(--font-scale, 1));
+}
+
+.pk-ml-sheet-body .stage-ov-meta,
+.pk-ml-sheet-body .stage-ov-status {
+  font-size: var(--m-fs-caption, calc(12px * var(--font-scale, 1)));
+}
+
+.pk-ml-sheet-body .stage-ov-bars {
+  margin-top: 16px;
+  gap: 8px;
+}
+
+.pk-ml-sheet-body .stage-ov-bar-label {
+  font-size: var(--m-fs-caption, calc(12px * var(--font-scale, 1)));
+}
+
+.pk-ml-sheet-body .stage-ov .pi-stats {
+  margin-top: 16px;
+}
+
+.pk-ml-sheet-body .stage-ov .pi-stat {
+  padding: 10px 8px;
+}
+
+.pk-ml-sheet-body .stage-ov .pi-stat-value {
+  font-size: calc(24px * var(--font-scale, 1));
+}
+
+.pk-ml-sheet-body .stage-ov-excerpt {
+  margin-top: 16px;
+}
+
+.pk-ml-sheet-body .stage-ov-excerpt > blockquote {
+  padding: 10px 12px;
+  font: 400 calc(15px * var(--font-scale, 1)) / 1.85 var(--pk-m-font-prose, var(--font-prose));
+  overflow-wrap: anywhere;
+}
+
+.pk-ml-sheet-body .stage-ov-primary {
+  width: 100%;
+  height: auto;
+  min-height: 48px;
+  margin-top: 18px;
+  padding: 10px 16px;
+  gap: 8px;
+  line-height: 1.3;
+  white-space: normal;
+}
+
+.pk-ml-sheet-body .stage-ov-back {
+  align-self: center;
+  min-height: 44px;
+  height: auto;
+  margin-top: 8px;
+  padding: 8px 12px;
+  white-space: normal;
+}
+
+/* ---------- 8. StageShell 集成：书房根页隐藏重复的移动顶栏（书童/书房由页内品牌行承担） ----------
+   由 StageShell 输出 data-library-home='true'（JS 判定，兼容 WebView 104，不依赖 :has()）；
+   进入设置页 / 工作区 / 移动根运行页时属性移除，顶栏恢复显示。 */
+.paper-ink.stage-shell[data-mobile='true'][data-library-home='true'] > .pk-m-topbar {
+  display: none;
+}
+
+/* ---------- 9. 移动端弹层：菜单 / 确认框 / 每日写作弹层（搜索面板见 mobile.css D3-4h） ---------- */
+
+.paper-ink.stage-shell[data-mobile='true'] .pi-dialog {
+  width: min(480px, calc(100vw - 24px));
+  max-width: calc(100vw - 24px);
+  max-height: calc(100dvh - 32px);
+}
+
+.paper-ink.stage-shell[data-mobile='true'] .pi-dialog-head {
+  gap: 10px;
+  padding: 18px 18px 8px;
+}
+
+.paper-ink.stage-shell[data-mobile='true'] .pi-dialog-title {
+  font-size: var(--m-fs-title, calc(18px * var(--font-scale, 1)));
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+
+.paper-ink.stage-shell[data-mobile='true'] .pi-dialog-body {
+  gap: 12px;
+  padding: 4px 18px 18px;
+  font-size: var(--m-fs-ui-dense, calc(14px * var(--font-scale, 1)));
+  line-height: 1.65;
+  overflow-wrap: anywhere;
+}
+
+.paper-ink.stage-shell[data-mobile='true'] .pi-dialog--marked .pi-dialog-body {
+  padding-left: 48px;
+}
+
+.paper-ink.stage-shell[data-mobile='true'] .pi-dialog-foot {
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 12px 18px calc(12px + var(--inset-bottom, 0px));
+}
+
+.paper-ink.stage-shell[data-mobile='true'] .pi-dialog-foot > .pi-btn {
+  flex: 1 1 auto;
+  height: auto;
+  min-height: 44px;
+  padding: 8px 14px;
+  line-height: 1.3;
+  white-space: normal;
+}
+
+.paper-ink.stage-shell[data-mobile='true'] .pi-dialog .pi-input {
+  height: auto;
+  min-height: 48px;
+  font-size: 16px;
+}
+
+.paper-ink.stage-shell[data-mobile='true'] .pi-menu {
+  min-width: 200px;
+  max-width: calc(100vw - 16px);
+}
+
+.paper-ink.stage-shell[data-mobile='true'] .pi-menu-item {
+  height: auto;
+  min-height: 44px;
+  padding: 8px 12px;
+  line-height: 1.4;
+  white-space: normal;
+}
+
+/* 每日写作弹层（DailyGoal 复用）：只影响含每日目标表单的上浮层，避免动到其它桌面浮层 */
+.paper-ink.stage-shell[data-mobile='true'] .pi-popover:has(.stage-goal-setting) {
+  z-index: var(--m-z-dialog-scrim, 10040);
+  width: min(340px, calc(100vw - 16px));
+  padding: 16px;
+}
+
+.paper-ink.stage-shell[data-mobile='true'] .pi-popover .stage-goal-setting .pi-input {
+  height: auto;
+  min-height: 44px;
+  width: 112px;
+  font-size: 16px;
+}
+
+.paper-ink.stage-shell[data-mobile='true'] .pi-popover .stage-goal-legend {
+  font-size: var(--m-fs-micro, calc(11px * var(--font-scale, 1)));
+}
+
+/* ---------- 10. 减少动态效果：不位移、不缩放，保留颜色/焦点反馈 ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .pk-ml .stage-book-cover:hover,
+  .pk-ml .stage-book-cover:active,
+  .pk-ml .pk-ml-add:active,
+  .pk-ml .pk-ml-quick-card:active,
+  .pk-ml .pk-ml-continue-primary:active,
+  .pk-ml .pk-ml-continue-secondary:active {
+    transform: none;
+  }
+
+  .pk-ml-progress-fill,
+  .pk-ml .stage-book-progress > span {
+    transition: none;
+  }
+}

@@ -1,0 +1,165 @@
+apply plugin: 'com.android.application'
+
+def androidxAppCompatVersion = rootProject.ext.androidxAppCompatVersion
+def androidxCoordinatorLayoutVersion = rootProject.ext.androidxCoordinatorLayoutVersion
+def coreSplashScreenVersion = rootProject.ext.coreSplashScreenVersion
+def junitVersion = rootProject.ext.junitVersion
+def androidxJunitVersion = rootProject.ext.androidxJunitVersion
+def androidxEspressoCoreVersion = rootProject.ext.androidxEspressoCoreVersion
+
+// 可复现的 arm64-only 构建开关（默认关闭，保持 debug 全 ABI 供 x86_64 模拟器使用）：
+//   gradlew.bat assembleDebug -PpagekinAbi=arm64-v8a
+// 也可传逗号分隔多 ABI；不传则沿用 Capacitor 默认（arm64-v8a, armeabi-v7a, x86_64）。
+def pagekinAbi = (findProperty('pagekinAbi') ?: '').toString().trim()
+// 可选包体压缩实验开关（默认关闭）：useLegacyPackaging=true 让 .so 以 deflate 存入 APK、安装时解压到应用 lib 目录。
+//   gradlew.bat assembleDebug -PpagekinAbi=arm64-v8a -PpagekinLegacyNativePackaging=true
+def pagekinLegacyNativePackaging = ['1', 'true', 'yes'].contains((findProperty('pagekinLegacyNativePackaging') ?: '').toString().trim().toLowerCase())
+// 仅用于 P1-9 的 release R8 自动化验证：release 包默认关闭 WebView 远程调试（CapConfig 按 debuggable 判定），
+// CDP 测试需要开启。传 -PpagekinTestWebViewDebug=true 时给 release 叠加一份仅开启 android.webContentsDebuggingEnabled
+// 的 capacitor.config.json 资产；默认/正式构建不启用，不影响 debuggable=false、BuildConfig.DEBUG=false 与 R8/资源压缩。
+def pagekinTestWebViewDebug = ['1', 'true', 'yes'].contains((findProperty('pagekinTestWebViewDebug') ?: '').toString().trim().toLowerCase())
+// 更新渠道（P1-7）：默认 github（应用内检查 GitHub Release → 下载 → SHA-256 → 系统安装器，声明 REQUEST_INSTALL_PACKAGES）；
+//   gradlew.bat assembleDebug -PpagekinChannel=play
+// → BuildConfig.UPDATE_CHANNEL="play"（downloadAndInstallUpdate 直接返回 storeManaged），
+//   并通过 manifestPlaceholder pagekinInstallPermissionNode=remove 在合并阶段移除 REQUEST_INSTALL_PACKAGES（Play 政策要求）。
+def pagekinChannel = (findProperty('pagekinChannel') ?: 'github').toString().trim().toLowerCase()
+if (!(pagekinChannel in ['github', 'play'])) {
+    throw new GradleException("Unsupported pagekinChannel: '${pagekinChannel}' (expected 'github' or 'play')")
+}
+
+// Release 签名钩子（P1-9）：真实密钥/密码不进仓库。
+// 优先读 Gradle 属性（命令行 -P 或 ~/.gradle/gradle.properties 或 CI 注入），再读同名环境变量：
+//   PAGEKIN_KEYSTORE_FILE     keystore 路径（建议绝对路径；相对路径相对于 android/app 模块目录）
+//   PAGEKIN_KEYSTORE_PASSWORD keystore 密码
+//   PAGEKIN_KEY_ALIAS         key 别名
+//   PAGEKIN_KEY_PASSWORD      key 密码
+// 四个变量全部提供 → 使用正式 release 签名（缺文件或只给了部分变量会直接构建失败，避免误发 debug 签名包）；
+// 四个变量都未提供 → release 回退 debug 签名（仅便于本地实测/模拟器 R8 验证，不可用于正式分发）。
+def pagekinSigningValue = { String name ->
+    def v = findProperty(name)
+    if (v == null || v.toString().trim().isEmpty()) {
+        v = System.getenv(name)
+    }
+    return v == null ? '' : v.toString().trim()
+}
+def pagekinKeystoreFile = pagekinSigningValue('PAGEKIN_KEYSTORE_FILE')
+def pagekinKeystorePassword = pagekinSigningValue('PAGEKIN_KEYSTORE_PASSWORD')
+def pagekinKeyAlias = pagekinSigningValue('PAGEKIN_KEY_ALIAS')
+def pagekinKeyPassword = pagekinSigningValue('PAGEKIN_KEY_PASSWORD')
+def pagekinSigningProvided = [pagekinKeystoreFile, pagekinKeystorePassword, pagekinKeyAlias, pagekinKeyPassword].any { it }
+def pagekinHasReleaseSigning = pagekinKeystoreFile && pagekinKeystorePassword && pagekinKeyAlias && pagekinKeyPassword
+if (pagekinSigningProvided && !pagekinHasReleaseSigning) {
+    throw new GradleException('Pagekin release signing incomplete: provide ALL of PAGEKIN_KEYSTORE_FILE / PAGEKIN_KEYSTORE_PASSWORD / PAGEKIN_KEY_ALIAS / PAGEKIN_KEY_PASSWORD (Gradle property or env), or none to fall back to debug signing.')
+}
+if (pagekinHasReleaseSigning && !file(pagekinKeystoreFile).exists()) {
+    throw new GradleException("PAGEKIN_KEYSTORE_FILE not found: ${pagekinKeystoreFile}")
+}
+
+android {
+    namespace = "com.pagekin.shutong"
+    compileSdk = rootProject.ext.compileSdkVersion
+    buildFeatures {
+        // PagekinPlatformPlugin.captureScreen 用 BuildConfig.DEBUG 做 release 禁用保护（AGP 8+ 默认不生成 BuildConfig）
+        buildConfig true
+    }
+    signingConfigs {
+        if (pagekinHasReleaseSigning) {
+            release {
+                storeFile file(pagekinKeystoreFile)
+                storePassword pagekinKeystorePassword
+                keyAlias pagekinKeyAlias
+                keyPassword pagekinKeyPassword
+            }
+        }
+    }
+    if (pagekinLegacyNativePackaging) {
+        packaging {
+            jniLibs {
+                useLegacyPackaging = true
+            }
+        }
+    }
+    if (pagekinTestWebViewDebug) {
+        sourceSets {
+            release {
+                // 叠加资产（仅 -PpagekinTestWebViewDebug=true 的测试构建）：开启 WebView CDP，便于自动化验证 R8 运行结果
+                assets.srcDirs += 'src/releaseR8Test/assets'
+            }
+        }
+    }
+    defaultConfig {
+        applicationId "com.pagekin.shutong"
+        minSdkVersion rootProject.ext.minSdkVersion
+        versionCode 1050601
+        versionName "1.5.6-android.1"
+        testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
+        buildConfigField "String", "UPDATE_CHANNEL", "\"${pagekinChannel}\""
+        if (pagekinAbi) {
+            ndk {
+                abiFilters(*pagekinAbi.split(',').collect { it.trim() }.findAll { it })
+            }
+        }
+        aaptOptions {
+             // Files and dirs to omit from the packaged assets dir, modified to accommodate modern web apps.
+             // Default: https://android.googlesource.com/platform/frameworks/base/+/282e181b58cf72b6ca770dc7ca5f91f135444502/tools/aapt/AaptAssets.cpp#61
+            ignoreAssetsPattern = '!.svn:!.git:!.ds_store:!*.scc:.*:!CVS:!thumbs.db:!picasa.ini:!*~'
+        }
+    }
+    buildTypes {
+        release {
+            minifyEnabled true
+            shrinkResources true
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+            // 未提供 PAGEKIN_KEYSTORE_* 时回退 debug 签名，便于本地/模拟器实测 R8；
+            // 正式分发必须通过 CI secrets/环境变量注入正式 keystore。
+            signingConfig pagekinHasReleaseSigning ? signingConfigs.release : signingConfigs.debug
+        }
+    }
+}
+
+// Play 渠道：给全部变体追加 src/play manifest overlay（tools:node="remove" 移除 REQUEST_INSTALL_PACKAGES）。
+// 默认 github 渠道不追加，main manifest 的声明保持原样；不新增 productFlavor，assembleDebug 任务名/输出路径不变。
+androidComponents {
+    onVariants(selector().all()) { variant ->
+        if (pagekinChannel == 'play') {
+            variant.sources.manifests?.addStaticManifestFile('src/play/AndroidManifest.xml')
+        }
+    }
+}
+
+gradle.taskGraph.whenReady { graph ->
+    if (graph.allTasks.any { it.project == project && (it.name.toLowerCase().contains('assemble') || it.name.toLowerCase().contains('bundle')) }) {
+        logger.lifecycle("[pagekin] update channel = " + pagekinChannel + (pagekinChannel == 'play'
+            ? " (store-managed; REQUEST_INSTALL_PACKAGES removed from merged manifest)"
+            : " (in-app GitHub updater; REQUEST_INSTALL_PACKAGES declared)"))
+    }
+    if (graph.allTasks.any { it.project == project && it.name.toLowerCase().contains('release') }) {
+        logger.lifecycle("[pagekin] release signing = " + (pagekinHasReleaseSigning
+            ? "PAGEKIN_KEYSTORE (alias=${pagekinKeyAlias}, file=${file(pagekinKeystoreFile).name})"
+            : "FALLBACK debug signing (no PAGEKIN_KEYSTORE_* provided)"))
+        logger.lifecycle("[pagekin] test WebView debugging overlay = " + (pagekinTestWebViewDebug ? "ENABLED (CDP test build)" : "off"))
+    }
+}
+
+dependencies {
+    implementation fileTree(include: ['*.jar'], dir: 'libs')
+    implementation "androidx.appcompat:appcompat:$androidxAppCompatVersion"
+    implementation "androidx.core:core:$androidxCoreVersion"
+    implementation "androidx.coordinatorlayout:coordinatorlayout:$androidxCoordinatorLayoutVersion"
+    implementation "androidx.core:core-splashscreen:$coreSplashScreenVersion"
+    implementation project(':capacitor-android')
+    testImplementation "junit:junit:$junitVersion"
+    androidTestImplementation "androidx.test.ext:junit:$androidxJunitVersion"
+    androidTestImplementation "androidx.test.espresso:espresso-core:$androidxEspressoCoreVersion"
+}
+
+apply from: 'capacitor.build.gradle'
+
+try {
+    def servicesJSON = file('google-services.json')
+    if (servicesJSON.text) {
+        apply plugin: 'com.google.gms.google-services'
+    }
+} catch(Exception e) {
+    logger.info("google-services.json not found, google-services plugin not applied. Push Notifications won't work")
+}

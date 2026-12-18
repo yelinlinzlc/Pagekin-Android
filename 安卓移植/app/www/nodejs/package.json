@@ -1,0 +1,7 @@
+{
+  "name": "pagekin-shutong-node-router",
+  "version": "0.1.0",
+  "private": true,
+  "description": "书童 Pagekin 开发壳 Node 侧 IPC router（无 npm 依赖，仅用 require('bridge') 与 Node 内置模块）",
+  "main": "index.js"
+}

@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 仅 debug 开发壳生效的 overlay：允许本机回环地址明文 HTTP，用于本地 mock 更新服务（adb reverse 127.0.0.1:8790）
+     自动化验收；其余所有域名仍强制 HTTPS（base-config cleartextTrafficPermitted=false）。
+     release 构建不包含本文件，使用 src/main/res/xml/network_security_config.xml（无任何明文例外）。 -->
+<network-security-config>
+    <base-config cleartextTrafficPermitted="false" />
+    <domain-config cleartextTrafficPermitted="true">
+        <domain includeSubdomains="false">127.0.0.1</domain>
+        <domain includeSubdomains="false">localhost</domain>
+        <domain includeSubdomains="false">::1</domain>
+    </domain-config>
+</network-security-config>

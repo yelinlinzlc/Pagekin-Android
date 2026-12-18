@@ -1,0 +1,943 @@
+/* ============================================================
+   书童 Pagekin · 移动编辑器触摸化样式（D3-5）
+   - 组件：MobileSelectionBar / KeyboardAccessoryBar / MobileFindReplacePanel /
+           MobileDiffCard / MobileFindingCard / MobileCodeMirrorEditor
+   - 全部规则限定在 .pk-me-* 作用域；颜色只引用 tokens.css 变量（深色自动适配），不写颜色字面量
+   - 位置默认贴底/贴键盘上方（bottom: --pk-me-ime-inset → --ime-inset → 0）；
+     在 CodeMirrorEditor 的 .pk-me-dock 内改为文档流纵向堆叠
+   ============================================================ */
+
+/* ---------- 通用按钮/芯片 ---------- */
+
+.pk-me-iconbtn {
+  flex: none;
+  width: 48px;
+  height: 48px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-pill, 999px);
+  background: transparent;
+  color: var(--ink-2);
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition: background-color var(--dur-fast, 140ms) var(--ease), color var(--dur-fast, 140ms) var(--ease), transform var(--dur-fast, 140ms) var(--ease);
+}
+
+.pk-me-iconbtn:active {
+  background: var(--wash);
+  color: var(--ink);
+  transform: scale(.96);
+}
+
+.pk-me-iconbtn:focus-visible,
+.pk-me-sel-btn:focus-visible,
+.pk-me-acc-btn:focus-visible,
+.pk-me-find-action:focus-visible,
+.pk-me-diff-btn:focus-visible,
+.pk-me-diff-toggle button:focus-visible,
+.pk-me-finding-toggle:focus-visible,
+.pk-me-finding-action:focus-visible {
+  outline: none;
+  box-shadow: var(--focus-ring);
+}
+
+.pk-me-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  min-height: 24px;
+  padding: 0 8px;
+  border-radius: var(--radius-pill, 999px);
+  background: var(--wash);
+  color: var(--ink-2);
+  font: 500 var(--m-fs-caption, calc(12px * var(--font-scale, 1))) / 1.2 var(--pk-m-font-ui, var(--font-ui));
+  white-space: nowrap;
+}
+
+.pk-me-chip--accent { background: var(--accent-soft); color: var(--accent); }
+.pk-me-chip--ok { background: var(--ok-soft); color: var(--ok); }
+.pk-me-chip--warn { background: var(--warn-soft); color: var(--warn); }
+.pk-me-chip--danger { background: var(--danger-soft); color: var(--danger); }
+.pk-me-chip--neutral { background: var(--wash); color: var(--ink-2); }
+
+/* ---------- 底部停靠容器（CodeMirrorEditor 移动模式） ---------- */
+
+.pk-me-dock {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: var(--pk-me-ime-inset, var(--ime-inset, 0px));
+  z-index: var(--m-z-selectionbar, 10025);
+  display: flex;
+  flex-direction: column;
+  pointer-events: none;
+}
+
+.pk-me-dock > * {
+  position: relative;
+  left: auto;
+  right: auto;
+  bottom: auto;
+  z-index: auto;
+  pointer-events: auto;
+}
+
+/* ---------- MobileSelectionBar：选区快捷条（贴底/贴键盘上方，48dp，横向滚动） ---------- */
+
+.pk-me-selbar {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: var(--pk-me-ime-inset, var(--ime-inset, 0px));
+  z-index: var(--m-z-selectionbar, 10025);
+  display: flex;
+  align-items: center;
+  box-sizing: border-box;
+  padding: 4px max(8px, var(--inset-right, env(safe-area-inset-right, 0px))) 4px max(8px, var(--inset-left, env(safe-area-inset-left, 0px)));
+  background: var(--layer, var(--paper));
+  color: var(--ink);
+  border-top: 1px solid var(--rule);
+  box-shadow: var(--shadow-pop);
+  overflow-x: auto;
+  overflow-y: hidden;
+  overscroll-behavior-x: contain;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.pk-me-selbar::-webkit-scrollbar {
+  display: none;
+}
+
+.pk-me-selbar-track {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  min-width: 100%;
+  width: max-content;
+}
+
+.pk-me-sel-btn {
+  flex: 0 0 auto;
+  min-width: 56px;
+  min-height: 48px;
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  padding: 4px 8px;
+  border: 0;
+  border-radius: var(--radius-control, 9px);
+  background: transparent;
+  color: var(--ink-2);
+  font: 500 var(--m-fs-micro, calc(11px * var(--font-scale, 1))) / 1.2 var(--pk-m-font-ui, var(--font-ui));
+  white-space: nowrap;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition: background-color var(--dur-fast, 140ms) var(--ease), color var(--dur-fast, 140ms) var(--ease), transform var(--dur-fast, 140ms) var(--ease);
+}
+
+.pk-me-sel-btn > svg {
+  flex: none;
+  width: 20px;
+  height: 20px;
+  stroke-width: 1.75;
+}
+
+.pk-me-sel-btn:active {
+  background: var(--wash);
+  color: var(--ink);
+  transform: scale(.97);
+}
+
+.pk-me-sel-btn--accent {
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.pk-me-sel-btn--accent:active {
+  background: var(--accent-soft);
+}
+
+.pk-me-sel-btn:disabled {
+  background: var(--wash);
+  color: var(--ink-3);
+  cursor: default;
+  transform: none;
+}
+
+.pk-me-sel-close {
+  flex: none;
+  margin-left: auto;
+  width: 48px;
+  height: 48px;
+  border-radius: var(--radius-control, 9px);
+}
+
+.pk-me-selbar > .pk-me-sel-close {
+  position: sticky;
+  right: 0;
+}
+
+/* ---------- KeyboardAccessoryBar：键盘上方常驻快捷条（48dp + 顶部 1dp rule） ---------- */
+
+.pk-me-acc {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: var(--pk-me-ime-inset, var(--ime-inset, 0px));
+  z-index: calc(var(--m-z-selectionbar, 10025) - 1);
+  display: flex;
+  align-items: stretch;
+  box-sizing: border-box;
+  min-height: 48px;
+  padding: 0 max(4px, var(--inset-right, env(safe-area-inset-right, 0px))) 0 max(4px, var(--inset-left, env(safe-area-inset-left, 0px)));
+  background: var(--surface);
+  color: var(--ink-2);
+  border-top: 1px solid var(--rule);
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.pk-me-acc-scroll {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: flex;
+  align-items: stretch;
+  gap: 2px;
+  overflow-x: auto;
+  overflow-y: hidden;
+  overscroll-behavior-x: contain;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+}
+
+.pk-me-acc-scroll::-webkit-scrollbar {
+  display: none;
+}
+
+.pk-me-acc-btn {
+  flex: 0 0 auto;
+  min-width: 48px;
+  min-height: 48px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  padding: 0 10px;
+  border: 0;
+  border-radius: var(--radius-control, 9px);
+  background: transparent;
+  color: var(--ink-2);
+  font: 500 var(--m-fs-caption, calc(12px * var(--font-scale, 1))) / 1.2 var(--pk-m-font-ui, var(--font-ui));
+  white-space: nowrap;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition: background-color var(--dur-fast, 140ms) var(--ease), color var(--dur-fast, 140ms) var(--ease);
+}
+
+.pk-me-acc-btn > svg {
+  flex: none;
+  width: 18px;
+  height: 18px;
+  stroke-width: 1.75;
+}
+
+.pk-me-acc-btn:active {
+  background: var(--wash);
+  color: var(--ink);
+}
+
+.pk-me-acc-btn:disabled {
+  background: var(--wash);
+  color: var(--ink-3);
+  cursor: default;
+}
+
+.pk-me-acc-btn--accent {
+  color: var(--accent);
+}
+
+.pk-me-acc-dismiss {
+  flex: none;
+  width: 48px;
+  min-width: 48px;
+  height: 48px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-left: 4px;
+  padding: 0;
+  border: 0;
+  border-left: 1px solid var(--rule);
+  border-radius: 0;
+  background: transparent;
+  color: var(--ink-2);
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition: background-color var(--dur-fast, 140ms) var(--ease), color var(--dur-fast, 140ms) var(--ease);
+}
+
+.pk-me-acc-dismiss > svg {
+  width: 20px;
+  height: 20px;
+  stroke-width: 1.75;
+}
+
+.pk-me-acc-dismiss:active {
+  background: var(--wash);
+  color: var(--ink);
+}
+
+.pk-me-acc-dismiss:focus-visible {
+  outline: none;
+  box-shadow: var(--focus-ring);
+}
+
+/* ---------- MobileFindReplacePanel：底部查找替换面板 ---------- */
+
+.pk-me-find {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: var(--pk-me-ime-inset, var(--ime-inset, 0px));
+  z-index: var(--m-z-selectionbar, 10025);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  box-sizing: border-box;
+  padding: 8px max(12px, var(--inset-right, env(safe-area-inset-right, 0px))) calc(8px + env(safe-area-inset-bottom, 0px)) max(12px, var(--inset-left, env(safe-area-inset-left, 0px)));
+  background: var(--layer, var(--paper));
+  color: var(--ink);
+  border-top: 1px solid var(--rule);
+  border-radius: var(--radius-panel, 14px) var(--radius-panel, 14px) 0 0;
+  box-shadow: var(--shadow-pop);
+}
+
+.pk-me-find-row {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  min-width: 0;
+}
+
+.pk-me-find-input {
+  flex: 1 1 auto;
+  min-width: 0;
+  min-height: 44px;
+  box-sizing: border-box;
+  padding: 0 12px;
+  border: 1px solid var(--rule-strong);
+  border-radius: var(--radius-control, 9px);
+  background: var(--paper);
+  color: var(--ink);
+  font: 400 var(--m-fs-ui-dense, calc(14px * var(--font-scale, 1))) / 1.4 var(--pk-m-font-ui, var(--font-ui));
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+.pk-me-find-input::placeholder {
+  color: var(--ink-3);
+}
+
+.pk-me-find-input:focus {
+  outline: none;
+  border-color: var(--accent-line);
+  box-shadow: inset 0 0 0 1px var(--accent-line);
+}
+
+.pk-me-find-input:disabled {
+  background: var(--wash);
+  color: var(--ink-3);
+}
+
+.pk-me-find-iconbtn {
+  color: var(--ink-2);
+  border-radius: var(--radius-control, 9px);
+}
+
+.pk-me-find-iconbtn:disabled {
+  background: var(--wash);
+  color: var(--ink-3);
+  cursor: default;
+  transform: none;
+}
+
+.pk-me-find-meta {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 20px;
+  padding: 0 2px;
+  font: 400 var(--m-fs-caption, calc(12px * var(--font-scale, 1))) / 1.4 var(--pk-m-font-ui, var(--font-ui));
+  color: var(--ink-3);
+}
+
+.pk-me-find-status {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.pk-me-find[data-state='matches'] .pk-me-find-status {
+  color: var(--ink-2);
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+}
+
+.pk-me-find[data-state='none'] .pk-me-find-status,
+.pk-me-find[data-state='invalid'] .pk-me-find-status {
+  color: var(--ink-3);
+}
+
+.pk-me-find[data-state='invalid'] .pk-me-find-status {
+  color: var(--danger);
+}
+
+.pk-me-find-replaced {
+  flex: none;
+  margin-left: auto;
+  color: var(--ok);
+  font-weight: 500;
+}
+
+.pk-me-find-action {
+  flex: none;
+  min-height: 44px;
+  min-width: 48px;
+  padding: 0 12px;
+  border: 1px solid var(--edge);
+  border-radius: var(--radius-control, 9px);
+  background: var(--paper);
+  color: var(--ink);
+  font: 500 var(--m-fs-ui-sm, calc(13px * var(--font-scale, 1))) / 1.2 var(--pk-m-font-ui, var(--font-ui));
+  white-space: nowrap;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition: background-color var(--dur-fast, 140ms) var(--ease), color var(--dur-fast, 140ms) var(--ease), border-color var(--dur-fast, 140ms) var(--ease);
+}
+
+.pk-me-find-action:active {
+  background: var(--paper-press);
+}
+
+.pk-me-find-action:disabled {
+  background: var(--wash);
+  border-color: transparent;
+  color: var(--ink-3);
+  cursor: default;
+}
+
+.pk-me-find-hint {
+  margin: 0;
+  padding: 0 2px;
+  font: 400 var(--m-fs-caption, calc(12px * var(--font-scale, 1))) / 1.5 var(--pk-m-font-ui, var(--font-ui));
+  color: var(--ink-3);
+}
+
+/* CodeMirror 查找匹配高亮（全部淡 accent-soft，当前项 accent-track + 底部 accent 线） */
+.cm-editor .pk-me-find-hit {
+  background: var(--accent-soft);
+  border-radius: 2px;
+}
+
+.cm-editor .pk-me-find-hit--cur {
+  background: var(--accent-track);
+  box-shadow: inset 0 -2px 0 var(--accent);
+}
+
+/* ---------- MobileDiffCard：修稿/批注差异卡（08 §5.4 DiffCard） ---------- */
+
+.pk-me-diff {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 14px 15px;
+  background: var(--paper);
+  color: var(--ink);
+  border: 1px solid var(--rule);
+  border-radius: var(--radius-panel, 14px);
+  box-shadow: var(--shadow-panel);
+  transition: border-color var(--dur-fast, 140ms) var(--ease), box-shadow var(--dur-fast, 140ms) var(--ease);
+}
+
+.pk-me-diff + .pk-me-diff {
+  margin-top: 10px;
+}
+
+.pk-me-diff[data-status='accepted'] {
+  border-color: var(--ok);
+  box-shadow: inset 0 0 0 1px var(--ok), var(--shadow-panel);
+}
+
+.pk-me-diff[data-status='kept'] {
+  opacity: .82;
+}
+
+.pk-me-diff-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  min-width: 0;
+}
+
+.pk-me-diff-title {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font: 400 var(--m-fs-caption, calc(12px * var(--font-scale, 1))) / 1.4 var(--pk-m-font-ui, var(--font-ui));
+  color: var(--ink-3);
+  letter-spacing: .04em;
+}
+
+.pk-me-diff-quote {
+  margin: 0;
+  padding: 2px 0 2px 10px;
+  border-left: 2px solid var(--rule-strong);
+  color: var(--ink-2);
+  font: 400 var(--m-fs-ui-sm, calc(13px * var(--font-scale, 1))) / 1.7 var(--pk-m-font-prose, var(--font-prose));
+  overflow-wrap: anywhere;
+}
+
+.pk-me-diff-toggle {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 2px;
+  border-radius: var(--radius-control, 9px);
+  background: var(--sunken);
+}
+
+.pk-me-diff-toggle button {
+  position: relative;
+  height: 32px;
+  padding: 0 10px;
+  border: 0;
+  border-radius: 7px;
+  background: transparent;
+  color: var(--ink-3);
+  font: 500 var(--m-fs-caption, calc(12px * var(--font-scale, 1))) / 1.2 var(--pk-m-font-ui, var(--font-ui));
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* 视觉 32dp，命中区扩到 40+ */
+.pk-me-diff-toggle button::before {
+  content: "";
+  position: absolute;
+  inset: -6px 0;
+}
+
+.pk-me-diff-toggle button[aria-pressed='true'] {
+  background: var(--paper);
+  color: var(--ink);
+  font-weight: 600;
+  box-shadow: var(--shadow-seg);
+}
+
+.pk-me-diff-block {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.pk-me-diff-label {
+  font: 400 var(--m-fs-caption, calc(12px * var(--font-scale, 1))) / 1.4 var(--pk-m-font-ui, var(--font-ui));
+  color: var(--ink-3);
+}
+
+.pk-me-diff-text {
+  margin: 0;
+  padding: 10px;
+  border-radius: var(--radius, 6px);
+  background: var(--wash);
+  color: var(--ink-2);
+  font: 400 calc(16px * var(--font-scale, 1)) / 1.8 var(--pk-m-font-prose, var(--font-prose));
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+
+.pk-me-diff-text--plain {
+  background: transparent;
+  padding: 0;
+  color: var(--ink);
+}
+
+.pk-me-diff-del {
+  background: var(--danger-soft);
+  color: var(--danger);
+  text-decoration: line-through;
+  text-decoration-thickness: 1.5px;
+  border-radius: 2px;
+  padding: 0 1px;
+}
+
+.pk-me-diff-add {
+  background: var(--ok-soft);
+  color: var(--ok);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 2px;
+  border-radius: 2px;
+  padding: 0 1px;
+}
+
+.pk-me-diff-legend {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  font: 400 var(--m-fs-caption, calc(12px * var(--font-scale, 1))) / 1.4 var(--pk-m-font-ui, var(--font-ui));
+  color: var(--ink-3);
+}
+
+.pk-me-diff-legend-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.pk-me-diff-dot {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 2px;
+}
+
+.pk-me-diff-dot--del { background: var(--danger); }
+.pk-me-diff-dot--add { background: var(--ok); }
+
+.pk-me-diff-note {
+  margin: 0;
+  font: 400 var(--m-fs-caption, calc(12px * var(--font-scale, 1))) / 1.5 var(--pk-m-font-ui, var(--font-ui));
+  color: var(--ink-3);
+}
+
+.pk-me-diff-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.pk-me-diff-btn {
+  flex: 1 1 120px;
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 0 12px;
+  border: 1px solid var(--edge);
+  border-radius: var(--radius-control, 9px);
+  background: var(--paper);
+  color: var(--ink);
+  font: 500 var(--m-fs-ui-sm, calc(13px * var(--font-scale, 1))) / 1.2 var(--pk-m-font-ui, var(--font-ui));
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition: background-color var(--dur-fast, 140ms) var(--ease), border-color var(--dur-fast, 140ms) var(--ease), color var(--dur-fast, 140ms) var(--ease);
+}
+
+.pk-me-diff-btn:active {
+  background: var(--paper-press);
+}
+
+.pk-me-diff-btn[aria-pressed='true'] {
+  background: var(--accent-soft);
+  border-color: var(--accent-line);
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.pk-me-diff-btn--text {
+  flex: 0 0 auto;
+  border-color: transparent;
+  background: transparent;
+  color: var(--accent);
+}
+
+.pk-me-diff-btn--text:active {
+  background: var(--accent-soft);
+}
+
+.pk-me-diff-btn:disabled {
+  background: var(--wash);
+  border-color: transparent;
+  color: var(--ink-3);
+  cursor: default;
+}
+
+.pk-me-diff-busy,
+.pk-me-diff-error {
+  margin: 0;
+  padding: 8px 10px;
+  border-radius: var(--radius, 6px);
+  background: var(--wash);
+  color: var(--ink-2);
+  font: 400 var(--m-fs-caption, calc(12px * var(--font-scale, 1))) / 1.5 var(--pk-m-font-ui, var(--font-ui));
+}
+
+.pk-me-diff-error,
+.pk-me-diff [role='alert'] {
+  background: var(--danger-soft);
+  color: var(--danger);
+}
+
+/* ---------- MobileFindingCard：审稿意见卡（08 §5.4 FindingCard） ---------- */
+
+.pk-me-finding {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 14px;
+  background: var(--paper);
+  color: var(--ink);
+  border: 1px solid var(--rule);
+  border-radius: var(--radius-lg, 10px);
+  box-shadow: var(--shadow-panel);
+  transition: border-color var(--dur-fast, 140ms) var(--ease);
+}
+
+.pk-me-finding + .pk-me-finding {
+  margin-top: 10px;
+}
+
+.pk-me-finding[data-selected] {
+  border-color: var(--accent-line);
+  box-shadow: inset 0 0 0 1px var(--accent-line), var(--shadow-panel);
+}
+
+.pk-me-finding[data-ignored] {
+  background: var(--surface);
+}
+
+.pk-me-finding[data-ignored] .pk-me-finding-text,
+.pk-me-finding[data-ignored] .pk-me-finding-quote,
+.pk-me-finding[data-ignored] .pk-me-finding-index {
+  color: var(--ink-3);
+}
+
+.pk-me-finding-main {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.pk-me-finding-head {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  min-width: 0;
+}
+
+.pk-me-finding-index {
+  font: 400 20px/1 var(--pk-m-font-num, var(--font-num));
+  font-style: italic;
+  color: var(--ink-3);
+  letter-spacing: .02em;
+}
+
+.pk-me-finding-toggle {
+  flex: none;
+  width: 48px;
+  height: 48px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin: -6px -8px -6px 0;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-control, 9px);
+  background: transparent;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.pk-me-finding-check {
+  width: 24px;
+  height: 24px;
+  display: inline-grid;
+  place-items: center;
+  border: 1.5px solid var(--ink-4);
+  border-radius: 7px;
+  background: transparent;
+  color: transparent;
+  transition: background-color var(--dur-fast, 140ms) var(--ease), border-color var(--dur-fast, 140ms) var(--ease), color var(--dur-fast, 140ms) var(--ease);
+}
+
+.pk-me-finding-toggle[aria-checked='true'] .pk-me-finding-check {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--accent-ink);
+}
+
+.pk-me-finding-text {
+  margin: 0;
+  font: 400 var(--m-fs-ui, calc(15px * var(--font-scale, 1))) / 1.65 var(--pk-m-font-ui, var(--font-ui));
+  color: var(--ink);
+}
+
+.pk-me-finding-quote {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin: 2px 0 0;
+  padding: 10px;
+  border-left: 2px solid var(--rule-strong);
+  border-radius: var(--radius, 6px);
+  background: var(--wash);
+  color: var(--ink-2);
+  font: 400 var(--m-fs-ui-dense, calc(14px * var(--font-scale, 1))) / 1.75 var(--pk-m-font-prose, var(--font-prose));
+  overflow-wrap: anywhere;
+}
+
+.pk-me-finding-quote-label {
+  font: 500 var(--m-fs-micro, calc(11px * var(--font-scale, 1))) / 1.3 var(--pk-m-font-ui, var(--font-ui));
+  color: var(--ink-3);
+  letter-spacing: .04em;
+}
+
+.pk-me-finding-unlocatable {
+  color: var(--warn);
+  font: 400 var(--m-fs-caption, calc(12px * var(--font-scale, 1))) / 1.5 var(--pk-m-font-ui, var(--font-ui));
+}
+
+.pk-me-finding-advice {
+  display: flex;
+  align-items: flex-start;
+  gap: 5px;
+  margin: 0;
+  font: 400 var(--m-fs-caption, calc(12px * var(--font-scale, 1))) / 1.55 var(--pk-m-font-ui, var(--font-ui));
+  color: var(--ink-3);
+}
+
+.pk-me-finding-advice > svg {
+  flex: none;
+  margin-top: 2px;
+  color: var(--ok);
+}
+
+.pk-me-finding-foot {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin-top: 2px;
+}
+
+.pk-me-finding-action {
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 0 10px;
+  border: 0;
+  border-radius: var(--radius-control, 9px);
+  background: transparent;
+  color: var(--accent);
+  font: 500 var(--m-fs-ui-sm, calc(13px * var(--font-scale, 1))) / 1.2 var(--pk-m-font-ui, var(--font-ui));
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.pk-me-finding-action:active {
+  background: var(--accent-soft);
+}
+
+.pk-me-finding-action:disabled {
+  background: transparent;
+  color: var(--ink-3);
+  cursor: default;
+}
+
+.pk-me-finding-action--muted {
+  color: var(--ink-2);
+  margin-left: auto;
+}
+
+.pk-me-finding-action--muted:active {
+  background: var(--wash);
+}
+
+/* ---------- 移动编辑器自身：字号/触控基础 ---------- */
+
+.pk-me-root {
+  position: relative;
+  height: 100%;
+  min-height: 0;
+}
+
+.pk-me-root .cm-content {
+  font-size: calc(17px * var(--font-scale, 1));
+}
+
+/* ---------- 停靠容器内纵向堆叠（覆盖各组件默认 fixed 定位） ---------- */
+
+.pk-me-dock > .pk-me-selbar,
+.pk-me-dock > .pk-me-acc,
+.pk-me-dock > .pk-me-find {
+  position: relative;
+  left: auto;
+  right: auto;
+  bottom: auto;
+  z-index: auto;
+  flex: none;
+}
+
+/* ---------- 减少动态效果（prefers-reduced-motion） ---------- */
+
+@media (prefers-reduced-motion: reduce) {
+  .pk-me-selbar *,
+  .pk-me-acc *,
+  .pk-me-find *,
+  .pk-me-diff *,
+  .pk-me-finding * {
+    animation-duration: 1ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 1ms !important;
+  }
+
+  .pk-me-sel-btn,
+  .pk-me-iconbtn,
+  .pk-me-acc-btn,
+  .pk-me-acc-dismiss,
+  .pk-me-find-action,
+  .pk-me-diff-btn,
+  .pk-me-diff-toggle button,
+  .pk-me-finding-toggle,
+  .pk-me-finding-action {
+    transition: none !important;
+  }
+
+  .pk-me-sel-btn:active,
+  .pk-me-iconbtn:active {
+    transform: none;
+  }
+}
+
+/* 横屏/矮屏：查找面板收紧纵向间距 */
+@media (max-height: 480px) {
+  .pk-me-find {
+    gap: 4px;
+    padding-top: 6px;
+    padding-bottom: 6px;
+  }
+
+  .pk-me-find-input {
+    min-height: 40px;
+  }
+}

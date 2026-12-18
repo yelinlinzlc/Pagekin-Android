@@ -1,0 +1,173 @@
+{
+  "task": "P0 遗留条件①：arm64 真机复验（Android 15 / V2238A）",
+  "date": "2026-12-18",
+  "report": "验收/P0-arm64真机复验_记录.md",
+  "evidenceDir": "验收/arm64/",
+  "scope": {
+    "deviceUsedForTesting": "V2238A (vivo, Android 15 / API 35, arm64-v8a), 192.168.1.12:35619",
+    "serialNoteAfter1050": "192.168.1.12:35619 transport 失效/离线；10:50 后设备不可达，未能继续操作",
+    "v2520aContactRecord": "范围变更（用户通知 V2520A 有在用、禁止任何 adb 操作）之前，10:15–10:16 仅执行过 3 次只读 adb shell 查询：getprop/getconf 设备信息、pm list packages | grep -i pagekin（无 pagekin 包）、dumpsys window 焦点/锁屏标志；未安装、未清数据、未 force-stop、未 input、未改设置。范围变更后完全未再触碰 V2520A。",
+    "appSourceTouched": false,
+    "gradleOrCapSyncRun": false,
+    "memuUsed": false,
+    "systemPersistentSettingsChanged": false,
+    "notesOnDeviceChanges": "仅安装书童测试包 com.pagekin.shutong（debug 快照）与对其执行 pm grant/revoke POST_NOTIFICATIONS、force-stop、am start、input keyevent 224（唤醒）、plan 中的 input swipe（解锁尝试，未成功）。未卸载、未清数据、未修改锁屏密码/亮度/超时/旋转/动画。pocnode 安装尝试因锁屏被系统拒绝（INSTALL_FAILED_ABORTED: User rejected permissions），未安装成功。"
+  },
+  "device": {
+    "model": "V2238A",
+    "manufacturer": "vivo",
+    "androidRelease": "15",
+    "sdkInt": 35,
+    "securityPatch": "2025-12-01",
+    "buildDisplayId": "PD2238D_A_15.2.19.0.W10",
+    "abi": ["arm64-v8a", "armeabi-v7a", "armeabi"],
+    "pageSize": 4096,
+    "kernel": "Linux 5.10.233-android12-9-gc6096b60235f-dirty #1 SMP PREEMPT Fri Dec 5 06:49:18 UTC 2025 aarch64 (4K pages)",
+    "webView": "com.google.android.webview 126.0.6478.71 (versionCode 647807132, targetSdk 34)",
+    "display": { "widthPx": 1080, "heightPx": 2400, "densityDpi": 480, "density": 3.0, "refreshHz": 120, "cutoutTopPx": 87, "cornerRadiusPx": 81 },
+    "ramKb": 11706612,
+    "dataFreeGb": 98,
+    "toggleStatesAtRead": { "screen_off_timeout_ms": 600000, "accelerometer_rotation": 0, "user_rotation": 0, "stay_on_while_plugged_in": 0, "screen_brightness": 3, "screen_brightness_mode": 1, "charging": false },
+    "evidence": ["evidence/01_device_info.txt", "evidence/04_device_api_probe.json", "evidence/02_package_dump_after_install.txt"]
+  },
+  "apk": {
+    "installed": {
+      "name": "pagekin-dev-shell-debug_20261218-1008.apk",
+      "snapshotPath": "验收/arm64/apk/pagekin-dev-shell-debug_20261218-1008.apk",
+      "source": "app/build-output/pagekin-dev-shell-debug.apk (copy snapshot; source hash identical at snapshot time)",
+      "bytes": 388634582,
+      "mtime": "2026-12-18 10:08:10",
+      "sha256": "527af9462f9764820fa0f5f555c2bef91a6b64f67292f3b1340eb6ad39a097bd",
+      "package": "com.pagekin.shutong",
+      "versionName": "1.0",
+      "versionCode": 1,
+      "minSdk": 26,
+      "targetSdk": 37,
+      "abis": ["arm64-v8a", "armeabi-v7a", "x86_64"],
+      "debuggable": true,
+      "signer": "Android Debug (V2), cert SHA-256 433dfe8c5d67367cca939220e84f1f99f8c64cc8a1666e27bbfab4e3a7871c79",
+      "www": "上游 Vite React 界面 + compat/upstream-back.js + bridge-shim.js 43,038B + update-shim.js；assets/public 226 文件；nodejs/pagekin-host.mjs 3,339,306B",
+      "permissions": ["INTERNET", "FOREGROUND_SERVICE", "FOREGROUND_SERVICE_DATA_SYNC", "POST_NOTIFICATIONS", "WAKE_LOCK", "REQUEST_INSTALL_PACKAGES", "com.pagekin.shutong.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION"],
+      "install": { "method": "adb install -r -t (streamed)", "seconds": 196.8, "result": "Success", "installedAt": "2026-12-18 10:21:02" }
+    },
+    "staticOnly": {
+      "arm64-release-legacy": {
+        "path": "验收/arm64/apk/pagekin-arm64-release-legacy_20261218-0602.apk",
+        "bytes": 50431351,
+        "sha256": "fce1fab9a5f718356bc5b4dfda7b06daba03e75b0c6c431eff1c2f73fdd17cf8",
+        "note": "P1-9 早期 arm64-only legacy release，无 pagekin-host.mjs，未上真机安装"
+      },
+      "poc-node-debug": { "bytes": 387971550, "sha256": "ba54d09ea2dd546edc475d7e7ebc6bb3534d193c90b833dc9bc4c39ac727cfee", "installAttempt": "failed: INSTALL_FAILED_ABORTED: User rejected permissions (45.0s, 锁屏态)" },
+      "poc-platform-debug": { "bytes": 4812971, "sha256": "603650f365c2b492c471fabcf76f0470babc594959b263e0c55a68357e18e7e0" },
+      "play-channel-debug": { "bytes": 385173176, "note": "静态检查：无 REQUEST_INSTALL_PACKAGES；未安装" }
+    },
+    "evidence": ["evidence/15b_apk_static_checks.txt", "evidence/15_elf_align_readelf.txt", "evidence/02_package_dump_after_install.txt"]
+  },
+  "results": {
+    "1_device_system_info": { "status": "pass", "summary": "V2238A vivo Android 15/API35 arm64-v8a，PAGE_SIZE=4096，WebView 126.0.6478.71，1080x2400@480dpi，cutout 87px，RAM 11.7GB，/data 98G free", "evidence": ["evidence/01_device_info.txt", "evidence/04_device_api_probe.json"] },
+    "2_node_host": {
+      "status": "partial",
+      "subitems": {
+        "app_launch_and_ui": "pass（解锁态首启主界面截图 01/02；上游 React 书房页）",
+        "node_host_arm64": "pass: Node v24.5.0, platform android, arch arm64, SQLite 3.50.3, channels 294 = 273 upstream + 21 test, host version 0.2.0, protocol 1, schemaVersion 13, dataDir /data/data/com.pagekin.shutong/files",
+        "bridge_contract": "pass: host:echo 0/1/2 args semantics; nested Chinese JSON preserved; error envelopes HANDLER_ERROR/PROJECT_NOT_OPEN/UNKNOWN_CHANNEL; 20 concurrent host:echo(256B) 58.6ms all ok",
+        "roundtrip_1mb_chinese": "pass with qualifier: 1,048,576 chars / 3,145,728 UTF-8 bytes, SHA-256 identical; 4922.6 / 5740.4 / 5253.0 ms (3 runs) measured while WebView hidden/locked; 16KB ~85ms, 256KB ~1.1-1.2s, 1KB ~13-17ms; Node logged event-loop-lag 2203ms for host:echo — visible-state value not re-measured (locked)",
+        "node_sqlite": "partial/fail: DB creation + migration 0->13 via node:sqlite SUCCEEDED (pulled project.db: user_version 13, 55 tables + sqlite_sequence, 4 views, integrity ok, FK 0); but host:create-project/open-project FAIL with EACCES mkdir '/tmp/VibeCodingScratch/ai-novel-writer' in physicalSnapshot → HANDLER_ERROR; 写入/读取通道未验证",
+        "sse_cancel": "blocked/not_tested: generation runtime requires project session; project creation broken by /tmp bug; pocnode install rejected while locked; device lost adb at 10:50",
+        "cold_start": "pass: am start -W COLD TotalTime 774ms/WaitTime 784ms (unlocked, force-stop); COLD TotalTime 778ms/WaitTime 785ms (locked/hidden); wall to bridge ready ~1690ms (unlocked, incl. poll); wall to .stage-shell ~6610ms (locked, incl. poll overhead + hidden throttling)",
+        "rss": "ps RSS 459,888 KB (~449 MiB) app process incl. WebView+Node (10:21); host self-reported mem rssMB=389.2, heapUsedMB=28.2 (10:42); dumpsys meminfo not captured",
+        "hidden_throttling": "observed: rAF paused (>1594.8ms timeout), setInterval(10ms)x5 took 4000.3ms (unlocked baseline timer ~1ms), while setTimeout(0)=1ms and JS JSON stringify/parse 1MB = 42.4/7.5ms"
+      },
+      "evidence": ["evidence/03_probe_page.json", "evidence/05_host_probe.json", "evidence/11_host_echo_1mb_concurrency_errors.json", "evidence/12_host_latency_hidden.json", "evidence/13_hidden_timer_and_js_cost.json", "evidence/14_sqlite_project_roundtrip.json", "evidence/14b_create_project_error_probe.json", "evidence/14c_failed_project_db_inspect.txt", "evidence/16_logcat_host_create_project_eacces.txt", "evidence/18_host_latency_visible_during_grant.json", "evidence/10_coldstart_timings.txt"]
+    },
+    "3_keystore": {
+      "status": "pass",
+      "summary": "AndroidKeyStore AES-256-GCM alias pagekin_master_aes256_gcm; master key 32B wrapped, fingerprint sha256(base64)=6f23104cfea3473f1193c96ffcf641731709bd8473c916b6170c63e85e85e792 stable across force-stop (boot1 pid 17509 -> boot2 pid 17973), created=false on both; encrypt 700 chars/1955 UTF-8 bytes (中文+emoji+生僻字) -> 1983 combined bytes (12B IV+16B tag) in 70.9ms, decrypt 62.2ms, randomized IV true; after force-stop decrypt of pre-restart cipher 55.7ms, plaintext SHA-256 56bf42ba... identical roundtripOk=true; tamper -> DECRYPT_AUTH_FAILED, bad base64 -> INVALID_BASE64, too short -> CIPHER_TOO_SHORT; host safeStorage backend android_keystore_cached_aes256gcm, format pkks1:, randomizedIv true, containsPlaintext false",
+      "evidence": ["evidence/06_keystore_boot1.json", "evidence/07_keystore_boot2_after_forcestop.json"]
+    },
+    "4_notification_permission_android13plus": {
+      "status": "partial",
+      "summary": "POST_NOTIFICATIONS declared; fresh install granted=false (runtime). ensureNotificationPermission() on SDK 35 launched com.android.permissioncontroller/.permission.ui.GrantPermissionsActivity in app task (launchedFromPackage=com.pagekin.shutong) and promise stayed pending (awaiting user). Dialog could not be tapped because device was behind secure keyguard; denial branch via dialog not exercised. After adb pm grant: getNotificationStatus granted=true/enabled=true; ensureNotificationPermission resolves {granted:true, alreadyGranted:true, requested:false, state:'granted'} immediately. Channels background_task(LOW/2) and generation_done(DEFAULT/3) exist.",
+      "evidence": ["evidence/02_package_dump_after_install.txt", "evidence/17_notif_ensure_locked.json", "evidence/17b_notif_grant_activity_evidence.txt", "evidence/19_notif_after_pm_grant.json"]
+    },
+    "5_fgs_datasync_background_screenoff": {
+      "status": "blocked",
+      "summary": "未实测运行态：Manifest/插件/服务静态核对通过（TaskForegroundService foregroundServiceType=0x1 dataSync, FOREGROUND_SERVICE_DATA_SYNC granted, PARTIAL_WAKE_LOCK, onTimeout override, Android 13+ 未授权直调返回 needsPermission 守卫代码在位），但 startForegroundTask/退后台/灭屏 60–120s 运行验证未执行（设备 10:25 起锁屏、10:50 起 adb 失联）。20_notif_denied_behaviour.json 仅为 CDP 错误日志。",
+      "evidence": ["evidence/15b_apk_static_checks.txt", "evidence/20_notif_denied_behaviour.json"]
+    },
+    "6_edge_to_edge_insets_back": {
+      "status": "partial",
+      "summary": "主界面实测（解锁+锁屏后 DOM 复测）：WebView topOnScreenPx=114 (= status bar inset 114, cutout 87), bottomOnScreenPx=2400, height 2286px; insets top=114 bottom=0 left/right=0; overlapsTop/Bottom=false → edgeToEdgeActive=false; bridge-shim 判定不注入 --pk-inset-top/bottom(均 0px)、--safe-top/bottom 0px、无 pk-edge-to-edge 类 → 无双重留白，顶栏按钮 top=8dp(24px)@screen y=138px、书童标题 top 6.7dp → 不被状态栏/挖孔遮挡;底部 nav.pk-m-bottomnav top=701dp bottom=762dp(贴 WebView/屏幕底 2400px)，文字 740.2–756.2dp → 屏幕 y 2334.6–2382.6px；系统手势条灰条实测 y=2390–2396px(x 324–755) → 不重叠但仅余 ~7px 极贴边（insets.bottom=0 时 --safe-bottom 不注入）。返回键：仅静态/状态核对（backHandlerState jsBackReady=true fallbackEnabled=false appBackListenerPresent=true pageStartedCount=1）；真机 keyevent 4 分层关闭抽屉/回上一屏/根页退出因锁屏未能实测。横屏/旋转未测。",
+      "evidence": ["evidence/04_device_api_probe.json", "evidence/09_layout_edgesafe.json", "01_v2238a_首次启动主界面.png", "02_v2238a_主界面_CDP.png", "evidence/_crop_bottom.png"]
+    },
+    "7_16kb_page_align_native": {
+      "status": "pass_static_and_4k_runtime",
+      "summary": "lib/arm64-v8a libnode.so / libcapacitor-nodejs.so / libc++_shared.so 所有 PT_LOAD p_align=0x4000（debug 快照与 release-legacy 两包一致）；zipalign -c -P 16 两包 Verification successful；V2238A PAGE_SIZE=4096 上原生库加载运行正常（Node 启动、294 通道、Keystore/WebView 正常）。真实 16KB 页内核实跑未测。",
+      "evidence": ["evidence/15_elf_align_readelf.txt", "evidence/15b_apk_static_checks.txt"]
+    },
+    "8_packaging_install_permissions_update": {
+      "status": "partial",
+      "summary": "已验：首次安装 196.8s/成功；debug 快照包权限清单（含 REQUEST_INSTALL_PACKAGES，未授予，getUpdateState.canInstallPackages=false）；play 渠道包静态无 REQUEST_INSTALL_PACKAGES；release-legacy 无该权限；allowBackup=false（dumpsys flags 无 ALLOW_BACKUP + xmltree）；usesCleartextTraffic=false；dataExtractionRules/fullBackupContent 存在；冷启 TotalTime 774/778ms。未验：adb install -r 覆盖安装保留数据、update-e2e mock、release-legacy 真机安装。",
+      "evidence": ["evidence/02_package_dump_after_install.txt", "evidence/15b_apk_static_checks.txt", "evidence/10_coldstart_timings.txt", "evidence/04_device_api_probe.json"]
+    },
+    "9_screenshots_evidence": {
+      "status": "partial",
+      "summary": "真机截图 2 张（01 首次启动主界面 adb screencap 1080x2400；02 主界面 CDP captureScreenshot 1080x2286）+ 底部裁剪 2 张；锁屏/权限对话框被锁屏遮挡截图（_lock_state*.png, _state_now.png）仅作受阻证据；设置页/通知栏/FGS 通知/权限弹窗实拍未取得。",
+      "evidence": ["01_v2238a_首次启动主界面.png", "02_v2238a_主界面_CDP.png", "evidence/_state_now.png", "evidence/17b_notif_grant_activity_evidence.txt"]
+    }
+  },
+  "issuesFound": [
+    {
+      "id": "ARM64-01",
+      "severity": "blocker",
+      "title": "真机(Android 15) host:create-project / 项目初始化因 /tmp 不可写失败（EACCES）",
+      "symptom": "window.aiNovelAPI.invoke('host:create-project', {...}) rejects {code:'HANDLER_ERROR', message:'IPC_HANDLER_FAILED'}; host:diagnostics project.open=false",
+      "log": "Error: EACCES: permission denied, mkdir '/tmp/VibeCodingScratch/ai-novel-writer' at physicalSnapshot (pagekin-host.mjs:12488) <- currentSnapshotIdentity <- openProjectSqlite <- openCanonicalProjectData <- initProjectDatabase <- createProject",
+      "rootCause": "上游 electron/services/sqlite-project-migration.ts:91 physicalSnapshot(): path.join(fs.realpathSync(process.env.LOCALAPPDATA || os.tmpdir()), 'VibeCodingScratch', 'ai-novel-writer'); Android 上 LOCALAPPDATA 未设置且 os.tmpdir()='/tmp' 对应用不可写；MEmu Android 9 上 /tmp 可写故模拟器漏检。project.db 已由 createProjectDatabase 完成 0→13 迁移（55 表+4 视图）后才失败并回滚关闭。",
+      "fixSuggestion": "在 host/entry 启动上游 runtime 之前把 process.env.LOCALAPPDATA（及 TMPDIR）指向应用私有可写目录（如 path.join(dataDir,'localappdata') / files/tmp，先 mkdirSync recursive），或为此迁移快照目录提供显式可配置根；并增加“LOCALAPPDATA 缺失/不可写”的启动自检。修复后需在 V2238A 重跑 host:create-project/open-project、写入读取与 generation-e2e。",
+      "evidence": ["evidence/14_sqlite_project_roundtrip.json", "evidence/14b_create_project_error_probe.json", "evidence/16_logcat_host_create_project_eacces.txt", "evidence/14c_failed_project_db_inspect.txt", "evidence/_failed_project.db"]
+    },
+    {
+      "id": "ARM64-02",
+      "severity": "major",
+      "title": "1MB 中文往返真机实测 4.9–5.7s（隐藏/锁屏态），远慢于模拟器 90ms 基线",
+      "detail": "host:echo 1,048,576 中文字符/3,145,728 UTF-8 字节三次 4922.6/5740.4/5253.0ms（SHA-256 一致）；16KB≈85ms、256KB≈1.1–1.2s；期间 Node 日志 [event-loop-lag] 2203ms host:echo。同时在锁屏 hidden 态 rAF 完全暂停、setInterval(10ms)x5 耗 4000ms、CDP Page.captureScreenshot 超时。由于解锁态未测 1MB，无法区分“隐藏态退化”与“真机/新 bridge 本身慢”；需解锁后在可见态复测并 profile 桥接路径（Java org.json 解析 3MB payload / Capacitor notifyListeners / Node 侧序列化）。",
+      "evidence": ["evidence/11_host_echo_1mb_concurrency_errors.json", "evidence/12_host_latency_hidden.json", "evidence/13_hidden_timer_and_js_cost.json", "evidence/16_logcat_host_create_project_eacces.txt", "evidence/18_host_latency_visible_during_grant.json"]
+    },
+    {
+      "id": "ARM64-03",
+      "severity": "info/observation",
+      "title": "WebView 在锁屏/后台时 JS 定时器重度节流、渲染暂停、CDP 截图超时",
+      "detail": "与 P0 条件②一致并更强：锁屏 hidden 态 rAF 不触发（>1.6s 超时）、setInterval 10ms 被拉到 ~800ms/次、Page.captureScreenshot 20s 超时；Node 宿主进程不受此限（event-loop-lag 除外）。证明长任务必须由宿主侧驱动 + FGS 保活。",
+      "evidence": ["evidence/13_hidden_timer_and_js_cost.json", "evidence/18_host_latency_visible_during_grant.json"]
+    },
+    {
+      "id": "ARM64-04",
+      "severity": "minor",
+      "title": "主界面底部导航极贴屏幕底边（--safe-bottom 未注入）",
+      "detail": "insets.bottom=0 → P1-10 壳不注入 --safe-bottom；nav 高 61dp 贴底，文字底 y=2382.6px，系统手势条灰条 y=2390–2396px，间隙约 7px，未遮挡但很紧；其他 insets.bottom>0 的设备才注入 --safe-bottom。建议实测确认是否需给手势条固定最小留白。",
+      "evidence": ["evidence/09_layout_edgesafe.json", "evidence/_crop_bottom.png", "01_v2238a_首次启动主界面.png"]
+    },
+    {
+      "id": "ENV-01",
+      "severity": "blocker-for-session",
+      "title": "V2238A 自动安全锁屏（混合密码）+ 息屏后无线调试端口不可达，中断了后半程真机测试",
+      "detail": "10:25 锁屏后仅能以 KEYCODE_WAKEUP 保活在锁屏态做 CDP 测试；10:50 起 TCP 35619 拒绝连接（ping 通），adb 不可达。需用户解锁并重新开启/确认无线调试后才能补测。",
+      "evidence": ["evidence/19b_lock_state_evidence.txt", "evidence/_lock_ui5.xml", "evidence/_state_now.png"]
+    }
+  ],
+  "untestedOrBlocked": [
+    "FGS dataSync 运行态：startForegroundTask → HOME → 电源灭屏 60–120s 进度/通知/isForeground/foregroundServiceType/logcat 超时与异常检查（条件① 的关键 Android 15 项，未做）",
+    "Android 15 通知权限运行时弹窗的可见态截图与点击『拒绝』后行为（弹窗拉起本身已验证；拒绝分支未实测）",
+    "真实 16KB 页内核（PAGE_SIZE=16384）运行；仅静态 ELF p_align + 4K 内核实跑",
+    "V2238A 上的 SSE 流式/取消（generation-e2e）与项目级 sqlite 写入读取（被 ARM64-01 阻断）",
+    "网页可见态的 1MB 往返基线与桥接 profile；横屏/旋转/IME insets；返回键 keyevent 4 分层实测（状态探测通过）",
+    "adb install -r 覆盖安装保留数据；update-e2e 本地 mock；release-legacy 包真机安装与启动；play 渠道包真机安装",
+    "pocnode T1–T8（安装被系统拒绝）；dumpsys meminfo RSS",
+    "Android 17 真机（V2520A 禁碰；仅范围变更前只读查询确认其 Android 17/API 37/arm64/PAGE_SIZE 4096，未做任何安装或测试）"
+  ],
+  "p0Condition1Conclusion": {
+    "android14_15_arm64_realDevice": "可关闭（有条件/带缺陷）：V2238A (Android 15/API35/arm64-v8a, 4K内核) 已完成 Node 24.5 宿主启动(294 通道, sqlite 3.50.3, arch arm64)、桥接契约与并发、Keystore 跨 force-stop、通知权限运行时弹窗拉起、insets/安全区主界面、16KB ELF 静态对齐、安装冷启等核心验证；但真机暴露了 ARM64-01（host:create-project EACCES /tmp，阻断项目建库与后续 generation 流程）为必修阻断缺陷，ARM64-02（1MB 往返 5s 级）需解锁复测定性；FGS 灭屏长任务未在真机实测。建议：条件① 的“x86_64→arm64 路线可行性”可判通过并关闭原硬门槛，但以 ARM64-01 修复+复验通过作为项目建库/生成链路上线前的前置门（P0/P2 返工项），FGS 退后台灭屏与解锁态补测列为紧随的补齐项（不阻塞路线结论）。",
+    "16kbKernel": "未覆盖：V2238A 为 4K 内核（PAGE_SIZE=4096），仅完成 ELF p_align=0x4000 静态检查（libnode.so/libcapacitor-nodejs.so/libc++_shared.so）与 zipalign -P 16 校验 + 4K 内核运行验证；真实 16KB 页内核实跑留待后续 16K 真机/模拟器镜像。"
+  }
+}

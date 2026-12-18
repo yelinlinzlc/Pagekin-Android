@@ -1,0 +1,41 @@
+{
+  "name": "@pagekin/electron-shim",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Minimal Electron main-process API shim for running Pagekin's upstream electron/ code on the Android Node host (P2-1)",
+  "license": "GPL-3.0-only",
+  "type": "module",
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.mjs",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.mjs",
+      "require": "./dist/index.cjs",
+      "default": "./dist/index.mjs"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist",
+    "src",
+    "scripts",
+    "test",
+    "support",
+    "README.md"
+  ],
+  "engines": {
+    "node": ">=24.5.0"
+  },
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "typecheck": "node scripts/typecheck.mjs",
+    "smoke": "node scripts/build-smoke.mjs",
+    "scan": "node scripts/scan-upstream.mjs",
+    "test": "node scripts/run-tests.mjs"
+  },
+  "devDependencies": {
+    "@types/node": "^24.19.5"
+  }
+}

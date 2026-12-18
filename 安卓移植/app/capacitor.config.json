@@ -1,0 +1,15 @@
+{
+  "appId": "com.pagekin.shutong",
+  "appName": "书童 Pagekin",
+  "webDir": "www",
+  "loggingBehavior": "none",
+  "server": {
+    "androidScheme": "https"
+  },
+  "plugins": {
+    "Nodejs": {
+      "nodeDir": "nodejs",
+      "startMode": "manual"
+    }
+  }
+}
