@@ -84,3 +84,4 @@ __screenshots__/
 /安卓移植/**/*.jks
 /安卓移植/**/*.keystore
 /安卓移植/**/local.properties
+/安卓移植/keystore/
