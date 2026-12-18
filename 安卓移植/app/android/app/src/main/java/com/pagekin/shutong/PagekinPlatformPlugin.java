@@ -152,8 +152,8 @@ public class PagekinPlatformPlugin extends Plugin {
     private NotificationActionStore.Listener notificationActionListener;
 
     // ---- 应用更新（P1-7）----
-    private static final String UPDATE_DEFAULT_OWNER = "EthanYoQ";
-    private static final String UPDATE_DEFAULT_REPO = "Pagekin";
+    private static final String UPDATE_DEFAULT_OWNER = "yelinlinzlc";
+    private static final String UPDATE_DEFAULT_REPO = "Pagekin-Android";
     private static final String UPDATE_API_BASE = "https://api.github.com/repos/";
     private static final String UPDATE_DEFAULT_ASSET_PATTERN = "*android*arm64*.apk";
     private static final int UPDATE_CONNECT_TIMEOUT_MS = 10000;

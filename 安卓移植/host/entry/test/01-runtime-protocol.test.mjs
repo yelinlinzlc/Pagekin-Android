@@ -308,7 +308,7 @@ test('real upstream controllers respond: app-data, writing-stats, llm, window, o
   assert.deepEqual(await client.invoke('official-homepage:open'), { success: true })
   const calls = runtime.getDiagnostics().openExternalCalls
   assert.equal(calls.length, beforeOpen + 1)
-  assert.equal(calls[calls.length - 1].url, 'https://github.com/EthanYoQ/Pagekin')
+  assert.equal(calls[calls.length - 1].url, 'https://github.com/yelinlinzlc/Pagekin-Android')
 
   const invalidResource = await client.invokeEnvelope('model-provider-resource:open', 'not-a-resource')
   assert.equal(invalidResource.error, undefined)

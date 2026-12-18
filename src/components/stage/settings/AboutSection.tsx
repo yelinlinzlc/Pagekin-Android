@@ -20,9 +20,9 @@ function GitHubSupportRow() {
       <div>
         <p className="stage-set-row-title">{text('在 GitHub 上支持书童', 'Support Pagekin on GitHub', 'GitHubで書童を応援する')}</p>
         <p className="stage-set-row-desc">{text(
-          '书童免费开源。觉得好用，就去 GitHub 点个 Star，让更多写长篇的作者找到它；有问题或想法，也欢迎去讨论区说。',
-          'Pagekin is free and open source. If it helps you, give it a star on GitHub so more novelists can find it. Questions and ideas are welcome in Discussions.',
-          '書童は無料のオープンソースです。役に立ったら、GitHubでStarを付けてください。ほかの長編作家にも見つけてもらいやすくなります。質問やアイデアはDiscussionsへどうぞ。',
+          '书童免费开源。觉得好用，就去 GitHub 仓库点个 Star，让更多写长篇的作者找到它；有问题或想法，也欢迎到仓库提 Issue。',
+          'Pagekin is free and open source. If it helps you, give the GitHub repository a star so more novelists can find it. Questions and ideas are welcome in the repository Issues.',
+          '書童は無料のオープンソースです。役に立ったら、GitHubリポジトリにStarを付けてください。質問やアイデアはリポジトリのIssuesへどうぞ。',
         )}</p>
         {failed && <p className="stage-set-error" role="alert">{t('error.officialHomepageOpenFailed')}</p>}
       </div>
@@ -37,15 +37,23 @@ function GitHubSupportRow() {
 
 function FollowSupportCard() {
   const text = useLocaleStore(s => s.text)
+  const t = useLocaleStore(s => s.t)
+  const { failed, open } = useOpenLink('official-homepage:open', () => undefined)
   return (
     <section className="stage-set-row pk-about-follow" aria-label={text('关注与支持', 'Follow & support', 'フォローと支援')}>
       <div>
         <p className="stage-set-row-title">{text('关注与支持', 'Follow & support', 'フォローと支援')}</p>
         <p className="stage-set-row-desc">{text(
-          '维护者：霖 · 抖音号 YelinMoon · 邮箱 3497683510@qq.com。感谢支持，赞赏完全自愿。',
-          'Maintainer: Lin · Douyin ID YelinMoon · Email 3497683510@qq.com. Support is completely optional.',
-          'メンテナー：霖 · Douyin ID YelinMoon · メール 3497683510@qq.com。応援は任意です。',
+          '维护者：霖 · 抖音号 YelinMoon · 邮箱 3497683510@qq.com · 仓库 github.com/yelinlinzlc/Pagekin-Android。感谢支持，赞赏完全自愿。',
+          'Maintainer: Lin · Douyin ID YelinMoon · Email 3497683510@qq.com · Repo github.com/yelinlinzlc/Pagekin-Android. Support is completely optional.',
+          'メンテナー：霖 · Douyin ID YelinMoon · メール 3497683510@qq.com · リポジトリ github.com/yelinlinzlc/Pagekin-Android。応援は任意です。',
         )}</p>
+        <div className="stage-set-row-ctl" style={{ marginTop: 10 }}>
+          <Button variant="secondary" size="sm" onClick={open}>
+            {text('打开项目仓库', 'Open repository', 'リポジトリを開く')}
+          </Button>
+        </div>
+        {failed && <p className="stage-set-error" role="alert">{t('error.officialHomepageOpenFailed')}</p>}
         <img
           className="pk-about-sponsor-qr"
           src="./sponsor-qr.png"

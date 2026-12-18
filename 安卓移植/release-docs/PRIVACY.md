@@ -2,8 +2,8 @@
 
 > **版本**：2026-12-18（初代版本 `1.5.6-android.1`）；随 APK 打包为 `assets/public/PRIVACY.md`。
 > **适用应用**：书童 Pagekin Android 衍生版（包名 `com.pagekin.shutong`，GitHub 直装渠道与 Google Play 渠道）。
-> **维护者 / 联系方式**：霖（抖音号 `YelinMoon`）· 邮箱 `3497683510@qq.com` · GitHub：<https://github.com/EthanYoQ/Pagekin/issues>
-> **公开访问 URL**：<https://github.com/EthanYoQ/Pagekin>
+> **维护者 / 联系方式**：霖（抖音号 `YelinMoon`）· 邮箱 `3497683510@qq.com` · GitHub：<https://github.com/yelinlinzlc/Pagekin-Android/issues>
+> **公开访问 URL**：<https://github.com/yelinlinzlc/Pagekin-Android>
 > **生效日期**：2026-12-18；适用于对应 Release 及之后版本，直至更新。
 
 书童 Pagekin 是一款**本地优先**的长篇写作工作台。本政策说明 Android 版如何存储、处理和对外传输你的数据，以及你享有哪些控制权。
@@ -66,7 +66,7 @@
 - **清除全部本地数据**：系统设置 → 应用 → 书童 Pagekin → 存储 → **清除数据**，或直接**卸载应用**。由于系统备份已关闭，卸载或清除后应用私有目录内的作品、数据库、配置与凭据将被删除且无法恢复；请先在应用内导出项目/归档备份。
 - **外部副本**：你通过系统文件选择器导出到设备/网盘的文件、上传到 WebDAV 的备份、发送给模型服务商的内容，需由你在相应存储位置或服务商处自行删除。
 - **更新缓存**：`cache/updates/` 中的 APK 缓存可随清除缓存/清除数据删除。
-- 如对本政策或数据处理有疑问，可通过邮箱 `3497683510@qq.com` 或 GitHub Issues（<https://github.com/EthanYoQ/Pagekin/issues>）联系维护者。
+- 如对本政策或数据处理有疑问，可通过邮箱 `3497683510@qq.com` 或 GitHub Issues（<https://github.com/yelinlinzlc/Pagekin-Android/issues>）联系维护者。
 
 ## 6. 儿童隐私
 
@@ -79,5 +79,5 @@
 
 ## 8. 支持与关注
 
-- 维护者：霖（抖音号 `YelinMoon`）；项目仓库：<https://github.com/EthanYoQ/Pagekin>；联系邮箱：`3497683510@qq.com`。
+- 维护者：霖（抖音号 `YelinMoon`）；项目仓库：<https://github.com/yelinlinzlc/Pagekin-Android>；联系邮箱：`3497683510@qq.com`。
 - 应用内「设置 → 关于与更新 → 关注与支持」展示抖音号与微信赞赏码（`sponsor-qr.png`）；赞赏完全自愿，不影响任何功能使用。

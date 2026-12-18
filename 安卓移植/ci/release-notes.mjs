@@ -13,7 +13,7 @@ if (!manifestArg || manifestArg === '--help' || manifestArg === '-h') {
 
 const m = JSON.parse(fs.readFileSync(path.resolve(manifestArg), 'utf8'))
 const tag = process.env.GITHUB_REF_NAME || `v${m.version?.versionName ?? '?'}`
-const repo = process.env.GITHUB_REPOSITORY || 'EthanYoQ/Pagekin'
+const repo = process.env.GITHUB_REPOSITORY || 'yelinlinzlc/Pagekin-Android'
 const server = (process.env.GITHUB_SERVER_URL || 'https://github.com').replace(/\/+$/u, '')
 const sourceUrl = `${server}/${repo}/tree/${tag}`
 const art = m.artifact ?? {}

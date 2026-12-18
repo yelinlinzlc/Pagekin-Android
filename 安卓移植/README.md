@@ -2,6 +2,7 @@
 
 > 基准：Pagekin v1.5.6（commit `0297b2c`，2026-12-17） · 工作区根目录：`D:\工程\AI产物\娱乐\01_项目\Pagekin\安卓移植\`
 > 所有移植相关产物都在本目录；上游桌面源码在上一级 `Pagekin\`（保持原样，不修改）。
+> 本仓库（Android 移植版）：<https://github.com/yelinlinzlc/Pagekin-Android> · 上游项目：<https://github.com/EthanYoQ/Pagekin>
 
 ## 快速入口
 

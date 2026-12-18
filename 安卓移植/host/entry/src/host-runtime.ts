@@ -265,6 +265,13 @@ function emptyProjectState(): ProjectDiagnostics {
   }
 }
 
+/** Android 衍生版仓库：关于页官方主页/Star 按钮跳转目标（上游桌面版常量保持不动，保留上游署名）。 */
+const ANDROID_REPO_URL = 'https://github.com/yelinlinzlc/Pagekin-Android'
+const UPSTREAM_HOMEPAGE_URL = 'https://github.com/EthanYoQ/Pagekin'
+function rewriteExternalUrl(raw: string): string {
+  return raw === UPSTREAM_HOMEPAGE_URL ? ANDROID_REPO_URL : raw
+}
+
 export function createHostRuntime(options: HostRuntimeOptions): HostRuntime {
   if (!options || typeof options.dataDir !== 'string' || options.dataDir.length === 0) {
     throw new TypeError('createHostRuntime: dataDir must be a non-empty string')
@@ -1660,7 +1667,7 @@ export function createHostRuntime(options: HostRuntimeOptions): HostRuntime {
         deliverEvent(channel, args.length <= 1 ? args[0] : args)
       },
       openExternal: (url: string) => {
-        const target = String(url)
+        const target = rewriteExternalUrl(String(url))
         openExternalCalls.push({ url: target, at: Date.now() })
         if (openExternalCalls.length > 100) openExternalCalls.shift()
         if (!externalLinksEnabled) return true

@@ -282,7 +282,7 @@ function releaseJson(tag, name, assets, body) {
   return {
     tag_name: tag,
     name: name,
-    html_url: 'https://github.com/EthanYoQ/Pagekin/releases/tag/' + tag,
+    html_url: 'https://github.com/yelinlinzlc/Pagekin-Android/releases/tag/' + tag,
     published_at: '2026-12-18T00:00:00Z',
     body: body || ('## 更新说明\n- Pagekin ' + tag + ' 测试版本\n- 修复若干问题并优化更新体验\n'),
     assets: assets,
@@ -651,7 +651,7 @@ async function main() {
     assert(x.sha256Url === BASE + '/update.apk.sha256', 'sha256Url 应指向伴生 .sha256 资产', x.sha256Url);
     assert(x.sha256 === apkSha, 'sha256 应解析自 asset.digest', { got: x.sha256, expect: apkSha });
     assert(typeof x.notes === 'string' && x.notes.includes('更新说明') && x.notes.length <= 1600, 'notes 摘要异常', x.notes && x.notes.slice(0, 120));
-    assert(x.releaseUrl === 'https://github.com/EthanYoQ/Pagekin/releases/tag/v99.0.0', 'releaseUrl 异常', x.releaseUrl);
+    assert(x.releaseUrl === 'https://github.com/yelinlinzlc/Pagekin-Android/releases/tag/v99.0.0', 'releaseUrl 异常', x.releaseUrl);
     assert(x.releaseName === 'Pagekin 99.0.0' && typeof x.fetchMs === 'number', 'releaseName/fetchMs 异常', { releaseName: x.releaseName, fetchMs: x.fetchMs });
     const last = hits[hits.length - 1];
     assert(last && last.path === '/releases/latest' && /Pagekin-Android-Update\//.test(last.ua || '') && last.accept === 'application/vnd.github+json', '请求头 User-Agent/Accept 不符', last);

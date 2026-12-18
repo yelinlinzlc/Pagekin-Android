@@ -60830,6 +60830,12 @@ function emptyProjectState() {
   };
 }
 __name(emptyProjectState, "emptyProjectState");
+var ANDROID_REPO_URL = "https://github.com/yelinlinzlc/Pagekin-Android";
+var UPSTREAM_HOMEPAGE_URL = "https://github.com/EthanYoQ/Pagekin";
+function rewriteExternalUrl(raw) {
+  return raw === UPSTREAM_HOMEPAGE_URL ? ANDROID_REPO_URL : raw;
+}
+__name(rewriteExternalUrl, "rewriteExternalUrl");
 function createHostRuntime(options) {
   if (!options || typeof options.dataDir !== "string" || options.dataDir.length === 0) {
     throw new TypeError("createHostRuntime: dataDir must be a non-empty string");
@@ -62232,7 +62238,7 @@ function createHostRuntime(options) {
         deliverEvent(channel, args.length <= 1 ? args[0] : args);
       }, "sendToRenderer"),
       openExternal: /* @__PURE__ */ __name((url) => {
-        const target = String(url);
+        const target = rewriteExternalUrl(String(url));
         openExternalCalls.push({ url: target, at: Date.now() });
         if (openExternalCalls.length > 100) openExternalCalls.shift();
         if (!externalLinksEnabled) return true;

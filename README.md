@@ -1,3 +1,7 @@
+> **本仓库是书童 Pagekin 的 Android 移植版（Fork）**：Android 端源码、构建与验收文档见 [`安卓移植/`](安卓移植/README.md)；本衍生版仓库：<https://github.com/yelinlinzlc/Pagekin-Android>；桌面版上游项目与署名：<https://github.com/EthanYoQ/Pagekin>。本项目按 GPL-3.0-only 分发，保留上游版权与许可声明（见 [`LICENSE`](LICENSE) 与 [`安卓移植/release-docs/NOTICES.md`](安卓移植/release-docs/NOTICES.md)）。
+
+> **This repository is the Android port (fork) of Pagekin.** Android sources and build docs live in [`安卓移植/`](安卓移植/README.md); the upstream desktop project is <https://github.com/EthanYoQ/Pagekin>. Licensed under GPL-3.0-only with upstream attribution preserved.
+
 <div align="center">
 
 [English](README_en.md) | **中文** | [日本語](README_ja.md)

@@ -39,7 +39,7 @@ test('openExternal 默认未启用桥：记录 URL 并同步返回 true，不下
   await runtime.start()
   assert.deepEqual(await client.invoke('official-homepage:open'), { success: true })
   const diag = runtime.getDiagnostics()
-  assert.equal(diag.openExternalCalls.at(-1).url, 'https://github.com/EthanYoQ/Pagekin')
+  assert.equal(diag.openExternalCalls.at(-1).url, 'https://github.com/yelinlinzlc/Pagekin-Android')
   assert.equal(diag.openExternalBridge.enabled, false)
   assert.equal(diag.openExternalBridge.requests, 0)
   assert.equal(events.filter((e) => e.channel === 'host:open-external-request').length, 0)
@@ -59,7 +59,7 @@ test('openExternal 启用原生桥：等待 open-external:response，成功后 I
   const pending = client.invoke('official-homepage:open')
   const req = await waitForRequest(events)
   assert.ok(req, 'host:open-external-request should be emitted')
-  assert.equal(req.payload.url, 'https://github.com/EthanYoQ/Pagekin')
+  assert.equal(req.payload.url, 'https://github.com/yelinlinzlc/Pagekin-Android')
   assert.match(req.payload.requestId, /^ext-/)
   const diagPending = runtime.getDiagnostics()
   assert.equal(diagPending.openExternalBridge.enabled, true)
@@ -74,7 +74,7 @@ test('openExternal 启用原生桥：等待 open-external:response，成功后 I
   const diag = runtime.getDiagnostics()
   assert.equal(diag.openExternalBridge.ok, 1)
   assert.equal(diag.openExternalBridge.errors, 0)
-  assert.equal(diag.openExternalBridge.lastUrl, 'https://github.com/EthanYoQ/Pagekin')
+  assert.equal(diag.openExternalBridge.lastUrl, 'https://github.com/yelinlinzlc/Pagekin-Android')
   assert.deepEqual(
     await runtime.handleMessage('open-external:response', { requestId: req.payload.requestId, ok: true }),
     { ok: false, matched: false },

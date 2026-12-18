@@ -10,7 +10,7 @@
 
 | 项 | 内容 |
 | --- | --- |
-| 名称 | 书童 Pagekin（Android 衍生版；上游项目页 `https://github.com/EthanYoQ/Pagekin`） |
+| 名称 | 书童 Pagekin（Android 衍生版；本衍生版仓库 `https://github.com/yelinlinzlc/Pagekin-Android`；上游项目页 `https://github.com/EthanYoQ/Pagekin`） |
 | 上游版权 | 上游 `package.json` 作者字段为 `AI Novel Writer Maintainers`，README 载明由 **EthanYoQ** 维护；上游根 `LICENSE` 为 GPL-3.0 标准文本，未单列版权行（**版权署名行待核**，建议上游在 README/LICENSE 明确 `Copyright (c) … AI Novel Writer Maintainers / EthanYoQ`） |
 | 许可 | **GPL-3.0-only**（GNU General Public License v3.0，29 June 2007；上游根 `LICENSE` 原文副本见同目录 `LICENSE`，SHA-256 `3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986`） |
 | 修改声明 | 本 APK 为上游书童 Pagekin 的 **Android 平台适配衍生版**（非上游官方发布）：新增/修改了 Capacitor 9 Android 壳（`安卓移植/app/`）、Node 宿主入口与 Electron 兼容垫片/持久层适配/SAF 桥接/更新安装等（`安卓移植/host/`、原生插件 `PagekinPlatformPlugin`）、移动端 UI 适配与构建/CI 脚本（`安卓移植/ci/`、`安卓移植/release-docs/`）。对应源码按 GPL-3.0 随发布 tag 提供，见 `SOURCE_OFFER.md`。 |

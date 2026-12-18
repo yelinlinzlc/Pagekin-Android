@@ -10,6 +10,7 @@
   - 上游书童 Pagekin 源码：`src/`、`electron/`、`public/`、`index.html`、`vite.config.ts`、`package.json`、`pnpm-lock.yaml`、`scripts/`、`plugins/`、`LICENSE` 等；
   - Android 移植层：`安卓移植/host/`（入口/垫片/SQLite/LLM/知识库/归档/导入/WebDAV 等）、`安卓移植/app/`（Capacitor 壳、原生插件、`app/www` 部署来源与构建脚本）、`安卓移植/ci/`（构建/测试/发布脚本与 workflow 模板）、`安卓移植/release-docs/`；
   - 构建脚本与配置（Gradle、Capacitor、CI workflow、上述目录内 `package-lock.json` 等），不包含第三方签名 keystore/密码或开发机私有临时产物。
+- 上游项目与版权署名：上游书童 Pagekin 桌面版 <https://github.com/EthanYoQ/Pagekin>（详见 `NOTICES.md`；本仓库保留上游完整源码、`LICENSE` 与修改声明）。
 - 第三方组件（Node.js/libnode、Capacitor、yauzl、字体、AndroidX 等）按各自许可分发，notices 与许可原文见同目录 `NOTICES.md` 与 `licenses/`；其源码可从各自上游项目获取。
 
 ## 2. 获取对应源码
@@ -17,14 +18,14 @@
 **对应版本**：发布 tag `v<versionName>`（与 APK 的 `versionName`、GitHub Release tag 一致；例如 `v1.5.6-android.1`）。
 
 1. **GitHub 仓库（推荐，GPLv3 §6(c) 网络方式）**  
-   - 仓库：<https://github.com/EthanYoQ/Pagekin>  
-   - 对应 tag 源码：`https://github.com/EthanYoQ/Pagekin/tree/v<versionName>`  
-   - 归档下载：`https://github.com/EthanYoQ/Pagekin/archive/refs/tags/v<versionName>.tar.gz`（或 `.zip`）  
+   - 仓库：<https://github.com/yelinlinzlc/Pagekin-Android>  
+   - 对应 tag 源码：`https://github.com/yelinlinzlc/Pagekin-Android/tree/v<versionName>`  
+   - 归档下载：`https://github.com/yelinlinzlc/Pagekin-Android/archive/refs/tags/v<versionName>.tar.gz`（或 `.zip`）  
    - Android 衍生说明与构建记录：对应 tag 的 `安卓移植/` 目录（含 `验收/P4-7_CI与发布流水线_记录.md`、`验收/P4-12_发布收尾_记录.md` 及后续记录）。
 2. **随发布资产/书面方式（如仓库不可公开访问或你无法联网获取）**  
    - 维护者在每个 Release 页面同时提供对应源码包（`Source code (zip/tar.gz)`）或按 GPLv3 §6(b) 提供**书面要约**：自分发之日起至少 **3 年内**，向任何第三方提供对应源码的机器可读副本，收费不超过执行源码分发的合理成本。  
-   - 源码获取联系：`3497683510@qq.com`（维护者：霖，抖音号 `YelinMoon`） / <https://github.com/EthanYoQ/Pagekin/issues>  
-   - 源码提供 URL：<https://github.com/EthanYoQ/Pagekin>（对应 tag：`https://github.com/EthanYoQ/Pagekin/tree/v<versionName>`）
+   - 源码获取联系：`3497683510@qq.com`（维护者：霖，抖音号 `YelinMoon`） / <https://github.com/yelinlinzlc/Pagekin-Android/issues>  
+   - 源码提供 URL：<https://github.com/yelinlinzlc/Pagekin-Android>（对应 tag：`https://github.com/yelinlinzlc/Pagekin-Android/tree/v<versionName>`）
 
 > **发布前检查**：如仓库为私有，必须启用上述书面要约/随包源码方式，并将占位项填写为真实可用的联系方式与 URL；公开仓库需确保 tag 实际已推送且可访问（`release-notes.mjs` 生成的源码链接即指向 `tree/v<versionName>`）。
 

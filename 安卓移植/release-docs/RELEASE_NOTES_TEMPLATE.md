@@ -41,7 +41,7 @@ adb install -r pagekin-android-arm64-<versionName>.apk
 
 ## 许可、隐私与源码
 
-- 许可：**GPL-3.0-only**；对应源码：`https://github.com/EthanYoQ/Pagekin/tree/v<versionName>`（若仓库不可公开访问，必须同时提供源码包/书面要约，见 `SOURCE_OFFER.md`）。
+- 许可：**GPL-3.0-only**；对应源码：`https://github.com/yelinlinzlc/Pagekin-Android/tree/v<versionName>`（若仓库不可公开访问，必须同时提供源码包/书面要约，见 `SOURCE_OFFER.md`）。
 - APK 内随包文档：`assets/public/LICENSE`、`assets/public/NOTICES.md`、`assets/public/licenses/`、`assets/public/fonts-mobile/licenses/`、`assets/public/PRIVACY.md`、`assets/public/SOURCE_OFFER.md`。
 - 隐私政策公开 URL：`<待填写>`；隐私政策草案：`安卓移植/release-docs/PRIVACY.md`。
 - 第三方组件摘要：Node.js 24.5 / libnode（nodejs-mobile v24.5.0-capawesome.1）、Capacitor 9、@capawesome/capacitor-nodejs 0.4.0、yauzl 2.10.0（含 fd-slicer/pend/buffer-crc32）、WebView 前端依赖、SIL OFL 1.1 字体、AndroidX（Apache-2.0）；详见 `NOTICES.md`。

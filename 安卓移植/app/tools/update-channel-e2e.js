@@ -38,7 +38,7 @@ function startFeedServer(badPkgBuf) {
     if (u.pathname === '/releases/latest') {
       const base = 'http://127.0.0.1:' + srv.address().port;
       const body = JSON.stringify({
-        tag_name: 'v99.0.0', name: 'Pagekin 99.0.0', html_url: 'https://github.com/EthanYoQ/Pagekin/releases/tag/v99.0.0',
+        tag_name: 'v99.0.0', name: 'Pagekin 99.0.0', html_url: 'https://github.com/yelinlinzlc/Pagekin-Android/releases/tag/v99.0.0',
         published_at: '2026-12-18T00:00:00Z', body: '## 更新说明\n- P2-12 更新通道端到端测试\n- 校验与提醒',
         assets: [
           // P2-12 T2：伴生 .sha256 排在 APK 资产之前，仍应被识别
