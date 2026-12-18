@@ -1,14 +1,14 @@
 # 书童 Pagekin Android —— 对应源码提供说明（GPL-3.0）
 
-> 适用：书童 Pagekin Android 衍生版 APK（`com.pagekin.shutong`）及同 tag 发布的 GitHub Release 资产。
+> 适用：书童 Pagekin Android 独立重写版 APK（`com.pagekin.shutong`，基于 Pagekin 1.5.6 源码修改，非上游官方发布）及同 tag 发布的 GitHub Release 资产。
 > 本文件随 APK 打包（`assets/public/SOURCE_OFFER.md`），用于履行 **GNU GPL v3.0（GPL-3.0-only）** 关于"对应源码（Corresponding Source）"的义务。
 
 ## 1. 许可与义务
 
-- 书童 Pagekin 上游以 **GPL-3.0-only** 开源（上游根 `LICENSE` 为 GPL v3 标准文本；Android 衍生版同样以 GPL-3.0-only 分发）。
+- 书童 Pagekin 上游以 **GPL-3.0-only** 开源（上游根 `LICENSE` 为 GPL v3 标准文本）；本 Android 独立重写版同样以 GPL-3.0-only 分发。
 - 每个公开分发的 APK / Release 资产均对应可构建该二进制的完整对应源码，包括：
   - 上游书童 Pagekin 源码：`src/`、`electron/`、`public/`、`index.html`、`vite.config.ts`、`package.json`、`pnpm-lock.yaml`、`scripts/`、`plugins/`、`LICENSE` 等；
-  - Android 移植层：`安卓移植/host/`（入口/垫片/SQLite/LLM/知识库/归档/导入/WebDAV 等）、`安卓移植/app/`（Capacitor 壳、原生插件、`app/www` 部署来源与构建脚本）、`安卓移植/ci/`（构建/测试/发布脚本与 workflow 模板）、`安卓移植/release-docs/`；
+  - Android 独立重写层（本仓库主要新增/重写部分）：`安卓移植/host/`（入口/垫片/SQLite/LLM/知识库/归档/导入/WebDAV 等）、`安卓移植/app/`（Capacitor 壳、原生插件、`app/www` 部署来源与构建脚本）、`安卓移植/ci/`（构建/测试/发布脚本与 workflow 模板）、`安卓移植/release-docs/`；
   - 构建脚本与配置（Gradle、Capacitor、CI workflow、上述目录内 `package-lock.json` 等），不包含第三方签名 keystore/密码或开发机私有临时产物。
 - 上游项目与版权署名：上游书童 Pagekin 桌面版 <https://github.com/EthanYoQ/Pagekin>（详见 `NOTICES.md`；本仓库保留上游完整源码、`LICENSE` 与修改声明）。
 - 第三方组件（Node.js/libnode、Capacitor、yauzl、字体、AndroidX 等）按各自许可分发，notices 与许可原文见同目录 `NOTICES.md` 与 `licenses/`；其源码可从各自上游项目获取。

@@ -90,8 +90,8 @@ android {
     defaultConfig {
         applicationId "com.pagekin.shutong"
         minSdkVersion rootProject.ext.minSdkVersion
-        versionCode 1050601
-        versionName "1.5.6-android.1"
+        versionCode 1050602
+        versionName "1.5.6-android.2"
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
         buildConfigField "String", "UPDATE_CHANNEL", "\"${pagekinChannel}\""
         if (pagekinAbi) {

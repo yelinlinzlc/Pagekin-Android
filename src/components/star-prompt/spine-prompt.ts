@@ -14,7 +14,9 @@ export interface SpinePromptInput {
   ledger: LedgerFacts
 }
 
-export const surveyAvailable = (locale: InterfaceLocale) => locale === 'zh-CN' && TENCENT_SURVEY_URL !== ''
+// Android 独立版：不再弹出上游的腾讯问卷（保留函数签名与上游源码结构，行为恒定关闭）。
+// 上游问卷 URL 常量与 user-survey controller 保留以维持源码兼容，但不会在界面中露出。
+export const surveyAvailable = (_locale: InterfaceLocale) => false && TENCENT_SURVEY_URL !== ''
 
 const QUEUE: readonly { id: SpinePromptId; finalized: number; inSettingsToo?: true; wanted: (ledger: LedgerFacts, locale: InterfaceLocale) => boolean }[] = [
   { id: 'star-ch3', finalized: 3, inSettingsToo: true, wanted: starWanted },

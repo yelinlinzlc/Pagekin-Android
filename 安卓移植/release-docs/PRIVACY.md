@@ -1,12 +1,12 @@
 # 书童 Pagekin Android 隐私政策
 
-> **版本**：2026-12-18（初代版本 `1.5.6-android.1`）；随 APK 打包为 `assets/public/PRIVACY.md`。
-> **适用应用**：书童 Pagekin Android 衍生版（包名 `com.pagekin.shutong`，GitHub 直装渠道与 Google Play 渠道）。
+> **版本**：2026-12-19（Android 独立重写版 `1.5.6-android.2`）；随 APK 打包为 `assets/public/PRIVACY.md`。
+> **适用应用**：书童 Pagekin Android 独立重写版（基于 Pagekin 1.5.6 源码修改，非上游官方发布；包名 `com.pagekin.shutong`，GitHub 直装渠道与 Google Play 渠道）。
 > **维护者 / 联系方式**：霖（抖音号 `YelinMoon`）· 邮箱 `3497683510@qq.com` · GitHub：<https://github.com/yelinlinzlc/Pagekin-Android/issues>
 > **公开访问 URL**：<https://github.com/yelinlinzlc/Pagekin-Android>
 > **生效日期**：2026-12-18；适用于对应 Release 及之后版本，直至更新。
 
-书童 Pagekin 是一款**本地优先**的长篇写作工作台。本政策说明 Android 版如何存储、处理和对外传输你的数据，以及你享有哪些控制权。
+书童 Pagekin Android 是一款**本地优先**的长篇写作工作台（Android 端独立重写，非上游官方发布）。本政策说明本应用如何存储、处理和对外传输你的数据，以及你享有哪些控制权。
 
 ## 1. 概要
 

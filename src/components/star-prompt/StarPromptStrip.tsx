@@ -25,9 +25,9 @@ export default function StarPromptStrip({ compact = false, onEnd }: { compact?: 
     <div className={clsx('star-strip', compact && 'star-strip--compact')}>
       <Star className="star-strip-star" size={compact ? 14 : 16} aria-hidden="true" />
       {compact && error ? error : <p className="star-strip-text">{text(
-        '如果书童帮到了你，请在 GitHub 点个 Star，这对我们意义重大',
-        'If Pagekin has helped you, please star us on GitHub — it means a lot to us',
-        '書童がお役に立てたなら、GitHub でスターをお願いします。私たちにとって大きな励みになります',
+        '如果这个安卓版帮到了你，欢迎在 GitHub 仓库点个 Star，这对我们意义重大',
+        'If this Android app has helped you, please star our GitHub repository — it means a lot to us',
+        'このAndroid版がお役に立てたなら、GitHubリポジトリでスターをお願いします。大きな励みになります',
       )}</p>}
       <Button className="star-strip-go" variant={compact ? 'text' : 'secondary'} size="sm" onClick={open}>
         {text('去点 Star', 'Star on GitHub', 'GitHub でスター')}

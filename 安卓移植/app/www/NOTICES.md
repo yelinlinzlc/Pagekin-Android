@@ -1,6 +1,6 @@
 # 书童 Pagekin Android —— 第三方组件与开源许可声明（NOTICES）
 
-> 适用对象：书童 Pagekin Android 衍生版 APK（`com.pagekin.shutong`，GitHub 直装渠道与 Google Play 渠道）。
+> 适用对象：书童 Pagekin Android 独立重写版 APK（`com.pagekin.shutong`，基于 Pagekin 1.5.6 源码修改，非上游官方发布；GitHub 直装渠道与 Google Play 渠道）。
 > 本文件随 APK 分发（包内路径 `assets/public/NOTICES.md`）；完整许可原文位于包内 `assets/public/LICENSE`、`assets/public/licenses/` 与 `assets/public/fonts-mobile/licenses/`（仓库原件见 `安卓移植/release-docs/`）。
 > 核对基准：2026-12-18，`安卓移植/app/www`、`安卓移植/app/www/nodejs/pagekin-host.mjs`、`安卓移植/app/package.json` / `package-lock.json`、上游 `package.json` 与 `LICENSE`、Gradle 依赖声明（`安卓移植/app/android/variables.gradle`）及本机 nodejs-mobile 分发物 `LICENSE`。标注 **「待核」** 的条目需在正式发布前由维护者/法务复核确认。
 
@@ -10,10 +10,10 @@
 
 | 项 | 内容 |
 | --- | --- |
-| 名称 | 书童 Pagekin（Android 衍生版；本衍生版仓库 `https://github.com/yelinlinzlc/Pagekin-Android`；上游项目页 `https://github.com/EthanYoQ/Pagekin`） |
+| 名称 | 书童 Pagekin Android 独立重写版（本仓库 `https://github.com/yelinlinzlc/Pagekin-Android`；基于 Pagekin 1.5.6 源码修改，上游项目页 `https://github.com/EthanYoQ/Pagekin`） |
 | 上游版权 | 上游 `package.json` 作者字段为 `AI Novel Writer Maintainers`，README 载明由 **EthanYoQ** 维护；上游根 `LICENSE` 为 GPL-3.0 标准文本，未单列版权行（**版权署名行待核**，建议上游在 README/LICENSE 明确 `Copyright (c) … AI Novel Writer Maintainers / EthanYoQ`） |
 | 许可 | **GPL-3.0-only**（GNU General Public License v3.0，29 June 2007；上游根 `LICENSE` 原文副本见同目录 `LICENSE`，SHA-256 `3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986`） |
-| 修改声明 | 本 APK 为上游书童 Pagekin 的 **Android 平台适配衍生版**（非上游官方发布）：新增/修改了 Capacitor 9 Android 壳（`安卓移植/app/`）、Node 宿主入口与 Electron 兼容垫片/持久层适配/SAF 桥接/更新安装等（`安卓移植/host/`、原生插件 `PagekinPlatformPlugin`）、移动端 UI 适配与构建/CI 脚本（`安卓移植/ci/`、`安卓移植/release-docs/`）。对应源码按 GPL-3.0 随发布 tag 提供，见 `SOURCE_OFFER.md`。 |
+| 修改声明 | 本 APK 是在 Pagekin 1.5.6 源码基础上**独立重写的 Android 版**（非上游官方发布）：重写移动端界面与交互、Android 应用壳（Capacitor 9，`安卓移植/app/`）、Node 宿主入口与 Electron 兼容垫片/持久层适配/SAF 桥接/更新安装等（`安卓移植/host/`、原生插件 `PagekinPlatformPlugin`）以及构建/发布脚本（`安卓移植/ci/`、`安卓移植/release-docs/`）。对应源码按 GPL-3.0 随发布 tag 提供，见 `SOURCE_OFFER.md`。 |
 | 许可字段一致性 | 已统一（P4-13）：上游根 `package.json`、`安卓移植/app/package.json`、`安卓移植/host/*/package.json`（8 个包）共 10 个文件的 `license` 字段均为 `"GPL-3.0-only"`。 |
 
 GPL-3.0 完整条款见 `LICENSE`。本项目按 GPL-3.0 分发，**不提供任何担保**（含适销性、特定用途适用性）；第三方组件在其各自许可下分发。
